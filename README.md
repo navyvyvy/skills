@@ -9,6 +9,8 @@ Two independent agent skills for decisions that look settled too early.
 | [Firsthand](skills/firsthand/SKILL.md) | What evidence could change the diagnosis? | A badge disappeared. Did the saved setting actually reset? |
 | [Reuse Trace](skills/reuse-trace/SKILL.md) | Which outputs should change together? | A rate changed. Should last month's exported report change too? |
 
+[Outside In preview](https://github.com/navyvyvy/firsthand/blob/preview/outside-in/OUTSIDE-IN.md) reviews what a successful action can tell us about understanding. It is separate from the stable downloads.
+
 ### Using the collection
 
 Choose the skill that answers the immediate question. For a disputed reset, ask Firsthand to compare a saved result with the indicator. If the indicator and stored value share a rule by accident, use Reuse Trace to find the consumers before changing it. Each skill works alone.

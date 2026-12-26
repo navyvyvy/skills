@@ -9,6 +9,8 @@
 | [Firsthand](skills/firsthand/SKILL.md) | 어떤 증거가 나오면 진단을 바꿔야 할까? | 표시가 사라졌을 때 저장값도 초기화됐을까? |
 | [Reuse Trace](skills/reuse-trace/SKILL.md) | 어느 결과가 함께 바뀌어야 할까? | 요율이 바뀌면 지난달에 발행한 청구서도 바뀌어야 할까? |
 
+[Outside In 시험판](https://github.com/navyvyvy/firsthand/blob/preview/outside-in/OUTSIDE-IN.md)은 사용자가 작업에 성공했을 때 무엇까지 이해했다고 볼 수 있는지 검토합니다. 정식 다운로드에는 포함되지 않습니다.
+
 ### 함께 쓰는 방법
 
 저장값 초기화가 의심되면 Firsthand로 표시와 실제 결과를 비교합니다. 표시와 저장값이 우연히 같은 규칙에 묶여 있다면 Reuse Trace로 변경 전에 영향을 받는 곳을 추적합니다. 하나만 따로 써도 됩니다.
