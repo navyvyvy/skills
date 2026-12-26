@@ -1,53 +1,49 @@
-# Firsthand Skills
+# Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download both skills](https://github.com/navyvyvy/firsthand/releases/download/v0.2.0/firsthand-skills-v0.2.0.zip) · [Releases](https://github.com/navyvyvy/firsthand/releases)
+[한국어](README.ko.md) · [Download all three](https://github.com/navyvyvy/firsthand/releases/download/v0.3.0/firsthand-skills-v0.3.0.zip) · [Releases](https://github.com/navyvyvy/firsthand/releases)
 
-Two independent agent skills for decisions that look settled too early.
+Three independent skills for reviewing how things work, how a change spreads, and what someone can understand before acting. Use one at a time or combine them when the question changes.
 
-| Start with | When you need to know | Example |
+| Skill | Ask this | What you get |
 | --- | --- | --- |
-| [Firsthand](skills/firsthand/SKILL.md) | What evidence could change the diagnosis? | A badge disappeared. Did the saved setting actually reset? |
-| [Reuse Trace](skills/reuse-trace/SKILL.md) | Which outputs should change together? | A rate changed. Should last month's exported report change too? |
+| [Firsthand](skills/firsthand/SKILL.md) | Did the setting really reset? | A diagnosis tested against a competing explanation |
+| [Reuse Trace](skills/reuse-trace/SKILL.md) | Which settings should follow a new default? | A map of affected outputs and protected exceptions |
+| [Outside In](skills/outside-in/SKILL.md) | Can people tell what “Reset” will erase? | A first-use review and a neutral way to test it |
 
-[Outside In preview](https://github.com/navyvyvy/firsthand/blob/preview/outside-in/OUTSIDE-IN.md) reviews what a successful action can tell us about understanding. It is separate from the stable downloads.
+## Firsthand
 
-### Using the collection
+Use it when a fix seems obvious or a symptom keeps returning. It looks for a case that would overturn the leading explanation, traces the ordinary workflow and checks what survives reopening. It also checks whether help or lucky timing made a successful action misleading.
 
-Choose the skill that answers the immediate question. For a disputed reset, ask Firsthand to compare a saved result with the indicator. If the indicator and stored value share a rule by accident, use Reuse Trace to find the consumers before changing it. Each skill works alone.
+> $firsthand The custom badge vanished after upgrading. Check whether my saved choice changed. Review only.
+
+A disappearing badge could mean the saved value now matches the new default. The useful check compares the saved choice, visible indicator and actual result before and after reopening.
+
+## Reuse Trace
+
+Use it before sharing a rule across components, documents or reports. It traces dependencies in both directions to find missed copies and unintended connections. Two values that match today may follow different rules tomorrow.
+
+> $reuse-trace Raise the default from 6 to 8. Which settings, warnings and existing records should change together?
+
+A new profile may start at 8 while a saved choice of 6 stays valid. See the [decision examples](skills/reuse-trace/references/decisions.md). The optional Python checker compares supplied observations. The [sample CSV](skills/reuse-trace/references/sample.csv) contains deliberate mismatches and returns exit code 1.
+
+## Outside In
+
+Use it for onboarding, instructions, handoffs and claims about usability. It separates task completion, understanding and evidence that a revision helped. It gives the reviewer a neutral question, contrasting cases and a way to interpret incomplete answers.
+
+> $outside-in People clicked Reset and finished setup. How can we tell whether they knew which preferences would survive?
+
+Start with a profile that has custom settings. Before revealing the result, ask what the person expects to find on returning. If someone already explained the rule, a new example can test recall or transfer. A first-use comparison needs uncoached readers. Use the [facilitator sheet](skills/outside-in/references/session.md) to keep the answer key away from participants.
+
+## Install
+
+Ask Codex to install the paths you want, then restart Codex.
 
 ```text
-$firsthand We assumed the setting reset. Compare what is shown with what survives reopening. Review only.
-$reuse-trace Trace the current rate through the dashboard and archived invoices. Which should follow tomorrow's update?
+Use $skill-installer to install skills/firsthand, skills/reuse-trace and skills/outside-in from navyvyvy/firsthand at tag v0.3.0.
 ```
 
-### Install
-
-Ask Codex to install either or both paths. Restart Codex after installation. If a directory already exists, compare and back up local edits before replacing that skill. Keep the same folder name when upgrading from v0.1.0.
-
-```text
-Use $skill-installer to install skills/firsthand and skills/reuse-trace from navyvyvy/firsthand at tag v0.2.0.
-```
-
-The bundle contains both skill folders at its root. The [Firsthand-only ZIP](https://github.com/navyvyvy/firsthand/releases/download/v0.2.0/firsthand-v0.2.0.zip) keeps the original layout. Firsthand uses explicit invocation. Reuse Trace also supports selection by description. Its optional Python checker compares observations you supply. The [sample](skills/reuse-trace/references/sample.csv) intentionally contains mismatches and returns exit code 1. See [decision examples](skills/reuse-trace/references/decisions.md).
-
-### Firsthand in v0.2.0
-
-What Changes is now part of Firsthand. Separate the symptom from its proposed cause, test a nearby counterexample and revise your own earlier verdict when evidence changes. A failed explanation alone never proves its replacement.
-
-## What changes in practice
-
-| Request | A useful check |
-| --- | --- |
-| Increase a default | Reopen a saved choice equal to the old default. Verify the advisory threshold separately. |
-| Align a row under a tab | Change the shared positioning helper in a scratch copy. Does that row move with its peers? |
-| Correct a project description | Read the summary alone in each language. Does it still understate the person's responsibility? |
-| Explain a rule during play | Check the translated cue in its available space. Keep the arithmetic in the detail view. |
-| Fix recurring storage growth | Compare the producer's output path with the cleanup filter. Measure again after the next run. |
-
-Use it for changes where one missed dependency could lead to another round of work. Skip it for straightforward questions and isolated edits.
+The [bundle](https://github.com/navyvyvy/firsthand/releases/download/v0.3.0/firsthand-skills-v0.3.0.zip) contains one directory per skill. Individual ZIPs are available on the [release page](https://github.com/navyvyvy/firsthand/releases/tag/v0.3.0). Back up local edits before replacing existing folders. The repository address and previous skill paths stay the same. Firsthand and Outside In use explicit invocation. Reuse Trace can also be selected by description.
 
 ## Evidence and limits
 
-In a small local comparison, three implementations produced the same visible spacing. Only one followed a deliberate change to the existing shared helper. In another exercise, giving every agent the layout code helped all three produce short enough cues. These observations informed the skill. They are not a general benchmark.
-
-Firsthand respects the requested scope. A review stays a review. A release requires its own authorization.
+In local walkthroughs, a strong one-sentence instruction often reached the same conclusion as Outside In. The skill packages a repeatable review procedure and a worksheet. A simulated review cannot establish what real participants understood. A request for review grants no permission to edit, publish or perform a real transaction.

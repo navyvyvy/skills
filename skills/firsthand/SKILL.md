@@ -15,6 +15,8 @@ Before choosing a fix, predict how the leading cause and its strongest plausible
 
 State which part survives and narrow or withdraw any prior conclusion the evidence changes. If unresolved, give the smallest feasible check, opposing predictions and what each would change. Distinguish proposed checks from executed ones. Stop once the decision is settled. Never manufacture disagreement or perform a consequential action just to test a theory.
 
+When success depends on a person understanding a choice, check what they could know before acting. A correct click can hide a mistaken expectation. Look for prior coaching or accidental help before crediting the change.
+
 ## Find one likely follow-up
 
 Before editing, predict what could still be wrong after the obvious fix. Pick the relevant contrast below. Look at a real consumer and the nearest working example. Use available project evidence before asking.
