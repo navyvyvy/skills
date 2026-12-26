@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reuse Trace"
+  short_description: "Find missed copies and unintended shared dependencies"
+  default_prompt: "Use $reuse-trace to check which outputs should follow this change, which must stay independent, and how to verify both."

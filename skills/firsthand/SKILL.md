@@ -1,11 +1,19 @@
 ---
 name: firsthand
-description: "Use $firsthand when a small change may miss a repeated problem, break a neighboring rule, or pass a check while failing in ordinary use."
+description: "Use $firsthand to test a disputed explanation or when a small change may miss a repeated problem, break a neighboring rule, or pass a check while failing in ordinary use."
 ---
 
 # Firsthand
 
 Honor the latest scope. Distinguish review, change and release. For a simple answer, skip the procedure. Protect the user's stated priority before optimizing a secondary metric. Earlier corrections are clues, never permission to expand the task.
+
+## What would change the decision?
+
+For a disputed explanation or a recurring failure, separate the observation, cause and remedy. Apply the same standard to your own previous answer. Scope the claim to the version, conditions and population observed. Use a decisive record if available. One valid exception defeats an "always" claim. One success cannot establish it.
+
+Before choosing a fix, predict how the leading cause and its strongest plausible rival differ at one observable step. Trace earlier filters and later overrides. Hold other conditions fixed and compare a failure with a nearby valid case. Check that a summary metric does not mix routes or time windows. Try to disprove your replacement explanation too. Rejecting one cause does not establish another.
+
+State which part survives and narrow or withdraw any prior conclusion the evidence changes. If unresolved, give the smallest feasible check, opposing predictions and what each would change. Distinguish proposed checks from executed ones. Stop once the decision is settled. Never manufacture disagreement or perform a consequential action just to test a theory.
 
 ## Find one likely follow-up
 
@@ -14,6 +22,7 @@ Before editing, predict what could still be wrong after the obvious fix. Pick th
 - **Same visible rule, different implementation.** Compare sibling states under the same parent, including an unmentioned one. Normalize anchors and units (for example, row center versus top edge). Search the supplied source for a shared operation by role. Call the existing helper instead of repeating its arithmetic. Perturb the shared input or helper in a scratch test to prove the path is live.
 - **Same number, different rule.** Trace a default into stored choices, legacy fallback, advice and bounds. Preserve independent policies even when the old values coincide. Check an existing choice equal to the previous default.
 - **Input and feedback disagree.** Trace raw input → conversion → validation → persistence → reopened display → advice. Check whether sanitization erases an out-of-range input before validation. Try both ends, a precise value rounding across a threshold, and an error followed by the unchanged valid value. When a range warning is intended, avoid silently saving a substituted boundary. Preserve deliberate limits on step controls. Verify advice names an available action.
+- **Modes interfere.** For mutually exclusive choices, distinguish visible, remembered and effective values. Switch A → B → A with a non-default value in A. Check B after reopening and after a fresh start. Verify the actual output ignores inactive inputs without needlessly erasing a user's previous choice. Check whether old data can re-enable an inactive rule.
 - **Works only in a special path.** Start with the person's usual action, including first discovery, cancel and return. For automation check ordinary entry, no-change, duplicate, failure and diagnostic bypass. For performance compare matched versions across repeated use and cleanup to idle. Verify the saved result including startup, transitions and end.
 - **Conflicting evidence.** Separate reports, current observations, historical fixes and hypothetical examples. Find the first unobserved step between known-good and failing artifacts. Choose a check whose outcomes change your next action. If a costly action is imminent, verify the actual queued input first. Reconcile uncertain transactions before retrying.
 
@@ -33,4 +42,4 @@ Before synchronizing explanations, inspect where each one appears. Match the lev
 
 ## Close the loop
 
-Review the diff against scope. Test the prior failure and a valid exception on the deliverable. If asked to iterate, set a stopping condition and try a fresh case. If a fix repeats, change the hypothesis. State the outcome, decisive evidence and remaining uncertainty. Separate requested, changed, tested and delivered. Report ties plainly.
+Review the diff against scope. Test the prior failure and a valid exception on the deliverable. If asked to iterate, set a stopping condition and try a fresh case. If the same symptom survives a second fix, identify the shared assumption and test a competing explanation before patching again. For comparisons, match the relevant units, starting state and constraints. A single proxy such as width may hide a change in scale or usable height. State the outcome, decisive evidence and remaining uncertainty. Separate requested, changed, tested and delivered. Report ties plainly.

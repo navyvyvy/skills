@@ -1,30 +1,36 @@
-# Firsthand
+# Firsthand Skills
 
-[한국어](README.ko.md) · [Read the skill](skills/firsthand/SKILL.md) · [Download v0.1.0](https://github.com/navyvyvy/firsthand/releases/download/v0.1.0/firsthand-v0.1.0.zip)
+[한국어](README.ko.md) · [Download both skills](https://github.com/navyvyvy/firsthand/releases/download/v0.2.0/firsthand-skills-v0.2.0.zip) · [Releases](https://github.com/navyvyvy/firsthand/releases)
 
-An agent skill for catching the follow-up request before it happens.
+Two independent agent skills for decisions that look settled too early.
 
-> Change the default from 6 to 8.
+| Start with | When you need to know | Example |
+| --- | --- | --- |
+| [Firsthand](skills/firsthand/SKILL.md) | What evidence could change the diagnosis? | A badge disappeared. Did the saved setting actually reset? |
+| [Reuse Trace](skills/reuse-trace/SKILL.md) | Which outputs should change together? | A rate changed. Should last month's exported report change too? |
 
-The first edit is easy. The harder question is whether a warning threshold should move too. If it points to the same constant, new users get the intended default while existing users suddenly see a warning for a setting they chose months ago.
+### Using the collection
 
-Firsthand asks the agent to find one plausible failure that could survive the obvious fix, then test it along the path a person actually uses.
-
-## Try it in Codex
-
-Ask Codex to install the skill from this repository.
-
-```text
-Use $skill-installer to install https://github.com/navyvyvy/firsthand/tree/v0.1.0/skills/firsthand
-```
-
-Restart Codex, then invoke it explicitly.
+Choose the skill that answers the immediate question. For a disputed reset, ask Firsthand to compare a saved result with the indicator. If the indicator and stored value share a rule by accident, use Reuse Trace to find the consumers before changing it. Each skill works alone.
 
 ```text
-$firsthand Add a 1.5× playback speed. Keep the existing shortcuts.
+$firsthand We assumed the setting reset. Compare what is shown with what survives reopening. Review only.
+$reuse-trace Trace the current rate through the dashboard and archived invoices. Which should follow tomorrow's update?
 ```
 
-Or extract the release ZIP and point your agent at `firsthand/SKILL.md` for a single task. The skill is self-contained and has no scripts or runtime dependencies.
+### Install
+
+Ask Codex to install either or both paths. Restart Codex after installation. If a directory already exists, compare and back up local edits before replacing that skill. Keep the same folder name when upgrading from v0.1.0.
+
+```text
+Use $skill-installer to install skills/firsthand and skills/reuse-trace from navyvyvy/firsthand at tag v0.2.0.
+```
+
+The bundle contains both skill folders at its root. The [Firsthand-only ZIP](https://github.com/navyvyvy/firsthand/releases/download/v0.2.0/firsthand-v0.2.0.zip) keeps the original layout. Firsthand uses explicit invocation. Reuse Trace also supports selection by description. Its optional Python checker compares observations you supply. The [sample](skills/reuse-trace/references/sample.csv) intentionally contains mismatches and returns exit code 1. See [decision examples](skills/reuse-trace/references/decisions.md).
+
+### Firsthand in v0.2.0
+
+What Changes is now part of Firsthand. Separate the symptom from its proposed cause, test a nearby counterexample and revise your own earlier verdict when evidence changes. A failed explanation alone never proves its replacement.
 
 ## What changes in practice
 
