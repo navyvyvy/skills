@@ -1,14 +1,15 @@
 # Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download all three](https://github.com/navyvyvy/firsthand/releases/download/v0.3.0/firsthand-skills-v0.3.0.zip) · [Releases](https://github.com/navyvyvy/firsthand/releases)
+[한국어](README.ko.md) · [Download all four](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip) · [Releases](https://github.com/navyvyvy/skills/releases)
 
-Three independent skills for reviewing how things work, how a change spreads, and what someone can understand before acting. Use one at a time or combine them when the question changes.
+Four independent skills for diagnosing problems, tracing shared rules, reviewing first impressions and preserving decisions across revisions. Use one at a time or combine them when the question changes.
 
 | Skill | Ask this | What you get |
 | --- | --- | --- |
 | [Firsthand](skills/firsthand/SKILL.md) | Did the setting really reset? | A diagnosis tested against a competing explanation |
 | [Reuse Trace](skills/reuse-trace/SKILL.md) | Which settings should follow a new default? | A map of affected outputs and protected exceptions |
 | [Outside In](skills/outside-in/SKILL.md) | Can people tell what “Reset” will erase? | A first-use review and a neutral way to test it |
+| [Carry Forward](skills/carry-forward/SKILL.md) | Which earlier choices still apply to this revision? | A scoped update that preserves approved exceptions |
 
 ## Firsthand
 
@@ -34,16 +35,24 @@ Use it for onboarding, instructions, handoffs and claims about usability. It sep
 
 Start with a profile that has custom settings. Before revealing the result, ask what the person expects to find on returning. If someone already explained the rule, a new example can test recall or transfer. A first-use comparison needs uncoached readers. Use the [facilitator sheet](skills/outside-in/references/session.md) to keep the answer key away from participants.
 
+## Carry Forward
+
+Use it when an accepted detail keeps disappearing or a rejected draft returns. Track each choice by scope, including partial approvals, versions and temporary exceptions. An earlier approval can tell you what belongs in the final result without granting permission to edit it today.
+
+> $carry-forward We approved only a new mobile headline. Recover the last approved body copy while preserving the typo fix and desktop headline.
+
+See [worked cases and a runnable example](skills/carry-forward/references/cases.md). The optional [read-only checker](skills/carry-forward/scripts/check_revision.py) compares two JSON snapshots against independently approved replacements. It reports missed updates and unrelated changes. A prose review needs no extra files.
+
 ## Install
 
 Ask Codex to install the paths you want, then restart Codex.
 
 ```text
-Use $skill-installer to install skills/firsthand, skills/reuse-trace and skills/outside-in from navyvyvy/firsthand at tag v0.3.0.
+Use $skill-installer to install skills/firsthand, skills/reuse-trace, skills/outside-in and skills/carry-forward from navyvyvy/skills at tag v0.4.0.
 ```
 
-The [bundle](https://github.com/navyvyvy/firsthand/releases/download/v0.3.0/firsthand-skills-v0.3.0.zip) contains one directory per skill. Individual ZIPs are available on the [release page](https://github.com/navyvyvy/firsthand/releases/tag/v0.3.0). Back up local edits before replacing existing folders. The repository address and previous skill paths stay the same. Firsthand and Outside In use explicit invocation. Reuse Trace can also be selected by description.
+The [bundle](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip) contains one directory per skill. Individual ZIPs are available on the [release page](https://github.com/navyvyvy/skills/releases/tag/v0.4.0). Back up local edits before replacing existing folders. The repository moved from firsthand to skills. Existing skill folder names are unchanged. Firsthand, Outside In and Carry Forward use explicit invocation. Reuse Trace can also be selected by description.
 
 ## Evidence and limits
 
-In local walkthroughs, a strong one-sentence instruction often reached the same conclusion as Outside In. The skill packages a repeatable review procedure and a worksheet. A simulated review cannot establish what real participants understood. A request for review grants no permission to edit, publish or perform a real transaction.
+In a booking configuration exercise, an unaided response also produced the correct revision. Carry Forward adds a repeatable check against an independent approval list. In local walkthroughs, a strong one-sentence instruction often reached the same conclusion as Outside In. The skill packages a repeatable review procedure and a worksheet. A simulated review cannot establish what real participants understood. A request for review grants no permission to edit, publish or perform a real transaction.

@@ -1,14 +1,15 @@
 # Agent Skills by navyvyvy
 
-[English](README.md) · [세 스킬 함께 받기](https://github.com/navyvyvy/firsthand/releases/download/v0.3.0/firsthand-skills-v0.3.0.zip) · [릴리스](https://github.com/navyvyvy/firsthand/releases)
+[English](README.md) · [네 스킬 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip) · [릴리스](https://github.com/navyvyvy/skills/releases)
 
-문제의 원인을 찾고, 변경이 어디까지 영향을 미치는지 추적하고, 처음 쓰는 사람이 결과를 예상할 수 있는지 검토하는 스킬 모음입니다. 필요한 스킬 하나만 골라 쓸 수 있습니다.
+문제의 원인을 찾고, 변경이 어디까지 영향을 미치는지 추적하고, 처음 쓰는 사람이 결과를 예상할 수 있는지 검토합니다. 여러 차례 수정하는 동안 이전에 승인한 결정도 추적합니다. 필요한 스킬 하나만 골라 쓸 수 있습니다.
 
 | 스킬 | 이런 질문에 씁니다 | 얻을 수 있는 결과 |
 | --- | --- | --- |
 | [Firsthand](skills/firsthand/SKILL.md) | 설정이 정말 초기화됐을까? | 다른 원인과 대조한 진단과 검증 결과 |
 | [Reuse Trace](skills/reuse-trace/SKILL.md) | 기본값을 바꾸면 어디까지 따라 바뀌어야 할까? | 함께 바꿀 곳과 독립적으로 유지할 예외 |
 | [Outside In](skills/outside-in/SKILL.md) | 처음 쓰는 사람이 ‘초기화’를 누르기 전에 무엇이 사라지는지 알 수 있을까? | 사용자 관점의 검토와 답을 유도하지 않는 확인 방법 |
+| [Carry Forward](skills/carry-forward/SKILL.md) | 이전 결정 중 이번 수정에도 지켜야 하는 건 뭘까? | 유지할 결정, 변경 범위와 미확정 사항 |
 
 ## Firsthand
 
@@ -34,16 +35,24 @@
 
 미리 설정을 바꿔 둔 계정에서 결과를 보여주기 전에 다시 열면 무엇이 보일지 묻습니다. 이미 답을 들은 사람에게는 배운 규칙을 새 상황에 적용할 수 있는지 확인합니다. 첫인상을 비교할 때는 사전 설명을 듣지 않은 사람이 필요합니다. [진행자용 기록지](skills/outside-in/references/session.md)에는 참여자 질문과 평가자용 정답을 분리했습니다.
 
+## Carry Forward
+
+수정을 거듭하다가 예전에 확정했던 내용이 사라지거나 폐기한 안이 다시 들어올 때 씁니다. 제목과 본문, 언어별 예외, 임시 변경의 종료 시점을 따로 확인합니다. 과거에 승인한 내용과 지금 수정해도 되는 범위도 구분합니다.
+
+> $carry-forward 모바일 제목만 바꾸기로 했는데 본문도 예전 버전으로 돌아갔어. 최근 오탈자 수정과 웹 제목을 보존하면서 승인한 부분만 반영해 줘.
+
+[적용 사례와 실행 예시](skills/carry-forward/references/cases.md)를 참고하세요. 두 JSON 파일과 별도로 승인한 변경 목록이 있으면 [읽기 전용 검사기](skills/carry-forward/scripts/check_revision.py)로 빠진 수정과 범위 밖의 변경을 확인할 수 있습니다. 대화나 일반 문서 검토에는 파일을 만들 필요가 없습니다.
+
 ## 설치
 
 원하는 경로만 골라 Codex에 요청한 뒤 재시작합니다.
 
 ```text
-$skill-installer 로 navyvyvy/firsthand 저장소 v0.3.0 태그의 skills/firsthand, skills/reuse-trace, skills/outside-in을 설치해 줘.
+$skill-installer 로 navyvyvy/skills 저장소 v0.4.0 태그의 skills/firsthand, skills/reuse-trace, skills/outside-in, skills/carry-forward를 설치해 줘.
 ```
 
-[묶음 ZIP](https://github.com/navyvyvy/firsthand/releases/download/v0.3.0/firsthand-skills-v0.3.0.zip)에는 스킬별 폴더가 들어 있습니다. [릴리스 페이지](https://github.com/navyvyvy/firsthand/releases/tag/v0.3.0)에서 개별 ZIP도 받을 수 있습니다. 기존 폴더를 교체할 때는 직접 수정한 내용을 먼저 백업하세요. 저장소 주소와 기존 설치 경로는 유지됩니다. Firsthand와 Outside In은 직접 호출하고 Reuse Trace는 설명에 따라 자동 선택될 수도 있습니다.
+[묶음 ZIP](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip)에는 스킬별 폴더가 들어 있습니다. [릴리스 페이지](https://github.com/navyvyvy/skills/releases/tag/v0.4.0)에서 개별 ZIP도 받을 수 있습니다. 기존 폴더를 교체할 때는 직접 수정한 내용을 먼저 백업하세요. 저장소 이름이 firsthand에서 skills로 바뀌었습니다. 기존 스킬 폴더 이름은 그대로입니다. Firsthand, Outside In, Carry Forward는 직접 호출하고 Reuse Trace는 설명에 따라 자동 선택될 수도 있습니다.
 
 ## 검증과 한계
 
-모의 검토에서는 잘 쓴 한 줄 지시로도 Outside In과 같은 결론에 이른 경우가 많았습니다. 이 스킬은 같은 절차로 검토를 반복할 수 있도록 기록지와 판단 기준을 제공합니다. 모의 검토만으로 실제 사용자가 어떻게 이해했는지 확정할 수 없습니다. 검토 요청에는 수정이나 배포, 실제 거래가 포함되지 않습니다.
+Carry Forward의 예매 설정 비교에서는 스킬 없이도 같은 결과가 나왔습니다. JSON 검사기는 승인 목록과 실제 결과를 다시 대조하는 용도입니다. 모의 검토에서는 잘 쓴 한 줄 지시로도 Outside In과 같은 결론에 이른 경우가 많았습니다. 이 스킬은 같은 절차로 검토를 반복할 수 있도록 기록지와 판단 기준을 제공합니다. 모의 검토만으로 실제 사용자가 어떻게 이해했는지 확정할 수 없습니다. 검토 요청에는 수정이나 배포, 실제 거래가 포함되지 않습니다.
