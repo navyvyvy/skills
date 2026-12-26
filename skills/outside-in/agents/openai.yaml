@@ -1,0 +1,6 @@
+interface:
+  display_name: "Outside In"
+  short_description: "Assess what a recipient can infer before acting"
+  default_prompt: "Use $outside-in to assess what a recipient can infer before acting."
+policy:
+  allow_implicit_invocation: false
