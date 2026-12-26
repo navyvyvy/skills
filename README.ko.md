@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[English](README.md) · [네 스킬 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip) · [릴리스](https://github.com/navyvyvy/skills/releases)
+[English](README.md) · [네 스킬 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.4.1/agent-skills-v0.4.1.zip) · [릴리스](https://github.com/navyvyvy/skills/releases)
 
 문제의 원인을 찾고, 변경이 어디까지 영향을 미치는지 추적하고, 처음 쓰는 사람이 결과를 예상할 수 있는지 검토합니다. 여러 차례 수정하는 동안 이전에 승인한 결정도 추적합니다. 필요한 스킬 하나만 골라 쓸 수 있습니다.
 
@@ -10,6 +10,14 @@
 | [Reuse Trace](skills/reuse-trace/SKILL.md) | 기본값을 바꾸면 어디까지 따라 바뀌어야 할까? | 함께 바꿀 곳과 독립적으로 유지할 예외 |
 | [Outside In](skills/outside-in/SKILL.md) | 처음 쓰는 사람이 ‘초기화’를 누르기 전에 무엇이 사라지는지 알 수 있을까? | 사용자 관점의 검토와 답을 유도하지 않는 확인 방법 |
 | [Carry Forward](skills/carry-forward/SKILL.md) | 이전 결정 중 이번 수정에도 지켜야 하는 건 뭘까? | 유지할 결정, 변경 범위와 미확정 사항 |
+
+## 공통 작업 원칙
+
+네 스킬은 [공통 원칙](PRINCIPLES.md)을 각각 포함합니다. 중요한 작업에서는 목표를 한 번 짚고, 전제를 확인하며, 기존 방식을 활용해 필요한 범위만 바꿉니다. 변경 후에는 실제 사용 경로에서 의도한 결과와 유지해야 할 동작을 함께 확인합니다.
+
+하나만 설치해도 해당 스킬을 사용할 때 원칙이 적용됩니다. On Brief를 별도로 설치할 필요가 없습니다. 여러 스킬을 함께 쓸 때도 같은 설명을 반복하지 않습니다. 프로젝트 지침이나 스킬을 호출하지 않은 대화에는 영향을 주지 않습니다. 기존 사용자는 바뀐 스킬 폴더를 업데이트해야 합니다.
+
+원칙의 출발점은 [pstack의 목표 재진술](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words)과 [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)입니다. 여러 프로젝트의 비교 검토에서 나온 변경 범위와 기존 동작 보존 기준을 더했습니다.
 
 ## Firsthand
 
@@ -48,11 +56,13 @@
 원하는 경로만 골라 Codex에 요청한 뒤 재시작합니다.
 
 ```text
-$skill-installer 로 navyvyvy/skills 저장소 v0.4.0 태그의 skills/firsthand, skills/reuse-trace, skills/outside-in, skills/carry-forward를 설치해 줘.
+$skill-installer 로 navyvyvy/skills 저장소 v0.4.1 태그의 skills/firsthand, skills/reuse-trace, skills/outside-in, skills/carry-forward를 설치해 줘.
 ```
 
-[묶음 ZIP](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip)에는 스킬별 폴더가 들어 있습니다. [릴리스 페이지](https://github.com/navyvyvy/skills/releases/tag/v0.4.0)에서 개별 ZIP도 받을 수 있습니다. 기존 폴더를 교체할 때는 직접 수정한 내용을 먼저 백업하세요. 저장소 이름이 firsthand에서 skills로 바뀌었습니다. 기존 스킬 폴더 이름은 그대로입니다. Firsthand, Outside In, Carry Forward는 직접 호출하고 Reuse Trace는 설명에 따라 자동 선택될 수도 있습니다.
+[묶음 ZIP](https://github.com/navyvyvy/skills/releases/download/v0.4.1/agent-skills-v0.4.1.zip)에는 스킬별 폴더가 들어 있습니다. [릴리스 페이지](https://github.com/navyvyvy/skills/releases/tag/v0.4.1)에서 개별 ZIP도 받을 수 있습니다. 기존 폴더를 교체할 때는 직접 수정한 내용을 먼저 백업하세요. 저장소 이름이 firsthand에서 skills로 바뀌었습니다. 기존 스킬 폴더 이름은 그대로입니다. Firsthand, Outside In, Carry Forward는 직접 호출하고 Reuse Trace는 설명에 따라 자동 선택될 수도 있습니다.
 
 ## 검증과 한계
 
 Carry Forward의 예매 설정 비교에서는 스킬 없이도 같은 결과가 나왔습니다. JSON 검사기는 승인 목록과 실제 결과를 다시 대조하는 용도입니다. 모의 검토에서는 잘 쓴 한 줄 지시로도 Outside In과 같은 결론에 이른 경우가 많았습니다. 이 스킬은 같은 절차로 검토를 반복할 수 있도록 기록지와 판단 기준을 제공합니다. 모의 검토만으로 실제 사용자가 어떻게 이해했는지 확정할 수 없습니다. 검토 요청에는 수정이나 배포, 실제 거래가 포함되지 않습니다.
+
+관리자는 `PRINCIPLES.md`를 편집한 뒤 `python tools/sync_principles.py --write`로 반영합니다. `python tools/sync_principles.py`는 파일을 바꾸지 않고 차이가 있으면 종료 코드 1을 반환합니다.

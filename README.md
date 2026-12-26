@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download all four](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip) · [Releases](https://github.com/navyvyvy/skills/releases)
+[한국어](README.ko.md) · [Download all four](https://github.com/navyvyvy/skills/releases/download/v0.4.1/agent-skills-v0.4.1.zip) · [Releases](https://github.com/navyvyvy/skills/releases)
 
 Four independent skills for diagnosing problems, tracing shared rules, reviewing first impressions and preserving decisions across revisions. Use one at a time or combine them when the question changes.
 
@@ -10,6 +10,14 @@ Four independent skills for diagnosing problems, tracing shared rules, reviewing
 | [Reuse Trace](skills/reuse-trace/SKILL.md) | Which settings should follow a new default? | A map of affected outputs and protected exceptions |
 | [Outside In](skills/outside-in/SKILL.md) | Can people tell what “Reset” will erase? | A first-use review and a neutral way to test it |
 | [Carry Forward](skills/carry-forward/SKILL.md) | Which earlier choices still apply to this revision? | A scoped update that preserves approved exceptions |
+
+## Shared working principles
+
+Each skill includes the [same five principles](PRINCIPLES.md). State the goal once, check assumptions, reuse existing solutions, keep changes scoped and verify the intended result alongside a case that should stay unchanged.
+
+Install any one skill to use these principles when that skill runs. No separate On Brief installation is needed. Combining skills does not require repeating the introduction. Installation leaves project instructions and conversations outside the selected skills unchanged. Update existing skill folders to get the new rules.
+
+The approach draws on [pstack’s goal restatement](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) and [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills), with preservation checks from cross-project trials.
 
 ## Firsthand
 
@@ -48,11 +56,13 @@ See [worked cases and a runnable example](skills/carry-forward/references/cases.
 Ask Codex to install the paths you want, then restart Codex.
 
 ```text
-Use $skill-installer to install skills/firsthand, skills/reuse-trace, skills/outside-in and skills/carry-forward from navyvyvy/skills at tag v0.4.0.
+Use $skill-installer to install skills/firsthand, skills/reuse-trace, skills/outside-in and skills/carry-forward from navyvyvy/skills at tag v0.4.1.
 ```
 
-The [bundle](https://github.com/navyvyvy/skills/releases/download/v0.4.0/agent-skills-v0.4.0.zip) contains one directory per skill. Individual ZIPs are available on the [release page](https://github.com/navyvyvy/skills/releases/tag/v0.4.0). Back up local edits before replacing existing folders. The repository moved from firsthand to skills. Existing skill folder names are unchanged. Firsthand, Outside In and Carry Forward use explicit invocation. Reuse Trace can also be selected by description.
+The [bundle](https://github.com/navyvyvy/skills/releases/download/v0.4.1/agent-skills-v0.4.1.zip) contains one directory per skill. Individual ZIPs are available on the [release page](https://github.com/navyvyvy/skills/releases/tag/v0.4.1). Back up local edits before replacing existing folders. The repository moved from firsthand to skills. Existing skill folder names are unchanged. Firsthand, Outside In and Carry Forward use explicit invocation. Reuse Trace can also be selected by description.
 
 ## Evidence and limits
 
 In a booking configuration exercise, an unaided response also produced the correct revision. Carry Forward adds a repeatable check against an independent approval list. In local walkthroughs, a strong one-sentence instruction often reached the same conclusion as Outside In. The skill packages a repeatable review procedure and a worksheet. A simulated review cannot establish what real participants understood. A request for review grants no permission to edit, publish or perform a real transaction.
+
+Maintainers can edit `PRINCIPLES.md` and run `python tools/sync_principles.py --write`. Run `python tools/sync_principles.py` to check for drift without writing files. Differences return exit code 1.
