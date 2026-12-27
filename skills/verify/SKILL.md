@@ -21,3 +21,5 @@ Apply these once per task, even when several skills are active.
 4. Report what changed your conclusion, what you actually tested and what remains uncertain. Stop when the decision is settled.
 
 Use [detailed probes](references/guide.md) for repeated accumulation, competing metrics, audience-specific wording and tests that pass for the wrong reason.
+
+For a trusted local web app, check existing browser tests and the controls that lead to the reported state. The optional [local workflow checker](references/local-web.md) can discover supported language switches, dialogs and tabs, then compare their rendered controls before and after a change. Confirm each requested state was reached. Keep missing steps and unsupported environments open.
