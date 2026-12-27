@@ -68,6 +68,15 @@ def unpack(data):
             raise ValueError('provide a probe identifier and values')
         fields = required_fields(data)
         identity = ['required-v1', data['probe'], fields] if fields else data['probe']
+        if 'after' in data:
+            steps = data['after']
+            if (not isinstance(steps, list) or not 1 <= len(steps) <= 12
+                    or any(not isinstance(step, list) or not step
+                           or not isinstance(step[0], str) or not step[0].strip()
+                           or not all(isinstance(arg, (str, int)) for arg in step)
+                           for step in steps)):
+                raise ValueError('invalid action sequence')
+            identity = ['after-v1', identity, steps]
         return digest(identity),data['values']
     if not isinstance(data,list) or not data:raise ValueError('missing measurements')
     values={};route=[]

@@ -39,3 +39,17 @@ If both values were 0 before the fix and only the left returns to 0, the result 
 - Use small, independent scopes. Identifiers in separate functions may refer to unrelated objects. Unsupported assertions are outside the analysis. Do not use this for tolerances, conditions that vary by state, arbitrary browser capture arrays, generated values or tests whose meaning is disputed.
 - Every field changed by the fix needs matching evidence. Conflicting recognized targets, missing fields and incompatible probes prompt review. A different unbound control also needs review. The helper does not infer targets from leaf names or coincident values.
 - Exit 0 means held, 1 indicates a measured return or violation, and 2 requires review. No measurements are stored. To save a case, inspect the references and use the [explicit requirement list](recurrence.md) consistently in all captures. Combining --infer with --learn is disabled.
+
+## Match an action sequence
+
+A saved position can legitimately differ before and after a reset. Record the calls immediately preceding the measurement in the same order on all three runs. A probe can include an optional after array. Each entry contains the call name followed by literal arguments. For example, a probe that observed a reset followed by a load can emit this object.
+
+~~~json
+{"probe":"workspace","after":[["reset"],["load","saved"]],"values":{"panel.left":8,"panel.right":8}}
+~~~
+
+The rule reader checks the end of the action sequence directly before a group of assertions. It requires exactly one matching location among the recognized assertions for the measured fields. If load alone is ambiguous, record enough preceding calls to identify the state. A successful match reports the file, action line, action count and source lines for the targets. A missing, reversed or ambiguous sequence needs review. The order and arguments also distinguish saved cases.
+
+Use the existing rules command, trace with a reviewed reference tree or restore with --infer. Without after the previous behavior remains. Conflicts can now include candidate action and assertion lines to investigate. Inspect them and rerun the workflow. Never choose the sequence because its expected value matches the candidate.
+
+Use up to 12 calls. Lua supports adjacent simple calls with zero arguments or one double-quoted string. JavaScript and TypeScript support standalone calls with string, safe nonnegative integer and boolean literals, including await. Keep each group in one block. Branches, dynamic arguments, aliases and asynchronous effects may not be captured. The helper reads the sequence from a probe and matches source syntax. It cannot verify which actions actually ran. Record only non-sensitive arguments.

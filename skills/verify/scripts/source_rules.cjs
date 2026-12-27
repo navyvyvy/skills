@@ -7,14 +7,46 @@ const ts = require(parser);
 const source = ts.createSourceFile(process.argv[3], fs.readFileSync(0, 'utf8'), ts.ScriptTarget.Latest, true);
 if (source.parseDiagnostics.length) throw Error('Invalid source');
 const rules = [];
-function emit(key, node, kind) {
+function checkpoint(statement) {
+  const siblings = statement.parent.statements;
+  if (!siblings) return {};
+  const after = [];
+  let anchor, offset;
+  for (let i = siblings.indexOf(statement)-1; i >= 0 && after.length < 12; --i) {
+    if (!ts.isExpressionStatement(siblings[i])) break;
+    let expr = siblings[i].expression;
+    if (ts.isAwaitExpression(expr)) expr = expr.expression;
+    if (!ts.isCallExpression(expr) || expr.questionDotToken) break;
+    const name = expr.expression.getText(source);
+    if (/^assert(\.|$)/.test(name)) {
+      if (after.length) break;
+      continue;
+    }
+    if (!/^[\w$]+(?:\.[\w$]+)*$/.test(name)) break;
+    const step = [name];
+    for (const arg of expr.arguments) {
+      if (ts.isStringLiteral(arg)) step.push(arg.text);
+      else if (ts.isNumericLiteral(arg) && Number.isSafeInteger(Number(arg.text))) step.push(Number(arg.text));
+      else if (arg.kind === ts.SyntaxKind.TrueKeyword || arg.kind === ts.SyntaxKind.FalseKeyword)
+        step.push(arg.kind === ts.SyntaxKind.TrueKeyword);
+      else return after.length ? {after,anchor,offset} : {};
+    }
+    if (!anchor) {
+      offset = expr.getStart(source);
+      anchor = source.getLineAndCharacterOfPosition(offset).line + 1;
+    }
+    after.unshift(step);
+  }
+  return after.length ? {after,anchor,offset} : {};
+}
+function emit(key, node, kind, scope = {}) {
   const line = source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1;
   let value;
   if (ts.isStringLiteral(node)) value = node.text;
   if (ts.isNumericLiteral(node) && Number.isSafeInteger(Number(node.text))) value = Number(node.text);
   if (node.kind === ts.SyntaxKind.TrueKeyword) value = true;
   if (node.kind === ts.SyntaxKind.FalseKeyword) value = false;
-  rules.push({key, line, kind, value});
+  rules.push({key, line, kind, value, ...scope});
 }
 function walkObject(key, node) {
   if (!ts.isObjectLiteralExpression(node)) return emit(key, node, 'constant');
@@ -36,7 +68,7 @@ function visit(n) {
       && ['assert.equal', 'assert.strictEqual'].includes(n.expression.getText(source)) && n.arguments.length >= 2) {
     const [actual, target] = n.arguments;
     const key = actual.getText(source);
-    if (/^[\w$]+(?:\(\{\}\))?(?:\.[\w$]+)*$/.test(key)) emit(key, target, 'assertion');
+    if (/^[\w$]+(?:\(\{\}\))?(?:\.[\w$]+)*$/.test(key)) emit(key, target, 'assertion', checkpoint(n.parent));
   }
   ts.forEachChild(n, visit);
 }

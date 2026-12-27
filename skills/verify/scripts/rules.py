@@ -9,10 +9,30 @@ import sys
 from observations import compare, fingerprint, read, unpack
 
 
+def lua_steps(lines, index):
+    # Only literal calls immediately before a contiguous assertion group.
+    while index and re.fullmatch(r'\s*assert\(.+\)\s*;?\s*', lines[index-1]):
+        index -= 1
+    anchor = index
+    steps = []
+    call = re.compile(r'([\w.]+)\(\s*(?:"([^"\\;]*)")?\s*\)')
+    for pos in range(index-1, -1, -1):
+        parts = lines[pos].strip().rstrip(';').split(';')
+        if not all(call.fullmatch(part.strip()) for part in parts):
+            break
+        for part in reversed(parts):
+            match = call.fullmatch(part.strip())
+            if not match or len(steps) == 12 or match[1] == 'assert':
+                return steps, anchor
+            steps.insert(0, [match[1]] if match[2] is None else [match[1], match[2]])
+    return steps, anchor
+
+
 def lua_rules(text):
     if re.search(r'\[=*\[|\\\r?\n', text):
         raise ValueError('unsupported multiline Lua')
-    for line, raw in enumerate(text.splitlines(), 1):
+    lines = text.splitlines()
+    for line, raw in enumerate(lines, 1):
         match = re.fullmatch(r'\s*assert\((.+)\)\s*;?\s*', raw)
         if not match or re.search(r'\bor\b|--|\\', raw):
             continue
@@ -31,6 +51,9 @@ def lua_rules(text):
             row = dict(key=key, line=line, kind='assertion')
             if re.fullmatch(r'-?(?:0|[1-9][0-9]*)|true|false', token):
                 row['value'] = json.loads(token)
+            steps, anchor = lua_steps(lines, line-1)
+            if steps:
+                row.update(after=steps, anchor=anchor)
             yield row
 
 
@@ -74,12 +97,38 @@ def decide(captures, rows):
     (a, x), (b, y), (c, z) = map(unpack, captures)
     if a != b or b != c or x.keys() != y.keys() or y.keys() != z.keys():
         return dict(status='review', reason='incompatible observations')
+    steps = captures[1].get('after')
+    if not steps:
+        rows = list(rows)
+    if steps:
+        matches = [row for row in rows if row['key'] in y and row.get('anchor')
+                   and fingerprint(row.get('after', [])[-len(steps):]) == fingerprint(steps)]
+        anchors = {(row['file'],row['anchor'],row.get('offset')) for row in matches}
+        if len(anchors) != 1:
+            return dict(status='review', reason='missing or ambiguous checkpoint', matches=len(anchors))
+        rows = matches
     evidence, blocked = infer(y, rows)
     unbound = sorted(k for k in y if fingerprint(x[k]) != fingerprint(y[k]) and k not in evidence)
     if blocked or not evidence or unbound:
-        return dict(status='review', reason='unsupported or conflicting evidence',
-                    conflicts=blocked, unbound=unbound, evidence=evidence)
+        result = dict(status='review', reason='unsupported or conflicting evidence',
+                      conflicts=blocked, unbound=unbound, evidence=evidence)
+        if blocked and not steps:
+            hints = []
+            for row in rows:
+                if row['key'] not in blocked or not row.get('after'):
+                    continue
+                hint = dict(file=row['file'], action_line=row['anchor'], assertion_line=row['line'])
+                if hint not in hints:
+                    hints.append(hint)
+                if len(hints) == 12:
+                    break
+            if hints:
+                result['checkpoints'] = hints
+        return result
     result = compare(x, y, z, list(evidence))
+    if steps:
+        file, line, _ = next(iter(anchors))
+        result['checkpoint'] = dict(file=file,line=line,actions=len(steps))
     return dict(result, evidence=evidence, required=sorted(evidence))
 
 

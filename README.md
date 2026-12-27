@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/download/v0.12.0/agent-skills-v0.12.0.zip)
+[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/download/v0.13.0/agent-skills-v0.13.0.zip)
 
 Four Codex skills for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
 
@@ -14,6 +14,8 @@ Four Codex skills for decisions that come up when you change a product, a docume
 [Recheck a past fix](skills/verify/references/restore.md) against the current commit using the same trusted check before and after the fix. [Mark independently required values](skills/verify/references/recurrence.md) to distinguish a partial return from a new rule violation.
 
 [Recover exact targets from existing tests and shared constants](skills/verify/references/rules.md) and inspect the source lines behind each result. [Trace a change to tests and consumers](skills/verify/references/trace.md) and inspect the shared definitions it relies on.
+
+When the expected value changes between steps, [match the recorded actions](skills/verify/references/rules.md#match-an-action-sequence) to the correct assertion.
 
 ## Try one
 
@@ -31,11 +33,11 @@ For local web apps, Verify can [find and check dialogs, tabs and language switch
 Paste this into Codex and keep the skills you want.
 
 ```text
-Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills at tag v0.12.0.
+Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills at tag v0.13.0.
 ```
 
 Restart Codex, then start your request with the skill name. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
 
-[Individual downloads](https://github.com/navyvyvy/skills/releases/tag/v0.12.0) · [Examples and tests](tests/README.md)
+[Individual downloads](https://github.com/navyvyvy/skills/releases/tag/v0.13.0) · [Examples and tests](tests/README.md)
 
 Inspired by · [pstack](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) · [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
