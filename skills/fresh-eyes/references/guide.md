@@ -1,19 +1,4 @@
----
-name: outside-in
-description: "Review a first encounter, instruction or handoff when a correct action may hide a mistaken expectation. Design neutral checks and audit claims about what participants understood or what caused improvement."
----
-
-# Outside In
-
-<!-- shared-principles:start -->
-Apply these once per task, even when several skills are active.
-
-- For substantial work, briefly explain the intended result in the user's language. Skip repeated introductions and respect exact output formats.
-- Check the assumption that could change the decision. Reproduce reported problems when possible. Revise your own explanation when evidence changes.
-- Choose the simplest complete approach. Look for existing rules or helpers by role and check a real use before duplicating them.
-- Stay within the requested scope. Preserve unrelated edits, data formats and approved exceptions. Verify ownership before removing shared data. A review permits no edits, and an edit grants no release permission.
-- When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
-<!-- shared-principles:end -->
+# Fresh Eyes · detailed guidance
 
 Start with one recipient, a decision and the last moment they can still choose correctly. A walkthrough suggests hypotheses. Only observed behavior counts as an observation.
 
@@ -37,4 +22,8 @@ Keep the participant prompt separate from the evaluator's answer key. Ask an ope
 
 State what would weaken the concern, what would support it and what remains inconclusive. When answers conflict with actions, preserve both. If the interface cannot reveal the rule, report an information gap instead of blaming the participant. Compare revisions on the same task with no hints.
 
-For a brief answer, give the narrow verdict, the decisive contrast and a neutral check with its interpretation. Cut optional changes first. For a runnable review or repeat study, use the [facilitator sheet](references/session.md). Match the user's language. Distinguish planned checks from completed tests.
+For a brief answer, give the narrow verdict, the decisive contrast and a neutral check with its interpretation. Cut optional changes first. For a runnable review or repeat study, use the [facilitator sheet](session.md). Match the user's language. Distinguish planned checks from completed tests.
+
+## Optional visible-copy check
+
+For repeated reviews with real text captures, compare the complete visible group, including fixed controls. Run `python scripts/check_view.py rules.json views.json` using [this example](view.md). Keep each locale and state separate. Check for repeated text and explicitly approved cues. Text alone cannot establish visibility, comprehension or correct behavior. If no capture exists, use the walkthrough instead.

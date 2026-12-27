@@ -1,6 +1,0 @@
-interface:
-  display_name: "Carry Forward"
-  short_description: "Preserve approved choices across revisions and handoffs"
-  default_prompt: "Use $carry-forward to recover the relevant decisions, find what drifted and preserve approved exceptions."
-policy:
-  allow_implicit_invocation: false

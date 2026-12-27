@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reuse"
+  short_description: "Trace shared changes and protect exceptions"
+  default_prompt: "Use $reuse to find the shared rule, its consumers and any independent exceptions."

@@ -1,6 +1,0 @@
-interface:
-  display_name: "Firsthand"
-  short_description: "Prioritize real outcomes and verify what must survive"
-  default_prompt: "Use $firsthand to resolve trade-offs, investigate the cause and check the result in my usual workflow."
-policy:
-  allow_implicit_invocation: false

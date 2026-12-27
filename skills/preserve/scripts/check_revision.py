@@ -78,20 +78,33 @@ def audit(before, after, approved):
     return result
 
 
+def progression(before, current, approved, previous):
+    prior = {x["path"]: x["issue"] for x in audit(before, previous, approved)}
+    latest = {x["path"]: x["issue"] for x in audit(before, current, approved)}
+    report = {"regressed": [], "remaining": [], "resolved": []}
+    for path in sorted(prior.keys() | latest.keys()):
+        state = "resolved" if path not in latest else "remaining" if path in prior else "regressed"
+        report[state].append({"path": path, "previous": prior.get(path), "current": latest.get(path)})
+    return {"current_status": "needs_review" if latest else "clean", **report}
+
+
 def main(args):
-    if len(args) != 3:
-        print("Usage: check_revision.py before.json after.json approved.json", file=sys.stderr)
+    track = len(args) == 5 and args[3] == "--previous"
+    if not track and len(args) != 3:
+        print("Usage: check_revision.py before.json after.json approved.json [--previous attempt.json]", file=sys.stderr)
         return 2
     try:
-        inputs = [read(path) for path in args]
+        inputs = [read(path) for path in args[:3]]
+        if track:
+            inputs.append(read(args[4]))
         for value in inputs:
             encode(value)
-        issues = audit(*inputs)
+        issues = progression(*inputs) if track else audit(*inputs)
     except (OSError, ValueError, RecursionError) as error:
         print(str(error), file=sys.stderr)
         return 2
     print(json.dumps(issues, indent=2))
-    return int(bool(issues))
+    return int(bool(issues["regressed"] or issues["remaining"])) if track else int(bool(issues))
 
 
 if __name__ == "__main__":

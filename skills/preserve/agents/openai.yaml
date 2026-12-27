@@ -1,0 +1,6 @@
+interface:
+  display_name: "Preserve"
+  short_description: "Keep approved changes across revisions"
+  default_prompt: "Use $preserve to check which approved changes survived and what drifted in the latest revision."
+policy:
+  allow_implicit_invocation: false

@@ -1,19 +1,6 @@
----
-name: reuse-trace
-description: "Trace which consumers should follow a shared rule and which must stay independent. Use when consolidating duplicated behavior or changing a shared default, formula, design style or template across outputs, especially when copies, overrides or historical versions can drift."
----
+# Reuse · detailed guidance
 
-# Trace the effect of one shared change
-
-<!-- shared-principles:start -->
-Apply these once per task, even when several skills are active.
-
-- For substantial work, briefly explain the intended result in the user's language. Skip repeated introductions and respect exact output formats.
-- Check the assumption that could change the decision. Reproduce reported problems when possible. Revise your own explanation when evidence changes.
-- Choose the simplest complete approach. Look for existing rules or helpers by role and check a real use before duplicating them.
-- Stay within the requested scope. Preserve unrelated edits, data formats and approved exceptions. Verify ownership before removing shared data. A review permits no edits, and an edit grants no release permission.
-- When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
-<!-- shared-principles:end -->
+For automatic file selection, use `python scripts/check_change.py --folder DIR` on a designated export directory. It inspects CSV headers directly inside that folder, skips symbolic links and never recurses. It needs one plan and one observation table or a single combined table. Ambiguous or missing pairs require explicit file paths. A combined table cannot prove coverage of absent rows.
 
 Start with one concrete decision. If the only work is calling a known component with a confirmed contract, use it directly. Skip the audit for a routine edit with no shared dependency.
 
@@ -27,7 +14,7 @@ Identify the approved rule, its owner, the trigger for a change and when each ou
 - Start again from the intended result. Look for the same decision expressed with different terms, constants, operands, conversions, labels or manual formatting. Inspect missing-input and offline branches. A reference search cannot find a copy that never calls the owner.
 - Identify the last step that can replace or freeze the result. A correct source and a stale delivered file can coexist. Distinguish a live link from a build or refresh step. State what you could not inspect.
 
-For difficult cases see [Decision examples](references/decisions.md). Use only the relevant section.
+For difficult cases see [Decision examples](decisions.md). Use only the relevant section.
 
 ## Resolve the mismatch
 
@@ -49,6 +36,8 @@ Report only useful differences. Tie each to a location or supplied identifier, e
 
 ## Optional check for recorded observations
 
-For a table of measured values, use [the CSV example](references/sample.csv) and run `python scripts/check_change.py observations.csv` from this skill directory. Use the exact header, unique identifiers and UTF-8. Record approved expectations separately from observed values. Compare like units and equivalent states. Fields are exact strings. Empty cells mean unknown, so encode a real empty value with an agreed explicit token. The script reads local CSV only. It does not discover consumers or capture outputs.
+For a table of measured values, use [the CSV example](sample.csv) and run `python scripts/check_change.py observations.csv` from this skill directory. Use the exact header, unique identifiers and UTF-8. Record approved expectations separately from observed values. Compare like units and equivalent states. Fields are exact strings. Empty cells mean unknown, so encode a real empty value with an agreed explicit token. The script reads local CSV only. It does not discover consumers or capture outputs.
 
 Exit 0 means all supplied rows matched. Exit 1 means missing evidence or a mismatch. Exit 2 means invalid input or a read error. A baseline discrepancy may predate the change. Treat findings as evidence about values only. Do not infer the dependency or coverage from a match.
+
+For repeated checks, separate the expected consumer list from observations. Run `python scripts/check_change.py --plan plan.csv observed.csv` with headers `id,expected_before,expected_after` and `id,observed_before,observed_after`. Include protected exceptions. A missing row is missing evidence. An extra row needs review. A passing subset cannot establish coverage. Keep single-file mode for ad hoc checks. For long tables, put `--summary` before `--plan` to show the row count, findings and current status. Never infer overall project readiness from a clean table.
