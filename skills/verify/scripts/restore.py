@@ -54,7 +54,23 @@ def measure(root, entries, probe):
         return data, ident, values
 
 
-def restore(root, fix, files, probe, record=False):
+def fixed_rules(root, entries, compiler):
+    from rules import extract
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, oid in entries.items():
+            path = Path(tmp) / name
+            if path.suffix not in {'.lua', '.js', '.ts', '.mjs', '.cjs'}:
+                continue
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open('xb') as f:
+                f.write(git(root, 'cat-file', 'blob', oid))
+            for row in extract(path, compiler):
+                yield dict(row, file=name)
+
+
+def restore(root, fix, files, probe, record=False, infer=False, compiler=None):
+    if infer and record:
+        raise ValueError('review inferred fields before recording an explicit probe')
     root = root.resolve()
     if git(root, 'rev-parse', '--show-prefix').strip():
         raise ValueError('use the repository root')
@@ -84,6 +100,11 @@ def restore(root, fix, files, probe, record=False):
     (bad, a, x), (fixed, b, y), (_, c, z) = samples
     if a != b or b != c:
         return dict(report, reason='incompatible observations')
+    if infer:
+        from rules import decide
+        evidence = fixed_rules(root, snapshots[1], compiler)
+        report.update(decide([sample[0] for sample in samples], evidence))
+        return report
     report.update(compare(x, y, z, required_fields(fixed)))
     if record and report['status'] != 'review':
         report['cache'] = learn(root, bad, fixed)
@@ -97,9 +118,11 @@ if __name__ == '__main__':
     parser.add_argument('--files', nargs='+', required=True)
     parser.add_argument('--trusted-probe', type=Path, required=True)
     parser.add_argument('--learn', action='store_true')
+    parser.add_argument('--infer', action='store_true', help='infer targets from selected fixed files')
+    parser.add_argument('--typescript', type=Path)
     args = parser.parse_args()
     try:
-        result = restore(args.root, args.fix, args.files, args.trusted_probe, args.learn)
+        result = restore(args.root, args.fix, args.files, args.trusted_probe, args.learn, args.infer, args.typescript)
     except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError) as exc:
         result = dict(status='review', reason=str(exc) if type(exc) is ValueError
                       else 'check repository, probe, timeout and cache')

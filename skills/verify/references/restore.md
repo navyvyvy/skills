@@ -30,3 +30,5 @@ The probe receives a temporary folder as its working directory and first argumen
 - The parent, fix and HEAD are each measured twice in fresh folders. Uncommitted changes are excluded. Verify the actual working result separately before claiming completion.
 - Exit 0 means the measured change held and controls stayed stable. Exit 1 means a full return or a [partial return or violation of an explicit rule](recurrence.md) in a reviewed probe. Exit 2 means review. Inspect individual fields for partial returns, drift or missing evidence. Rerun the real workflow to establish impact.
 - No cache by default. After confirming the history and measurements, append `--learn` to save the changed fields and stable controls for [later checks](recurrence.md) on any result except review. Duplicate records are refused.
+
+Use [source inference](rules.md) with --infer to derive independent requirements from reviewed fixed files without a manual list.

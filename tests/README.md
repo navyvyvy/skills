@@ -17,3 +17,5 @@ Run `python -B tests/history.py` to check project isolation and regression evide
 Run `python -B tests/restore.py` to check Git snapshots, unchanged controls, unstable probes and opt-in storage in a temporary repository.
 
 Run python -B tests/partial.py to check independent field requirements, mixed evidence and saved probe identity.
+
+Run python -B tests/rules_test.py for rule extraction. Set VERIFY_TYPESCRIPT to an absolute trusted typescript/lib/typescript.js file to include JS and TS checks.
