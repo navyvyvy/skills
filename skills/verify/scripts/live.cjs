@@ -29,7 +29,7 @@ async function capture(browser,root,plan,variant=''){
       if(!/^[a-zA-Z0-9_/-]+\.html$/.test(entry))throw Error('invalid entry');
       await page.goto(origin+'/'+entry,{waitUntil:'load',timeout:15000});
       if(variant)await page.addStyleTag({content:variant});
-      const steps=await discover(page,root);
+      const steps=await discover(page,root,plan.goal);
       for(const step of steps){
         await act(page,step);
         await page.evaluate(async()=>{await document.fonts.ready;
@@ -58,9 +58,12 @@ async function launch(){
 }
 module.exports={launch,capture};
 if(require.main===module)(async()=>{
- const [flag,root,dest,entry]=process.argv.slice(2);
- if(flag!=='--trusted-local'||!dest||fs.existsSync(dest))throw Error('node live.cjs --trusted-local SNAPSHOT NEW_CAPTURE.json [entry.html]');
- const plan={entry,sizes:[[360,800],[1280,900]]};
+ const args=process.argv.slice(2),pos=args.indexOf('--goal');
+ const goal=pos<0?undefined:args.splice(pos,2)[1];
+ if((pos>=0&&!goal?.trim())||args.includes('--goal')||args.length>4)throw Error('Supply one nonempty --goal and at most one entry page');
+ const [flag,root,dest,entry]=args;
+ if(flag!=='--trusted-local'||!dest||fs.existsSync(dest))throw Error('node live.cjs --trusted-local SNAPSHOT NEW_CAPTURE.json [entry.html] [--goal "short request"]');
+ const plan={entry,goal,sizes:[[360,800],[1280,900]]};
  const browser=await launch();
  try{const rows=await capture(browser,root,plan);fs.writeFileSync(dest,JSON.stringify(rows,null,2),{flag:'wx'});
    if(rows.some(r=>r.errors.length||r.missing.length||r.blocked.length||!Object.keys(r.state.rows).length||r.state.duplicates.length)){

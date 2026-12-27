@@ -23,3 +23,5 @@ Apply these once per task, even when several skills are active.
 Use [detailed probes](references/guide.md) for repeated accumulation, competing metrics, audience-specific wording and tests that pass for the wrong reason.
 
 For a trusted local web app, check existing browser tests and the controls that lead to the reported state. The optional [local workflow checker](references/local-web.md) can discover supported language switches, dialogs and tabs, then compare their rendered controls before and after a change. Confirm each requested state was reached. Keep missing steps and unsupported environments open.
+
+For a specific screen, use --goal with a short positive phrase that names the control and requested language. Preserve the user's scope. Run separate checks for independent targets. If a request cannot be mapped confidently, report the missing path and use the project's native test. Omit --goal to retain broad discovery.

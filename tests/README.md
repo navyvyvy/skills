@@ -9,3 +9,5 @@ Run `python tests/checks.py` from the repository root with Python 3.10+. The sui
 Run node tests/verify-web.cjs with Node.js, Playwright, Chromium and Python. It uses temporary local fixtures. See the [workflow guide](../skills/verify/references/local-web.md) for setup and limits.
 
 브라우저 검사는 임시 예제로 대화상자와 탭 전환, 패딩 변화, 누락된 상태, 지원하지 않는 동작을 확인합니다.
+
+Run `node tests/routes.cjs` to check route selection without a browser. 같은 명령으로 브라우저 없이 경로 선택과 모호한 요청 처리를 검사합니다.

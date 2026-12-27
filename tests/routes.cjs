@@ -1,0 +1,18 @@
+const assert=require('node:assert/strict');
+const {select}=require('../skills/verify/scripts/scope.cjs');
+const dialog={label:'Preferences',kind:'dialog',b:'preferences',id:'prefsDialog'};
+const meta={language:'ko',langs:['ko','en'],links:[dialog,{kind:'dialog',id:'billingDialog',label:'Billing',b:'bill'}]};
+const tests=[{opener:'Choose theme',dialog:'Themes',source:'ui.spec.js:10',follow:{click:'[data-info="dark"]',ready:'#note',expected:'Dark'}}];
+const plan=q=>select(meta,tests,q);
+assert.deepEqual(plan('English Preferences').map(s=>s.name),['initial','language en','en open prefsDialog','en close prefsDialog','language ko']);
+assert.deepEqual(plan('한국어 Preferences').map(s=>s.name),['initial','ko open prefsDialog','ko close prefsDialog']);
+assert.equal(plan('한영 Preferences').length,7);
+assert.equal(plan('언어 왕복').length,3);
+assert.equal(plan('Choose theme').length,3);
+assert.equal(plan('Choose theme guide').length,4);
+assert.equal(plan('Choose theme guide')[2].expected,'Dark');
+for(const q of ['','Unknown','Settings','English checkout','영어 내역','Preferences and Billing','Preferences 말고 Billing','Choose theme without guide','Billing 설명','Preferences 및 내역','영어 구매','Preferences 제외'])assert.throws(()=>plan(q),/Review required/);
+assert.throws(()=>select({...meta,langs:['ko']},tests,'영어 Preferences'),/Review required/);
+assert.throws(()=>select({...meta,links:[dialog,dialog]},tests,'Preferences'),/Review required/);
+assert.throws(()=>select({...meta,langs:['ko','en','de']},tests,'언어 전환'),/Review required/);
+console.log('Scoped route checks passed');

@@ -13,6 +13,9 @@ async function run(){
   write('<button type=button id=open aria-controls=box aria-haspopup=dialog onclick="box.showModal()">Details</button><dialog id=box><button id=done type=button onclick="box.close()">Close</button></dialog>');
   const a=await capture(browser,root,p);
   assert.equal(a.length,3);
+  const scoped=await capture(browser,root,{...p,goal:'Details'});
+  assert.equal(scoped.length,3);
+  await assert.rejects(capture(browser,root,{...p,goal:'unknown panel'}),/Review required/);
   const compare=(rows,n)=>{
     for(const [name,value] of [['a',a],['b',rows]])fs.writeFileSync(path.join(root,name+'.json'),JSON.stringify(value));
     const proc=spawnSync(process.env.PYTHON||'python',['-B',path.join(dir,'live_check.py'),path.join(root,'a.json'),path.join(root,'b.json')],{encoding:'utf8'});
@@ -26,6 +29,8 @@ async function run(){
   write('<button type=button role=tab aria-selected=true aria-controls=a id=x onclick="a.hidden=false;b.hidden=true;this.ariaSelected=true;y.ariaSelected=false">Overview</button><button type=button role=tab aria-selected=false aria-controls=b id=y onclick="a.hidden=true;b.hidden=false;this.ariaSelected=true;x.ariaSelected=false">Details</button><section role=tabpanel id=a>A</section><section role=tabpanel id=b hidden>B</section>');
   const tabs=await capture(browser,root,p);
   assert.deepEqual(tabs.map(t=>t.name),['initial','tab b','tab a']);
+  const focused=await capture(browser,root,{...p,goal:'Details'});
+  assert.deepEqual(focused.map(t=>t.name),['initial','en tab b','en tab a']);
   write('<button type=button>Plain</button>');
   await assert.rejects(capture(browser,root,p),/no supported transitions/);
   write('<button type=button id=open aria-controls=box aria-haspopup=dialog>Delete</button><dialog id=box></dialog>');

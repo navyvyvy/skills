@@ -18,6 +18,21 @@ python -B scripts/live_check.py before.json after.json
 
 Each directory defaults to index.html. A relative entry like ui/index.html can follow the output filename. The helper serves local assets in fresh browser contexts at 360 and 1280 CSS pixels wide. It restricts requests to local files, disables service workers and blocks form submissions. The controls do not provide a security sandbox. Keep captures private. They may contain local paths, selectors and visible text.
 
+## Focus on a request
+
+A broad run may open a dialog only after changing the language. If a problem is specific to one language, give the runner a short target using a visible label, stable control ID or the opener name from a test. Use the same goal for both captures. For a dialog labeled Preferences that starts in Korean and supports English, try
+
+~~~sh
+node scripts/live.cjs --trusted-local BEFORE before.json --goal "한영 Preferences 확인"
+node scripts/live.cjs --trusted-local AFTER after.json --goal "한영 Preferences 확인"
+python -B scripts/live_check.py before.json after.json
+~~~
+
+- Use English or 영어 for English, Korean or 한국어 for Korean, and 한영 or both languages for two locales. A language-only goal such as 영어 전환 확인 switches and returns. A control name alone uses the starting locale. A focused tab check returns to the previously active tab.
+- Use a literal test opener plus guide or 설명 to include an information step when a matching assertion exists. Opening and closing the dialog alone skips this extra click. The runner never treats the goal as executable code.
+- Review the initial step.scope, actual click list, locales and reported controls. The goal selects routes, not individual findings. All measured controls in a visited state are still compared.
+- Matching uses labels and a limited set of Korean and English phrases. It can miss paraphrases and additional clauses. If a request includes exceptions, preserve them while selecting positive targets. Do not silently expand a rejected goal into a broad run. Treat missing, ambiguous and unsupported targets as review items.
+
 ## What is discovered
 
 - Paired button[data-lang] controls with an observable document language. The runner switches away and back.

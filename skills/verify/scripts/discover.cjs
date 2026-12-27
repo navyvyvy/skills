@@ -30,7 +30,7 @@ function tests(root){
   walk(root,0);
   return flows;
 }
-async function discover(page,root){
+async function discover(page,root,goal){
   const meta=await page.evaluate(()=>{
     const valid=s=>/^[a-zA-Z_][\w-]*$/.test(s);
     const visible=n=>n.checkVisibility({checkOpacity:true,checkVisibilityCSS:true})&&!n.disabled;
@@ -41,11 +41,19 @@ async function discover(page,root){
     for(const b of buttons){
       const id=b.getAttribute('aria-controls'),target=document.getElementById(id);
       if(!target||!valid(b.id)||!valid(id))continue;
-      if(target.matches('dialog')&&b.getAttribute('aria-haspopup')==='dialog')links.push({kind:'dialog',id,b:b.id});
-      if(target.matches('[role=tabpanel]')&&b.getAttribute('role')==='tab')links.push({kind:'tab',id,b:b.id,active:b.getAttribute('aria-selected')==='true'});
+      const label=b.getAttribute('aria-label')||b.innerText;
+      if(target.matches('dialog')&&b.getAttribute('aria-haspopup')==='dialog')links.push({kind:'dialog',id,b:b.id,label});
+      if(target.matches('[role=tabpanel]')&&b.getAttribute('role')==='tab')links.push({kind:'tab',id,b:b.id,label,active:b.getAttribute('aria-selected')==='true'});
     }
     return {language,langs,links};
   });
+  if(goal!==undefined){
+    const flows=[];
+    for(const t of tests(root)){
+      if(await page.getByRole('button',{name:t.opener}).count()===1)flows.push(t);
+    }
+    return require('./scope.cjs').select(meta,flows,goal);
+  }
   const steps=[{name:'initial',ready:'body',source:'entry'}];
   const language=v=>({name:'language '+v,click:'button[data-lang="'+v+'"]',ready:'html[lang="'+v+'"]',lang:v,source:'button[data-lang] + html[lang]'});
   const other=meta.langs.find(v=>v!==meta.language);

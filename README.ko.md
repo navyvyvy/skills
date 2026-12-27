@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[English](README.md) · [스킬 4개 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.6.0/agent-skills-v0.6.0.zip)
+[English](README.md) · [스킬 4개 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.7.0/agent-skills-v0.7.0.zip)
 
 제품이나 문서, 작업 방식을 바꿀 때 쓰는 Codex 스킬 네 가지입니다. 지금 확인하려는 질문에 맞춰 하나만 골라 쓸 수 있습니다.
 
@@ -20,18 +20,18 @@
 - **Fresh Eyes** — “처음 쓰는 사람이 초기화 버튼을 누르기 전에 결과를 예상하는지 어떻게 확인할까?”
 - **Preserve** — “새 기본값에 맞춰 도움말을 고쳐 줘. 승인한 경고문과 모바일 문구는 그대로 둬.”
 
-로컬 웹 앱에서는 Verify가 기존 테스트와 화면 요소를 읽고 [대화상자·탭·언어 전환을 찾아 검사](skills/verify/references/local-web.md)할 수 있습니다.
+로컬 웹 앱에서는 Verify가 기존 테스트와 화면 요소를 읽고 [대화상자·탭·언어 전환을 찾아 검사](skills/verify/references/local-web.md)합니다. 버튼 이름과 언어를 지정해 검사 범위를 좁힐 수 있습니다.
 
 ## 설치
 
 아래 문장에서 원하는 스킬만 남기고 Codex에 입력하세요.
 
 ```text
-$skill-installer로 navyvyvy/skills의 v0.6.0 태그에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve를 설치해 줘.
+$skill-installer로 navyvyvy/skills의 v0.7.0 태그에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve를 설치해 줘.
 ```
 
 Codex를 다시 시작한 뒤 요청 앞에 스킬 이름을 붙이세요. 각 스킬은 독립적으로 작동하며 [공통 작업 원칙](PRINCIPLES.md)을 포함합니다.
 
-[개별 다운로드](https://github.com/navyvyvy/skills/releases/tag/v0.6.0) · [예제와 테스트](tests/README.md)
+[개별 다운로드](https://github.com/navyvyvy/skills/releases/tag/v0.7.0) · [예제와 테스트](tests/README.md)
 
 참고한 작업 원칙 · [pstack](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) · [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
