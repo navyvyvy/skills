@@ -47,7 +47,13 @@ with tempfile.TemporaryDirectory() as folder:
     learn(a,old,fixed)
     assert not check(b,old)
     assert check(a,old)[0]['status']=='returned'
-    assert check(a,sample(0,'new issue'))[0]['status']=='held'
+    assert check(a,fixed)[0]['status']=='held'
+    drift = check(a,sample(0,'new issue'))[0]
+    assert drift['status']=='review' and drift['changed_controls']==['other']
+    partial = check(a,sample(5,'new issue'))[0]
+    assert partial['status']=='review' and partial['matched_failure_fields']==['offset']
+    for values in [dict(offset=0),dict(offset=0,other='stable',extra=True)]:
+        assert check(a,dict(probe='layout',values=values))[0]['status']=='review'
     assert check(a,sample(1))[0]['status']=='review'
     assert check(a,sample(5,label='elsewhere'))[0]['status']=='not_exercised'
     assert check(a)[0]['status']=='not_exercised'
@@ -64,6 +70,19 @@ with tempfile.TemporaryDirectory() as folder:
     else:raise AssertionError('existing evidence was overwritten')
     entry=next(store_dir(a).glob('*.json'))
     assert 'stable' not in entry.read_text() and 'layout' not in entry.read_text()
+    import json
+    from observations import digest
+    v1 = json.loads(entry.read_text())
+    del v1['controls']
+    v1['version'] = 1
+    prior = entry.with_name(digest(v1)[:20]+'.json')
+    prior.write_text(json.dumps(v1))
+    assert len(check(a,fixed))==1
+    entry.unlink()
+    assert check(a,fixed)[0]['status']=='review'
+    learn(a,old,fixed)
+    assert check(a,fixed)[0]['status']=='held' and prior.exists()
+    prior.unlink()
     entry.write_text('{}')
     assert check(a,old)[0]['status']=='review'
 print('History and measurement checks passed')

@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from observations import digest, learn, replay, unpack
+from observations import compare, digest, learn, unpack
 
 
 def git(root, *args):
@@ -52,18 +52,6 @@ def measure(root, entries, probe):
         data = json.loads(raw)
         ident, values = unpack(data)
         return data, ident, values
-
-
-def compare(x, y, z):
-    if x.keys() != y.keys() or y.keys() != z.keys():
-        return dict(status='review', reason='incompatible observations')
-    result = replay(x, y, z)
-    if not result['observations']:
-        return dict(result, reason='no measured change')
-    drift = sorted(k for k in x if k not in result['observations'] and digest(z[k]) != digest(y[k]))
-    if drift:
-        return dict(result, status='review', changed_controls=drift)
-    return result
 
 
 def restore(root, fix, files, probe, record=False):

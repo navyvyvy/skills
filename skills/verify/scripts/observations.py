@@ -19,6 +19,24 @@ def replay(broken,fixed,current):
     if broken.keys()!=fixed.keys():status='review'
     return dict(status=status,observations=results)
 
+def compare(x, y, z):
+    """Use the same decision for raw measurements and cached fingerprints."""
+    result = replay(x, y, z)
+    if x.keys() != y.keys() or y.keys() != z.keys():
+        result.update(status='review', reason='incompatible observations')
+    elif not result['observations']:
+        result.update(reason='no measured change')
+    else:
+        drift = sorted(k for k in x if k not in result['observations']
+                       and fingerprint(z[k]) != fingerprint(y[k]))
+        if drift:
+            result.update(status='review', changed_controls=drift)
+    hits = [k for k, status in result['observations'].items() if status == 'returned']
+    if hits and result['status'] == 'review':
+        result['matched_failure_fields'] = hits
+    return result
+
+
 def digest(value):
     return hashlib.sha256(fingerprint(value).encode()).hexdigest()
 
@@ -55,7 +73,8 @@ def learn(root,broken,fixed):
     if a!=b or not x or x.keys()!=y.keys():raise ValueError('incompatible probes, controls or checkpoints')
     changes={digest(k):[digest(x[k]),digest(y[k])] for k in x if fingerprint(x[k])!=fingerprint(y[k])}
     if not changes:raise ValueError('no differentiating observation')
-    case=dict(version=1,scope=digest(str(root)),probe=a,changes=changes)
+    controls = {digest(k):digest(x[k]) for k in x if digest(k) not in changes}
+    case=dict(version=2,scope=digest(str(root)),probe=a,changes=changes,controls=controls)
     folder=store_dir(root)
     if folder.is_symlink():raise ValueError('unexpected symlink')
     folder.mkdir(exist_ok=True)
@@ -70,19 +89,38 @@ def check(root,current=None):
     actual={digest(k):digest(v) for k,v in values.items()}
     local_names={digest(k):k for k in values}
     output=[]
+    replacements=set()
+    legacy={}
     for path in sorted(folder.glob('*.json')):
         record=dict(case=path.stem,status='review')
         try:
             case=read(path)
-            if case['scope']!=digest(str(root)) or case['version']!=1 or digest(case)[:20]!=path.stem:raise ValueError()
+            if case['scope']!=digest(str(root)) or case['version'] not in (1,2) or digest(case)[:20]!=path.stem:raise ValueError()
             if case['probe']!=probe:
                 record['status']='not_exercised'
             else:
-                x,y=zip(*case['changes'].values())
-                fields=list(case['changes'])
-                result=replay(dict(zip(fields,x)),dict(zip(fields,y)),actual)
-                result['observations']={local_names.get(k,k):v for k,v in result['observations'].items()}
+                pairs = case['changes']
+                if not isinstance(pairs, dict) or not pairs:
+                    raise ValueError()
+                controls = case['controls'] if case['version'] == 2 else {}
+                if not isinstance(controls, dict) or controls.keys() & pairs.keys():
+                    raise ValueError()
+                before, after = controls.copy(), controls.copy()
+                for k, pair in pairs.items():
+                    if not isinstance(pair, list) or len(pair) != 2 or pair[0] == pair[1]:
+                        raise ValueError()
+                    before[k], after[k] = pair
+                result = compare(before, after, actual)
+                if case['version'] == 2:
+                    replacements.add(digest(pairs))
+                else:
+                    legacy[path.stem] = digest(pairs)
+                    result.update(status='review', reason='legacy case lacks controls, relearn this probe')
+                for field in ('matched_failure_fields', 'changed_controls'):
+                    if field in result:
+                        result[field] = [local_names.get(k,k) for k in result[field]]
+                result['observations'] = {local_names.get(k,k):v for k,v in result['observations'].items()}
                 record.update(result)
         except (KeyError,ValueError,TypeError,OSError,AttributeError):pass
         output.append(record)
-    return output
+    return [row for row in output if legacy.get(row["case"]) not in replacements]
