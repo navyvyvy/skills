@@ -15,19 +15,18 @@ Apply these once per task, even when several skills are active.
 - When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
 <!-- shared-principles:end -->
 
-1. Separate the symptom from the proposed cause. State what would differ if the strongest alternative were true.
-2. Follow the ordinary path from input to the delivered result. Hold the main priority fixed. Compare a failure with one nearby success, including a reopen if relevant. A passing intermediate check cannot establish the final outcome.
-3. If the symptom returns after two fixes, question their shared assumption. Find the first step where the explanations diverge before editing again. Recheck a result that already passed.
-4. Report what changed your conclusion, what you actually tested and what remains uncertain. Stop when the decision is settled.
+Test the strongest alternative against a nearby success. After two failed fixes, revisit the shared assumption. Report what you observed and what remains open.
 
-Use [detailed probes](references/guide.md) for repeated accumulation, competing metrics, audience-specific wording and tests that pass for the wrong reason.
+Use only the checks the task needs.
 
-## Choose checks by risk
+- [Trace changed code](references/trace.md) and [record timing](references/record.md) in a trusted copy.
+- [Check recurrence](references/recurrence.md), [recover measurements](references/restore.md) and [verify independent targets](references/rules.md). Use session records only on request. Separate partial returns from unverified cases.
+- [Check rendered controls](references/local-web.md) or use [specialized probes](references/guide.md).
 
-- Changes. [Trace tests and shared consumers](references/trace.md). Run only trusted checks. For timing issues, [record calls and state](references/record.md) and verify completion before the assertion.
-- Saves and exports. [Find a reader and reopen the new file](references/outcome.md). Include one protected field.
-- Recurrence. [Check recent fixes and measured failures](references/recurrence.md). Use local session records only on request. Match project, scenario and controls. [Recover missing evidence](references/restore.md) with a trusted probe. Rerun before confirming recurrence. Count each case once and separate confirmed, partial and unverified results.
-- Partial returns. Identify independent requirements from the request, tests or shared rules. [Check source lines and action order](references/rules.md) before accepting inferred targets. Leave ambiguous changes open.
-- Screens. Start with existing browser tests. For a trusted app, [check rendered controls](references/local-web.md) before and after. Use one positive --goal per target and language. Confirm the state was reached. Fall back to native tests if mapping fails.
+## Saves and exports
 
-Report skipped paths. For a completed save or export, compare every required value after reopening. Missing output or wrong fields are mismatches. Unreadable output needs review.
+Agree on the requested values and one protected field before running the producer. [Reopen the fresh file](references/outcome.md) with a trusted reader. Prefer the checker's field comparison when supported. If execution or freshness is uncertain, stop for review.
+
+For a separate manual verdict, give the reviewer only the expected fields, the readback or its failure status, and this rule:
+
+Compare every required value after reopening. Missing output or wrong fields are mismatches. Unreadable output needs review.
