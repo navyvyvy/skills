@@ -17,7 +17,7 @@ Four Codex skills for decisions that come up when you change a product, a docume
 
 When the expected value changes between steps, [match the recorded actions](skills/verify/references/rules.md#match-an-action-sequence) to the correct assertion. [Record test execution](skills/verify/references/record.md) to inspect call order, observed state changes and async completion signals.
 
-[Reopen a fresh save or export](skills/verify/references/outcome.md) to check the values the user receives.
+[Find existing readers and reopen a fresh save or export](skills/verify/references/outcome.md) to check requested and protected values. Automatic selection uses only the external readers you approve.
 
 ## Try one
 

@@ -17,7 +17,7 @@
 
 같은 값의 기준이 동작 전후로 달라지면 [기록한 동작 순서](skills/verify/references/rules.md#match-an-action-sequence)로 검사 시점을 구분합니다. [테스트 실행을 기록](skills/verify/references/record.md)해 실제 호출과 상태 변화, 비동기 작업의 완료 신호를 확인할 수 있습니다.
 
-저장이나 내보내기가 끝나면 [새 파일을 다시 열어](skills/verify/references/outcome.md) 요청한 값이 반영됐는지 확인합니다.
+저장이나 내보내기 후 [기존 판독 코드를 찾고 새 파일을 다시 열어](skills/verify/references/outcome.md) 요청한 값과 유지할 값을 확인합니다. 외부 판독기는 직접 승인한 목록에서만 선택합니다.
 
 ## 사용 예시
 

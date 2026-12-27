@@ -15,10 +15,6 @@ Apply these once per task, even when several skills are active.
 - When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
 <!-- shared-principles:end -->
 
-For changed code, [trace direct tests, shared dependencies and consumers](references/trace.md). Inspect each relevant use and run only trusted checks. When order or timing matters, [record calls and observed state](references/record.md) in a trusted copy. Check whether the awaited operation completed before the relevant assertion. For a save or export, [reopen the fresh output](references/outcome.md) and check the requested result plus a protected field. Report skipped paths and distinguish a passing command from demonstrated coverage.
-
-For repeat reports, follow [project history and regression checks](references/recurrence.md). If measurements are missing, [recover them from a reviewed fix](references/restore.md) with a trusted probe. Check recent changes and previously measured failures first. Use local session records only on request. Match the project, scenario and controls. Rerun a relevant check on the current result, and distinguish a repeated report, a reversed edit and an observed recurrence. Report confirmed cases, partial matches and unverified cases separately. Count each case once. Before classifying a partial return, identify independent requirements in the request, tests or shared rules. When exact targets are missing, [infer them from reviewed assertions or constants](references/rules.md) and check the cited source lines. If a value depends on the stage, match the [recorded actions](references/rules.md#match-an-action-sequence) before comparing it. Keep ambiguous changes under review.
-
 1. Separate the symptom from the proposed cause. State what would differ if the strongest alternative were true.
 2. Follow the ordinary path from input to the delivered result. Hold the main priority fixed. Compare a failure with one nearby success, including a reopen if relevant. A passing intermediate check cannot establish the final outcome.
 3. If the symptom returns after two fixes, question their shared assumption. Find the first step where the explanations diverge before editing again. Recheck a result that already passed.
@@ -26,6 +22,12 @@ For repeat reports, follow [project history and regression checks](references/re
 
 Use [detailed probes](references/guide.md) for repeated accumulation, competing metrics, audience-specific wording and tests that pass for the wrong reason.
 
-For a trusted local web app, check existing browser tests and the controls that lead to the reported state. The optional [local workflow checker](references/local-web.md) can discover supported language switches, dialogs and tabs, then compare their rendered controls before and after a change. Confirm each requested state was reached. Keep missing steps and unsupported environments open.
+## Choose checks by risk
 
-For a specific screen, use --goal with a short positive phrase that names the control and requested language. Preserve the user's scope. Run separate checks for independent targets. If a request cannot be mapped confidently, report the missing path and use the project's native test. Omit --goal to retain broad discovery.
+- Changes. [Trace tests and shared consumers](references/trace.md). Run only trusted checks. For timing issues, [record calls and state](references/record.md) and verify completion before the assertion.
+- Saves and exports. [Find a reader and reopen the new file](references/outcome.md). Include one protected field.
+- Recurrence. [Check recent fixes and measured failures](references/recurrence.md). Use local session records only on request. Match project, scenario and controls. [Recover missing evidence](references/restore.md) with a trusted probe. Rerun before confirming recurrence. Count each case once and separate confirmed, partial and unverified results.
+- Partial returns. Identify independent requirements from the request, tests or shared rules. [Check source lines and action order](references/rules.md) before accepting inferred targets. Leave ambiguous changes open.
+- Screens. Start with existing browser tests. For a trusted app, [check rendered controls](references/local-web.md) before and after. Use one positive --goal per target and language. Confirm the state was reached. Fall back to native tests if mapping fails.
+
+Report skipped paths. For a completed save or export, compare every required value after reopening. Missing output or wrong fields are mismatches. Unreadable output needs review.

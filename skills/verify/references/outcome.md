@@ -2,6 +2,12 @@
 
 A completed call can leave an old preference, an empty export or a video with the wrong duration. State the requested outcome and one neighboring property to preserve before running the test. Choose a reliable reader for the delivered file. Keep the expected values independent of the candidate output.
 
+## Find an existing reader
+
+Run python scripts/readers.py PROJECT out/book.epub from the skill folder. Inspect the reported file and line pairs. The scan looks for nearby read and decode operations, archive entry access, or media metadata and measurements. It reads up to 3,000 source files of at most 2 MB each, skipping common build and dependency folders. A candidate can be a comment or an unrelated operation. Nested calls, wrappers and other languages may be missed. Check the actual consumer and use a native test when available. A writer or download assertion alone cannot establish what was saved.
+
+Discovery runs no project code. For multiple independently reviewed external Python adapters, replace --trusted-reader PATH with --reader-pool ABSOLUTE_A.py ABSOLUTE_B.py. Supply only trusted readers that accept a file path and print a JSON object. Selection recognizes a literal branch such as if path.suffix == '.epub' in the Python syntax tree. It checks the exact suffix only. It cannot establish which variable is tested, whether the branch runs or whether the fields mean what you expect. Review that contract first. Zero or multiple matching adapters stop the run before the producer starts. Use --trusted-reader for a specific adapter or unsupported dispatch style.
+
 ## Check a fresh file
 
 Use the [recording prerequisites](record.md) in a disposable trusted project. Review the producer and any adapter. They run with host access. Use a new artifact name and an existing output directory. The test itself must write that path. The helper refuses an existing target before executing the test.

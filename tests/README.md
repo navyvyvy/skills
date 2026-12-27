@@ -27,3 +27,5 @@ Run python -B tests/checkpoints.py for ordered actions and ambiguous checkpoints
 Run python -B tests/record_test.py to test runtime recording. Set VERIFY_TYPESCRIPT as above and use Node.js 24 to include JS execution and promise timing.
 
 Run python -B tests/outcome_test.py to check JSON and ZIP evidence. Set VERIFY_TYPESCRIPT as above for the fresh output and reader tests.
+
+Run python -B tests/readers_test.py to check discovery and ambiguous reader selection.

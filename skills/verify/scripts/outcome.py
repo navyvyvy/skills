@@ -10,6 +10,7 @@ import zipfile
 
 from observations import fingerprint
 from record import record
+from readers import select
 
 
 def unique(pairs):
@@ -73,7 +74,7 @@ def snapshot(path, target=None):
     return digest.digest()
 
 
-def verify(root, test, action, artifact, expected, compiler=None, lua=None, reader=None, kind='json'):
+def verify(root, test, action, artifact, expected, compiler=None, lua=None, reader=None, kind='json', pool=None):
     root = root.resolve()
     path = root / artifact
     if (Path(artifact).is_absolute() or '..' in Path(artifact).parts or path.resolve()!=path
@@ -84,6 +85,12 @@ def verify(root, test, action, artifact, expected, compiler=None, lua=None, read
     if not isinstance(expected,dict) or not expected or not all(isinstance(k,str) and k.strip() for k in expected):
         raise ValueError('provide named expectations')
     fingerprint(expected)
+    if pool is not None:
+        if reader:
+            raise ValueError('choose a single reader mode')
+        reader = select(root, artifact, pool)
+        if reader is None:
+            return dict(status='review',reason='no unique approved reader',executed=False)
     if reader and (not reader.is_absolute() or reader.resolve().is_relative_to(root)
                    or not reader.is_file() or reader.suffix!='.py'):
         raise ValueError('select an external trusted Python reader')
@@ -127,12 +134,13 @@ if __name__ == '__main__':
     parser.add_argument('--lua-runner', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--trusted-reader', type=Path)
+    mode.add_argument('--reader-pool', type=Path, nargs='+')
     mode.add_argument('--format', choices=['json','zip'], default='json')
     args = parser.parse_args()
     try:
         result = verify(args.root,args.trusted_test,args.action,args.artifact,
                         object_data(args.expect.read_bytes()),args.typescript,args.lua_runner,
-                        args.trusted_reader,args.format)
+                        args.trusted_reader,args.format,args.reader_pool)
     except (OSError,ValueError,KeyError,TypeError,RuntimeError,subprocess.SubprocessError):
         result = dict(status='review',reason='check files, runner and expectations')
     print(json.dumps(result))
