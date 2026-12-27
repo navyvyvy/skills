@@ -19,3 +19,5 @@ Run `python -B tests/restore.py` to check Git snapshots, unchanged controls, uns
 Run python -B tests/partial.py to check independent field requirements, mixed evidence and saved probe identity.
 
 Run python -B tests/rules_test.py for rule extraction. Set VERIFY_TYPESCRIPT to an absolute trusted typescript/lib/typescript.js file to include JS and TS checks.
+
+Run python -B tests/trace_test.py to check changed-file discovery and evidence selection. Set VERIFY_TYPESCRIPT as above for JS and TS coverage.

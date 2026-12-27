@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[English](README.md) · [스킬 4개 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.11.0/agent-skills-v0.11.0.zip)
+[English](README.md) · [스킬 4개 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.12.0/agent-skills-v0.12.0.zip)
 
 제품이나 문서, 작업 방식을 바꿀 때 쓰는 Codex 스킬 네 가지입니다. 지금 확인하려는 질문에 맞춰 하나만 골라 쓸 수 있습니다.
 
@@ -13,7 +13,7 @@
 
 [과거 수정 전후와 현재 커밋](skills/verify/references/restore.md)에 같은 검사를 실행해 고쳤던 문제가 다시 나타났는지 확인할 수 있습니다. [독립적으로 지켜야 할 값](skills/verify/references/recurrence.md)을 지정하면 일부만 재발한 경우와 새 규칙 위반을 구분합니다.
 
-[기존 테스트와 공용 상수](skills/verify/references/rules.md)에서 필수값을 추출하고 근거가 된 파일과 줄을 확인할 수 있습니다.
+[기존 테스트와 공용 상수](skills/verify/references/rules.md)에서 필수값을 추출하고 근거가 된 파일과 줄을 확인할 수 있습니다. [변경 파일을 참조하는 테스트와 사용처](skills/verify/references/trace.md)를 찾고 공용 규격의 근거를 확인할 수 있습니다.
 
 ## 사용 예시
 
@@ -31,11 +31,11 @@
 아래 문장에서 원하는 스킬만 남기고 Codex에 입력하세요.
 
 ```text
-$skill-installer로 navyvyvy/skills의 v0.11.0 태그에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve를 설치해 줘.
+$skill-installer로 navyvyvy/skills의 v0.12.0 태그에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve를 설치해 줘.
 ```
 
 Codex를 다시 시작한 뒤 요청 앞에 스킬 이름을 붙이세요. 각 스킬은 독립적으로 작동하며 [공통 작업 원칙](PRINCIPLES.md)을 포함합니다.
 
-[개별 다운로드](https://github.com/navyvyvy/skills/releases/tag/v0.11.0) · [예제와 테스트](tests/README.md)
+[개별 다운로드](https://github.com/navyvyvy/skills/releases/tag/v0.12.0) · [예제와 테스트](tests/README.md)
 
 참고한 작업 원칙 · [pstack](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) · [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)

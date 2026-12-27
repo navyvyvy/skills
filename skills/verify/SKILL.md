@@ -15,6 +15,8 @@ Apply these once per task, even when several skills are active.
 - When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
 <!-- shared-principles:end -->
 
+For changed code, [trace direct tests, shared dependencies and consumers](references/trace.md). Inspect each relevant use and run only trusted checks. Report skipped paths and distinguish a passing command from demonstrated coverage.
+
 For repeat reports, follow [project history and regression checks](references/recurrence.md). If measurements are missing, [recover them from a reviewed fix](references/restore.md) with a trusted probe. Check recent changes and previously measured failures first. Use local session records only on request. Match the project, scenario and controls. Rerun a relevant check on the current result, and distinguish a repeated report, a reversed edit and an observed recurrence. Report confirmed cases, partial matches and unverified cases separately. Count each case once. Before classifying a partial return, identify independent requirements in the request, tests or shared rules. When exact targets are missing, [infer them from reviewed assertions or constants](references/rules.md) and check the cited source lines. Keep ambiguous changes under review.
 
 1. Separate the symptom from the proposed cause. State what would differ if the strongest alternative were true.
