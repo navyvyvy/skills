@@ -43,4 +43,18 @@ Records created before v0.9.1 lack the control fingerprints. Inspect their field
 
 Only --learn writes a case. It creates an exclusive file under the checkout's Git metadata directory in verify-regressions. It stores fingerprints of the root, probe, keys and observed values including controls. It does not store raw messages or modify tracked files. Existing records are never replaced. A changed checkout path, worktree or different probe does not inherit a result. --current checks stored cases automatically. Inspect unrelated changes separately even when an old symptom held.
 
-Exit 1 indicates a returned observation. Exit 2 means review or incomplete coverage, including a source-only scan, another unvisited case, or outstanding tracked changes. Exit 0 indicates a recorded case or matching evidence with no outstanding change to review. Never describe a clean observation as proof that the whole application is regression-free.
+Exit 1 indicates returned, partial or violation. Exit 2 means review or incomplete coverage, including a source-only scan, another unvisited case, or outstanding tracked changes. Exit 0 indicates a recorded case or matching evidence with no outstanding change to review. Never describe a clean observation as proof that the whole application is regression-free.
+
+## When only part of a fix returns
+
+Before inspecting the candidate, find a rule that independently binds each relevant result. Cite the approved wording, shared constant or test in your report. Only mark fields whose fixed value is still required exactly. An old screenshot, a correlated measurement or a value allowed to vary within a range is insufficient. Leave uncertain fields unmarked. For an approved change, update the scenario and its baseline first.
+
+For a reviewed object probe, supply the same optional required list on all captures. The list is part of the probe identity. Omit it to retain the conservative comparison. Relearn the baseline if the list changes.
+
+~~~json
+{"probe":"two independent offsets","values":{"left":8,"right":8,"enabled":true},"required":["left","right"]}
+~~~
+
+Suppose the old offsets were both 0 and each must now equal 8. With enabled unchanged, 0 and 8 is partial, 0 and 0 is returned, and 6 and 8 is violation. A changed unmarked control, incomplete field set or unknown deviation keeps the mixed case under review. A simultaneous new rule breach and partial return yields one violation with matching failure fields listed separately. Without a measurable before and after difference, no regression is confirmed.
+
+Use the reviewed probe for both Git recovery and saved checks. Raw browser captures retain conservative comparison. Report the actual scope measured, especially when a source value stands in for an interaction.

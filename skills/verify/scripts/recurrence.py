@@ -193,7 +193,7 @@ def main():
     report['evidence']=check(root,read(args.current) if args.current else None)
     print(json.dumps(report,ensure_ascii=False,indent=2))
     states={x['status'] for x in report['evidence']}
-    if 'returned' in states:return 1
+    if states & {'returned', 'partial', 'violation'}:return 1
     if 'review' in states:return 2
     if any(x['status']!='unchanged' for x in report['files']):return 2
     return 0 if states=={'held'} else 2

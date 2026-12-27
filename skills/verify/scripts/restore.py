@@ -7,7 +7,7 @@ import subprocess
 import sys
 import tempfile
 
-from observations import compare, digest, learn, unpack
+from observations import compare, digest, learn, required_fields, unpack
 
 
 def git(root, *args):
@@ -84,7 +84,7 @@ def restore(root, fix, files, probe, record=False):
     (bad, a, x), (fixed, b, y), (_, c, z) = samples
     if a != b or b != c:
         return dict(report, reason='incompatible observations')
-    report.update(compare(x, y, z))
+    report.update(compare(x, y, z, required_fields(fixed)))
     if record and report['status'] != 'review':
         report['cache'] = learn(root, bad, fixed)
     return report
@@ -104,4 +104,4 @@ if __name__ == '__main__':
         result = dict(status='review', reason=str(exc) if type(exc) is ValueError
                       else 'check repository, probe, timeout and cache')
     print(json.dumps(result))
-    sys.exit({'held': 0, 'returned': 1, 'review': 2}[result['status']])
+    sys.exit({'held': 0, 'returned': 1, 'partial': 1, 'violation': 1, 'review': 2}[result['status']])

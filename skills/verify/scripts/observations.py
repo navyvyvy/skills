@@ -19,7 +19,7 @@ def replay(broken,fixed,current):
     if broken.keys()!=fixed.keys():status='review'
     return dict(status=status,observations=results)
 
-def compare(x, y, z):
+def compare(x, y, z, required=()):
     """Use the same decision for raw measurements and cached fingerprints."""
     result = replay(x, y, z)
     if x.keys() != y.keys() or y.keys() != z.keys():
@@ -34,7 +34,25 @@ def compare(x, y, z):
     hits = [k for k, status in result['observations'].items() if status == 'returned']
     if hits and result['status'] == 'review':
         result['matched_failure_fields'] = hits
+    if required and result['status'] == 'review' and not result.get('reason'):
+        # Never escalate an incomplete comparison or an unexplained deviation.
+        deviations = {k for k in y if fingerprint(z[k]) != fingerprint(y[k])}
+        if deviations and deviations <= set(required):
+            result['violated_fields'] = sorted(deviations)
+            result['status'] = 'partial' if set(hits) == deviations else 'violation'
     return result
+
+
+def required_fields(data):
+    if not isinstance(data, dict) or 'required' not in data:
+        return []
+    fields = data['required']
+    if (not isinstance(fields, list) or not fields
+            or not all(isinstance(k, str) and k.strip() for k in fields)
+            or len(set(fields)) != len(fields)
+            or not set(fields) <= data['values'].keys()):
+        raise ValueError('required must identify distinct measured fields')
+    return sorted(fields)
 
 
 def digest(value):
@@ -48,7 +66,9 @@ def unpack(data):
     if isinstance(data,dict):
         if not isinstance(data.get('probe'),str) or not data['probe'].strip() or not isinstance(data.get('values'),dict):
             raise ValueError('provide a probe identifier and values')
-        return digest(data['probe']),data['values']
+        fields = required_fields(data)
+        identity = ['required-v1', data['probe'], fields] if fields else data['probe']
+        return digest(identity),data['values']
     if not isinstance(data,list) or not data:raise ValueError('missing measurements')
     values={};route=[]
     for row in data:
@@ -85,7 +105,11 @@ def learn(root,broken,fixed):
 def check(root,current=None):
     folder=store_dir(root)
     if folder.is_symlink():raise ValueError('unexpected symlink')
-    probe,values=unpack(current) if current is not None else (None,{})
+    try:
+        probe,values=unpack(current) if current is not None else (None,{})
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return [dict(status='review', reason='incomplete current evidence')]
+    required = [digest(k) for k in required_fields(current)]
     actual={digest(k):digest(v) for k,v in values.items()}
     local_names={digest(k):k for k in values}
     output=[]
@@ -110,13 +134,13 @@ def check(root,current=None):
                     if not isinstance(pair, list) or len(pair) != 2 or pair[0] == pair[1]:
                         raise ValueError()
                     before[k], after[k] = pair
-                result = compare(before, after, actual)
+                result = compare(before, after, actual, required)
                 if case['version'] == 2:
                     replacements.add(digest(pairs))
                 else:
                     legacy[path.stem] = digest(pairs)
                     result.update(status='review', reason='legacy case lacks controls, relearn this probe')
-                for field in ('matched_failure_fields', 'changed_controls'):
+                for field in ('matched_failure_fields', 'changed_controls', 'violated_fields'):
                     if field in result:
                         result[field] = [local_names.get(k,k) for k in result[field]]
                 result['observations'] = {local_names.get(k,k):v for k,v in result['observations'].items()}
