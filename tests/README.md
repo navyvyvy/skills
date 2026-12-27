@@ -25,3 +25,5 @@ Run python -B tests/trace_test.py to check changed-file discovery and evidence s
 Run python -B tests/checkpoints.py for ordered actions and ambiguous checkpoints. Set VERIFY_TYPESCRIPT as above for the JS checks.
 
 Run python -B tests/record_test.py to test runtime recording. Set VERIFY_TYPESCRIPT as above and use Node.js 24 to include JS execution and promise timing.
+
+Run python -B tests/outcome_test.py to check JSON and ZIP evidence. Set VERIFY_TYPESCRIPT as above for the fresh output and reader tests.
