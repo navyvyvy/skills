@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/download/v0.8.0/agent-skills-v0.8.0.zip)
+[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/download/v0.9.0/agent-skills-v0.9.0.zip)
 
 Four Codex skills for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
 
@@ -10,6 +10,8 @@ Four Codex skills for decisions that come up when you change a product, a docume
 | [`$reuse`](skills/reuse/SKILL.md) | A shared rule is changing. | Which places should follow the change, and which need an exception? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | You want to know what a newcomer will understand. | Can someone predict the result without a hint? |
 | [`$preserve`](skills/preserve/SKILL.md) | A revision undid an earlier decision. | Which approved details should stay, and what can change? |
+
+[Recheck a past fix](skills/verify/references/restore.md) against the current commit using the same trusted check before and after the fix.
 
 ## Try one
 
@@ -27,11 +29,11 @@ For local web apps, Verify can [find and check dialogs, tabs and language switch
 Paste this into Codex and keep the skills you want.
 
 ```text
-Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills at tag v0.8.0.
+Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills at tag v0.9.0.
 ```
 
 Restart Codex, then start your request with the skill name. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
 
-[Individual downloads](https://github.com/navyvyvy/skills/releases/tag/v0.8.0) · [Examples and tests](tests/README.md)
+[Individual downloads](https://github.com/navyvyvy/skills/releases/tag/v0.9.0) · [Examples and tests](tests/README.md)
 
 Inspired by · [pstack](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) · [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)

@@ -13,3 +13,5 @@ Run node tests/verify-web.cjs with Node.js, Playwright, Chromium and Python. It 
 Run `node tests/routes.cjs` to check route selection without a browser. 같은 명령으로 브라우저 없이 경로 선택과 모호한 요청 처리를 검사합니다.
 
 Run `python -B tests/history.py` to check project isolation and regression evidence in temporary Git repositories. 임시 저장소에서 프로젝트 구분, 메시지 중복 제거와 재발 판정을 검사합니다.
+
+Run `python -B tests/restore.py` to check Git snapshots, unchanged controls, unstable probes and opt-in storage in a temporary repository.

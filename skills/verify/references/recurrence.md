@@ -2,6 +2,8 @@
 
 Keep separate records for each project. First identify the symptom, the affected workflow and the exception that must stay unchanged. Find the original fix or a known bad observation. A repeated word is a lead. A matching old source edit is a reason to rerun a check. Only a fresh measurement can show that the observed symptom returned.
 
+If a known fix lacks captures, [measure its parent, the fix and committed HEAD](restore.md) before classifying the symptom.
+
 ## Find leads
 
 Run from the Verify skill directory with Python 3.10+ and Git. Use the top level of a trusted checkout.

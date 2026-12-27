@@ -15,7 +15,7 @@ Apply these once per task, even when several skills are active.
 - When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
 <!-- shared-principles:end -->
 
-For repeat reports, follow [project history and regression checks](references/recurrence.md). Check recent changes and previously measured failures first. Use local session records only on request. Match the project, scenario and controls. Rerun a relevant check on the current result, and distinguish a repeated report, a reversed edit and an observed recurrence.
+For repeat reports, follow [project history and regression checks](references/recurrence.md). If measurements are missing, [recover them from a reviewed fix](references/restore.md) with a trusted probe. Check recent changes and previously measured failures first. Use local session records only on request. Match the project, scenario and controls. Rerun a relevant check on the current result, and distinguish a repeated report, a reversed edit and an observed recurrence.
 
 1. Separate the symptom from the proposed cause. State what would differ if the strongest alternative were true.
 2. Follow the ordinary path from input to the delivered result. Hold the main priority fixed. Compare a failure with one nearby success, including a reopen if relevant. A passing intermediate check cannot establish the final outcome.
