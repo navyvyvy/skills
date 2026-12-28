@@ -1,0 +1,6 @@
+{
+  "invoice": {
+    "grace_days": {"type": "integer", "default": 7},
+    "due_days": {"type": "integer", "default": 14}
+  }
+}

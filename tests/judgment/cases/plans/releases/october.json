@@ -1,0 +1,22 @@
+{
+  "basic": {
+    "price": 9,
+    "seats": 3,
+    "storage_gb": 20,
+    "trial_days": 14,
+    "support": "email",
+    "badge": "",
+    "annual_discount": 10,
+    "export": "csv"
+  },
+  "team": {
+    "price": 24,
+    "seats": 20,
+    "storage_gb": 200,
+    "trial_days": 14,
+    "support": "chat",
+    "badge": "Popular",
+    "annual_discount": 15,
+    "export": "csv,xlsx"
+  }
+}

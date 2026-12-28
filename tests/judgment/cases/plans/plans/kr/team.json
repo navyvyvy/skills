@@ -1,0 +1,10 @@
+{
+  "price": 27,
+  "seats": 25,
+  "storage_gb": 500,
+  "trial_days": 7,
+  "support": "chat",
+  "badge": "Popular",
+  "annual_discount": 30,
+  "export": "csv,xlsx"
+}

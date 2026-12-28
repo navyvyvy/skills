@@ -1,0 +1,10 @@
+{
+  "price": 9,
+  "seats": 3,
+  "storage_gb": 20,
+  "trial_days": 14,
+  "support": "email",
+  "badge": "New",
+  "annual_discount": 30,
+  "export": "csv"
+}

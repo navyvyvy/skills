@@ -1,0 +1,6 @@
+store,city,currency,packaging
+S1,Seoul,USD,old
+S2,Osaka,JPY,old
+S3,Lyon,USD,new since 2025-11-01
+S4,Leeds,USD,old
+S5,Oslo,USD,new since 2025-11-01
