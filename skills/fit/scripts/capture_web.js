@@ -79,5 +79,8 @@ function captureLayout(view) {
     items.push(item);
   }
   const page = document.documentElement;
-  return {view, bounds: [0, 0, page.clientWidth, Math.max(page.clientHeight, page.scrollHeight)], items};
+  const depth = el => parseInt(getComputedStyle(el).zIndex, 10) || 0;
+  const windows = [...layers].sort((a, b) => depth(a[0]) - depth(b[0]) || a[1] - b[1])
+    .map(([el, layer]) => ({layer, box: rect(el.getBoundingClientRect())}));
+  return {view, windows, bounds: [0, 0, page.clientWidth, Math.max(page.clientHeight, page.scrollHeight)], items};
 }

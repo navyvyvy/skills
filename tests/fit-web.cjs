@@ -27,7 +27,8 @@ p{width:150px;margin:20px;word-break:keep-all}${extra}</style>
     fs.writeFileSync(file, JSON.stringify([view]));
     const run = spawnSync(process.env.PYTHON || 'python3', ['-B', path.join(scripts, 'check_layout.py'), file], {encoding: 'utf8'});
     assert.notEqual(run.status, 2, run.stderr);
-    return {view, defects: JSON.parse(run.stdout).findings.filter(f => f.level === 'defect')};
+    const {findings} = JSON.parse(run.stdout);
+    return {view, defects: findings.filter(f => f.level === 'defect'), looks: findings.filter(f => f.level === 'look')};
   }
   try {
     const clean = await check(page(''));
@@ -49,6 +50,8 @@ p{width:150px;margin:20px;word-break:keep-all}${extra}</style>
     const window = '<div role=dialog style="position:fixed;left:20px;top:80px;width:200px;height:90px;background:#fff"><p style="margin:10px">창에 뜬 안내 문구입니다</p></div>';
     const covered = await check(page('') + window);
     assert.deepEqual(covered.defects, []);
+    assert.equal(covered.view.windows.length, 1);
+    assert.ok(covered.looks.some(f => f.problem === 'layer'), JSON.stringify(covered.looks));
     const loose = await check(page('') + window.replace('role=dialog ', '').replace('fixed', 'absolute'));
     assert.ok(loose.defects.some(f => f.problem === 'overlap'), JSON.stringify(loose.defects));
     console.log('Web layout capture passed');

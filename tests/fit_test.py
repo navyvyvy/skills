@@ -110,6 +110,18 @@ def main(folder):
     behind = copy.deepcopy(clean)
     behind[0]["items"].append({**label, "layer": "window"})
     assert run(folder, behind)[0] == 0
+    behind[0]["windows"] = [{"layer": "window", "box": [0, 600, 125, 100]}]
+    report = run(folder, behind)[1]
+    assert [(f["problem"], f["level"], f["part"]) for f in report["findings"]] == [("layer", "look", "window")], report
+    assert "버튼0" in report["findings"][0]["detail"] and "label" not in report["findings"][0]["detail"], report
+    behind[0]["windows"].insert(0, {"layer": "back", "box": [0, 0, 5, 5]})
+    assert len(run(folder, behind)[1]["findings"]) == 1
+    behind[0]["windows"] = [{"box": [0, 0, 1, 1]}]
+    assert run(folder, behind)[0] == 2
+    many = copy.deepcopy(clean)
+    for item in many[0]["items"][:3]:
+        item["font"] = 18
+    assert run(folder, many)[1]["summary"][0] == {"problem": "shrunk text", "level": "defect", "where": "button", "count": 3}
     finds("missing", lambda v: v.update(expected=["버튼0", "닫기"]))
     finds("alignment", lambda v: v["items"][0].update(text=[24, 652, 60, 24]), {"roles": {"button": {"text": "center"}}})
     finds("size", lambda v: v["items"][0].update(box=[24, 640, 96, 48]), {"roles": {"button": {"width": "same"}}})

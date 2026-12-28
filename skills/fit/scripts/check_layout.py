@@ -108,7 +108,7 @@ def audit(views, standard):
             raise ValueError(f"text in role {role} must be center or right")
         if "min_font" in values:
             number(values["min_font"], "min_font")
-    findings, sizes, spacing, seen, used = [], {}, {}, set(), set()
+    findings, sizes, spacing, seen, used, owner = [], {}, {}, set(), set(), {}
 
     def add(view, name, issue, level, detail):
         findings.append({"view": view, "part": name, "problem": issue, "level": level, "detail": detail})
@@ -130,6 +130,7 @@ def audit(views, standard):
             names.add(name)
             total += 1
             used.add(role)
+            owner[view, name] = role
             area = box(item.get("box"), "box")
             if bounds and outside(area, bounds) > tolerance:
                 add(view, name, "off-screen", "defect", f"{outside(area, bounds):g} outside the view")
@@ -185,6 +186,17 @@ def audit(views, standard):
                 same = group is not None and group == other_group
                 if layer == other_layer and not nested and not same and covered(text, other_text) > tolerance:
                     add(view, name, "overlap", "defect", f"Text covers text of {other} by {covered(text, other_text):g}")
+        # A window may cover text on purpose, so list it once for a person to judge.
+        windows = entry.get("windows", [])
+        if not isinstance(windows, list) or not all(isinstance(w, dict) and "layer" in w for w in windows):
+            raise ValueError("Each window needs a layer and a box")
+        order = [window["layer"] for window in windows]
+        for index, window in enumerate(windows):
+            face = box(window.get("box"), "window box")
+            hidden = [name for name, _, _, text, layer in words
+                      if layer not in order[index:] and covered(face, text) > tolerance]
+            if hidden:
+                add(view, str(window["layer"]), "layer", "look", f"Covers text of: {', '.join(hidden)}")
         for group, parts in groups.items():
             centers = lambda axis: [(a[axis] + a[axis + 2]) / 2 for _, a in parts]
             across = max(centers(0)) - min(centers(0)) >= max(centers(1)) - min(centers(1))
@@ -202,6 +214,7 @@ def audit(views, standard):
             for (first, a), (second, b) in zip(parts, parts[1:]):
                 gap = b[axis] - a[axis + 2]
                 if gap >= -tolerance:
+                    owner[view, f"{first} to {second}"] = group
                     spacing.setdefault(re.sub(r"#\d+$", "", group), []).append((view, f"{first} to {second}", round(gap, 2)))
             edges = [("start", 0), ("center", None), ("end", 2)]
             spread = []
@@ -239,7 +252,10 @@ def audit(views, standard):
     for group, rows in spacing.items():
         goal = number(gaps[group], "gap") if group in gaps else None
         compare(rows, goal, tolerance, "gap", "gap", add)
-    return {"views": len(views), "parts": total, "findings": findings,
+    causes = Counter((f["problem"], f["level"], owner.get((f["view"], f["part"]), f["part"])) for f in findings)
+    summary = [{"problem": problem, "level": level, "where": where, "count": count}
+               for (problem, level, where), count in causes.most_common()]
+    return {"views": len(views), "parts": total, "summary": summary, "findings": findings,
             "unused_standard": sorted((set(roles) - used) | (set(gaps) - set(spacing)))}
 
 
