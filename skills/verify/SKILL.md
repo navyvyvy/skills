@@ -15,17 +15,6 @@ Apply these once per task, even when several skills are active.
 - When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
 <!-- shared-principles:end -->
 
-1. Say what you would see if the claim were false. Find one observation where it and the strongest rival explanation predict different results, and check that first.
-2. Open the result the person will actually receive. A draft, a success message or your own earlier answer is not evidence.
-3. Compare it with others that play the same role, including ones nobody mentioned, and with one neighbor that must not change. If items can be added or removed, try one more and one fewer.
-4. When a pass matters, break a copy on purpose and confirm the check fails. A check that cannot fail proves nothing.
-5. After two failed fixes, stop patching and test the assumption both fixes shared.
-6. Separate what you observed, what you inferred and what is still open. Stop once the decision is settled.
+Before relying on a claim, cause or result, find the one observation that would look different if it were wrong, and check that first in the result people actually receive. Say what you saw, what you inferred and what is still open.
 
-See [checks by kind of work](references/everyday.md) when the usual check is unclear. Most work needs no script. For projects with tests, history or a local page, pick one of the [code tools](references/code.md).
-
-## Saves and exports
-
-Agree on the requested values and one protected field before producing the file, then reopen the new file. For a separate verdict, give the reviewer only the expected fields, the readback or its failure status, and this rule:
-
-Compare every required value after reopening. Missing output or wrong fields are mismatches. Unreadable output needs review.
+Most work needs no script. When a check is unclear or needs a tool, see [checks by kind of work](references/everyday.md), [code tools](references/code.md) or [checking a saved file](references/outcome.md).

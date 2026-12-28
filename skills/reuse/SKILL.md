@@ -15,9 +15,6 @@ Apply these once per task, even when several skills are active.
 - When changing something, test the intended result and a neighboring case that should stay intact. Follow the ordinary workflow, including reopening where relevant. Distinguish observed outcomes from untested expectations.
 <!-- shared-principles:end -->
 
-1. Find the rule by what it decides, in code, a formula, a template or a written policy. Inspect one place that really uses it. Reuse a confirmed version directly. When policies can change independently, share only their mechanics.
-2. Ask what should change if this rule alone changes tomorrow. Trace outward from the source and back from a delivered result. Include missing input, empty states, overrides and exports. Identify one protected exception.
-3. On an authorized copy, vary the source enough to expose a copied constant. Compare like units, edges and centers. Check a follower and a protected output at the right refresh point. Keep trial values out of the product.
-4. Use existing evidence before asking for data. A short list of places with the expected and actual value is often enough. For a folder of CSV exports run `python scripts/check_change.py --summary --folder DIR`. For explicit paths use `--plan plan.csv observed.csv`. Inspect missing, unexpected and failing rows. Never derive the plan from the observed rows alone.
+Before changing a shared rule, find every place that follows it, including copies written in other words, units or languages. Change those, keep the stated exceptions, and use an existing version instead of adding another.
 
-See [formats and deeper checks](references/guide.md) and [examples](references/decisions.md). Without measurements, state the exact unrun probe. A clean sample only covers the supplied rows.
+For a folder of CSV exports run `python scripts/check_change.py --summary --folder DIR`. See [formats and deeper checks](references/guide.md) and [examples](references/decisions.md).

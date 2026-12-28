@@ -37,3 +37,9 @@ The helper compares bytes before and after readback to catch changes during insp
 Exit 0 indicates a match for the selected fields. Exit 1 indicates a producer failure, absent output after completion, missing fields or differing values. Exit 2 requests review for incomplete execution evidence, an ambiguous action, stale output, unstable bytes or an unreadable result. Inspect field names and the producer status before attributing a cause.
 
 A matching file does not prove which concurrent writer created it. Run one producer in a clean directory. Check the actual playback, visual rendering or later application session separately whenever the requested outcome depends on them.
+
+## A separate verdict
+
+Agree on the requested values and one protected field before producing the file, then reopen the new file. For a separate verdict, give the reviewer only the expected fields, the readback or its failure status, and this rule:
+
+Compare every required value after reopening. Missing output or wrong fields are mismatches. Unreadable output needs review.
