@@ -17,4 +17,10 @@ Apply these once per task, even when several skills are active.
 
 Before changing a shared rule, find every place that follows it, including copies written in other words, units or languages. Change those, keep the stated exceptions, and use an existing version instead of adding another.
 
+Easy to miss, even in careful work:
+
+- **Values worked out from the rule.** "The day before" and "one week after" move with it.
+- **An exception that is written down but that nothing reads.** It is not in force. Report it before the change reaches those cases.
+- **Replacing or removing the old version.** First list what only the old one holds, everything that points to it and how to bring it back. Move the first, update the second, and make a copy if there is no version history.
+
 For a folder of CSV exports run `python scripts/check_change.py --summary --folder DIR`. See [formats and deeper checks](references/guide.md) and [examples](references/decisions.md).

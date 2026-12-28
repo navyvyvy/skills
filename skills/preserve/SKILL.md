@@ -17,4 +17,11 @@ Apply these once per task, even when several skills are active.
 
 Apply the latest request, and keep what was approved unless that approval was replaced or has expired. A draft, a proposal or a shipped file is not an approval. When the record does not give a value, ask or mark it instead of guessing.
 
+Easy to miss, even in careful work:
+
+- **"Leave it as it was" with no record of what it was.** The value in the file may come from an unapproved draft. Look in earlier versions. If it is not there, put it first in your report as undecided.
+- **Shortening or rewriting.** Before you start, list the parts kept for a tested, legal or agreed reason. Check each one afterwards.
+- **A narrower choice.** If the owner chose one of two places, the other stays untouched.
+- **Approved for later.** List it with its date. Do not apply it early.
+
 For JSON snapshots run `python scripts/check_revision.py before.json current.json approved.json`. See [worked cases](references/cases.md) and [decision guidance](references/guide.md).

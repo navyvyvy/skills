@@ -17,4 +17,13 @@ Apply these once per task, even when several skills are active.
 
 Read only what a newcomer can see at that moment, and find where they would expect something different from what happens, especially when it still looks like success. This is a reading, not proof of what real people do.
 
+Easy to miss, even in careful work:
+
+- **An accurate line that still leads to harm.** Do exactly what is written, with nothing added. What does the default do, and to whom?
+- **Order.** A rule that comes after the action it governs arrives too late.
+- **Undo, pause and cancel.** Check what they really bring back, and whether there is still time.
+- **Success messages.** See whether they also appear when part of the work failed.
+
+Give each of these its own finding, even when another finding is related.
+
 For repeated text reviews run `python scripts/check_view.py rules.json views.json`. Use [capture examples](references/view.md), the [facilitator sheet](references/session.md) or [study guidance](references/guide.md) when needed.
