@@ -109,7 +109,7 @@ def main(folder):
     finds("overlap", lambda v: v["items"].append(label))
     behind = copy.deepcopy(clean)
     behind[0]["items"].append({**label, "layer": "window"})
-    assert run(folder, behind)[0] == 0
+    assert "No window box" in str(run(folder, behind)[1]["findings"])
     behind[0]["windows"] = [{"layer": "window", "box": [0, 600, 125, 100]}]
     report = run(folder, behind)[1]
     assert [(f["problem"], f["level"], f["part"]) for f in report["findings"]] == [("layer", "look", "window")], report

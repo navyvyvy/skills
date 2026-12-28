@@ -191,6 +191,8 @@ def audit(views, standard):
         if not isinstance(windows, list) or not all(isinstance(w, dict) and "layer" in w for w in windows):
             raise ValueError("Each window needs a layer and a box")
         order = [window["layer"] for window in windows]
+        for layer in sorted({str(row[4]) for row in words if row[4] != 0 and row[4] not in order}):
+            add(view, layer, "layer", "look", "No window box given, so text it covers was not checked")
         for index, window in enumerate(windows):
             face = box(window.get("box"), "window box")
             hidden = [name for name, _, _, text, layer in words

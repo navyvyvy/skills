@@ -27,7 +27,7 @@ One entry per screen, language and size. Boxes are `[left, top, width, height]`.
 - `font` is the size drawn and `base_font` the size intended. A smaller `font` means the text was shrunk to fit.
 - `role` is the job a part does, not its size. A top bar button and a panel button can be two roles. Grouping by size hides real differences and invents false ones. A name and its value are two roles even when one function draws both.
 - `layer` is a number or name for an open window. Text is compared only inside one layer, because a window covers what is behind it on purpose.
-- `windows` on the screen entry lists open windows from back to front, such as `[{"layer":"phone","box":[800,100,400,500]}]`. The text each one covers is listed once as a `look`. Without it, covered text is not reported at all.
+- `windows` on the screen entry lists open windows from back to front, such as `[{"layer":"phone","box":[800,100,400,500]}]`. The text each one covers is listed once as a `look`. A layer missing from this list is reported, because the text it covers was not checked.
 - `expected` on the screen entry lists the ids it must show. Any that were not recorded are reported as `missing`.
 - `clip` is an area that cuts the part off, when there is one.
 
