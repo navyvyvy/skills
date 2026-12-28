@@ -6,7 +6,7 @@ const path = require('node:path');
 const {spawnSync} = require('node:child_process');
 const {chromium} = require('playwright');
 
-const scripts = path.join(__dirname, '../skills/layout-check/scripts');
+const scripts = path.join(__dirname, '../skills/fit/scripts');
 const page = (extra, words = '저장') => `<!doctype html><meta charset=utf8><style>
 *{box-sizing:border-box}body{margin:0;font:16px/1.5 sans-serif}
 .row{display:flex;gap:12px;padding:20px}.b{width:100px;height:48px;padding:8px 16px;font:16px/1.2 sans-serif}

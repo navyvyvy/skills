@@ -1,9 +1,9 @@
 ---
-name: layout-check
+name: fit
 description: "Check spacing, padding, margins, sizes, text overflow and line breaks against one written standard. Use when reviewing or changing any screen, page, slide, document or game UI, when parts that should match look uneven, or when text is clipped, shrunk or wraps badly."
 ---
 
-# Layout Check
+# Fit
 
 <!-- shared-principles:start -->
 Apply these once per task, even when several skills are active.

@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/layout-check/scripts/check_layout.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/fit/scripts/check_layout.py"
 
 
 def run(folder, views, standard=None):
@@ -117,7 +117,7 @@ def main(folder):
                 [{"view": "a", "items": [{"id": "x", "role": "y", "box": [1, 2, 3]}]}]):
         assert run(folder, bad)[0] == 2, bad
     assert run(folder, clean, {"roles": {"button": {"hieght": 1}}})[0] == 2
-    print("Layout checks passed")
+    print("Fit checks passed")
 
 
 if __name__ == "__main__":

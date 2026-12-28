@@ -10,7 +10,7 @@
 | [`$reuse`](skills/reuse/SKILL.md) | 공용 규칙을 바꿀 때 | 어디까지 함께 바꾸고 어떤 예외를 유지해야 할까? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | 처음 쓰는 사람의 관점이 필요할 때 | 설명을 듣기 전에 다음에 일어날 일을 예상할 수 있을까? |
 | [`$preserve`](skills/preserve/SKILL.md) | 수정 중에 이전 결정이 뒤집혔을 때 | 승인한 내용 중 무엇을 지키고 어디까지 바꿔도 될까? |
-| [`$layout-check`](skills/layout-check/SKILL.md) | 화면이나 문서의 규격이 제각각이거나 글자가 넘칠 때 | 같은 역할끼리 크기와 간격이 같고 줄바꿈이 자연스러울까? |
+| [`$fit`](skills/fit/SKILL.md) | 화면이나 문서의 규격이 제각각이거나 글자가 넘칠 때 | 같은 역할끼리 크기와 간격이 같고 줄바꿈이 자연스러울까? |
 
 Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/everyday.md)에 두루 쓸 수 있습니다. 아래 도구는 [코드 작업에서 필요할 때만](skills/verify/references/code.md) 쓰면 됩니다.
 
@@ -30,7 +30,7 @@ Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/e
 - **Reuse** — “새 기본값이 적용되는 곳을 찾아 줘. 기존 사용자가 직접 저장한 값은 유지해야 해.”
 - **Fresh Eyes** — “처음 쓰는 사람이 초기화 버튼을 누르기 전에 결과를 예상하는지 어떻게 확인할까?”
 - **Preserve** — “새 기본값에 맞춰 도움말을 고쳐 줘. 승인한 경고문과 모바일 문구는 그대로 둬.”
-- **Layout Check** — “설정 화면의 버튼과 행이 한국어와 영어에서 같은 크기와 간격인지 확인해 줘.”
+- **Fit** — “설정 화면의 버튼과 행이 한국어와 영어에서 같은 크기와 간격인지 확인해 줘.”
 
 로컬 웹 앱에서는 Verify가 기존 테스트와 화면 요소를 읽고 [대화상자·탭·언어 전환을 찾아 검사](skills/verify/references/local-web.md)합니다. 버튼 이름과 언어를 지정해 검사 범위를 좁힐 수 있습니다.
 
@@ -39,7 +39,7 @@ Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/e
 아래 문장에서 원하는 스킬만 남기고 Codex에 입력하세요.
 
 ```text
-$skill-installer로 navyvyvy/skills에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve, skills/layout-check를 설치해 줘.
+$skill-installer로 navyvyvy/skills에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve, skills/fit를 설치해 줘.
 ```
 
 Claude Code에서는 원하는 스킬 폴더를 `~/.claude/skills`에 복사하세요.
