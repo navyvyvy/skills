@@ -1,0 +1,6 @@
+interface:
+  display_name: "Layout Check"
+  short_description: "Check spacing, sizes, overflow and line breaks"
+  default_prompt: "Use $layout-check to compare parts with the same role against one standard and check how the text fits and wraps."
+policy:
+  allow_implicit_invocation: true

@@ -1,8 +1,8 @@
 # Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/latest)
+[한국어](README.ko.md) · [Download all the skills](https://github.com/navyvyvy/skills/releases/latest)
 
-Four skills for Codex and Claude, for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
+Five skills for Codex and Claude, for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
 
 | Skill | When to use it | What it checks |
 | --- | --- | --- |
@@ -10,6 +10,7 @@ Four skills for Codex and Claude, for decisions that come up when you change a p
 | [`$reuse`](skills/reuse/SKILL.md) | A shared rule is changing. | Which places should follow the change, and which need an exception? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | You want to know what a newcomer will understand. | Can someone predict the result without a hint? |
 | [`$preserve`](skills/preserve/SKILL.md) | A revision undid an earlier decision. | Which approved details should stay, and what can change? |
+| [`$layout-check`](skills/layout-check/SKILL.md) | A screen, page or slide looks uneven or its text does not fit. | Do parts with the same job share one standard, and does the text wrap well? |
 
 Verify works on [documents, numbers, plans, designs and code](skills/verify/references/everyday.md). The tools below are [optional and for code](skills/verify/references/code.md).
 
@@ -29,6 +30,7 @@ Suppose you change a default setting from 6 to 8. A user who chose 8 can no long
 - **Reuse** — “Trace where the new default applies. Keep existing saved choices intact.”
 - **Fresh Eyes** — “How can we tell whether people know what Reset will do before they click it?”
 - **Preserve** — “Revise the help text for the new default. Keep the approved warning and the mobile wording.”
+- **Layout Check** — “Check that the settings buttons and rows share one size and gap, in both languages.”
 
 For local web apps, Verify can [find and check dialogs, tabs and language switches](skills/verify/references/local-web.md) using existing tests and page controls. Name a control and language to focus the check.
 
@@ -37,7 +39,7 @@ For local web apps, Verify can [find and check dialogs, tabs and language switch
 Paste this into Codex and keep the skills you want.
 
 ```text
-Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills.
+Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve and skills/layout-check from navyvyvy/skills.
 ```
 
 For Claude Code, copy the skill folders you want into `~/.claude/skills`.

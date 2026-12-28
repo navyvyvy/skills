@@ -29,3 +29,5 @@ Run python -B tests/record_test.py to test runtime recording. Set VERIFY_TYPESCR
 Run python -B tests/outcome_test.py to check JSON and ZIP evidence. Set VERIFY_TYPESCRIPT as above for the fresh output and reader tests.
 
 Run python -B tests/readers_test.py to check discovery and ambiguous reader selection.
+
+Run python -B tests/layout_test.py to check Layout Check with synthetic screens. Run node tests/layout-web.cjs with Playwright and Chromium to capture a small local page with planted faults. Set VERIFY_CHROME if needed.
