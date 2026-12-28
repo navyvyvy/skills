@@ -16,7 +16,7 @@ Apply these once per task, even when several skills are active.
 <!-- shared-principles:end -->
 
 1. Start with the latest request and its permissions. Separate approvals, proposals and rejected choices by property, audience and time. A shipped draft alone does not prove approval.
-2. Resolve conflicts only where scopes overlap. When an override expires, use the current surviving rule. Keep explicit selections distinct from inherited defaults. Ask only about decisions that block safe work.
+2. Resolve conflicts only where scopes overlap. When an override expires, use the current surviving rule. Keep explicit selections distinct from inherited defaults. Ask only about decisions that block safe work, and recommend one answer.
 3. Apply authorized changes to the latest base. Verify both the requested change and a protected neighbor in the final output. Preserve accurate history.
 4. For existing JSON snapshots run `python scripts/check_revision.py before.json current.json approved.json`. On retries add `--previous attempt.json` with the same original baseline and approvals. Report new regressions separately from resolved findings. Never infer approval from the result.
 
