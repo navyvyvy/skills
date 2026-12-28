@@ -1,6 +1,6 @@
 # Agent Skills by navyvyvy
 
-[English](README.md) · [스킬 4개 함께 받기](https://github.com/navyvyvy/skills/releases/download/v0.17.0/agent-skills-v0.17.0.zip)
+[English](README.md) · [스킬 4개 함께 받기](https://github.com/navyvyvy/skills/releases/latest)
 
 제품이나 문서, 작업 방식을 바꿀 때 쓰는 Codex·Claude용 스킬 네 가지입니다. 지금 확인하려는 질문에 맞춰 하나만 골라 쓸 수 있습니다.
 
@@ -37,13 +37,13 @@ Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/e
 아래 문장에서 원하는 스킬만 남기고 Codex에 입력하세요.
 
 ```text
-$skill-installer로 navyvyvy/skills의 v0.17.0 태그에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve를 설치해 줘.
+$skill-installer로 navyvyvy/skills에서 skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve를 설치해 줘.
 ```
 
 Claude Code에서는 원하는 스킬 폴더를 `~/.claude/skills`에 복사하세요.
 
 Codex나 Claude Code를 다시 시작한 뒤 요청 앞에 스킬 이름을 붙이세요. 각 스킬은 독립적으로 작동하며 [공통 작업 원칙](PRINCIPLES.md)을 포함합니다.
 
-[개별 다운로드](https://github.com/navyvyvy/skills/releases/tag/v0.17.0) · [예제와 테스트](tests/README.md)
+[개별 다운로드](https://github.com/navyvyvy/skills/releases/latest) · [예제와 테스트](tests/README.md)
 
 참고한 작업 원칙 · [pstack](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) · [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
