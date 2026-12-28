@@ -46,6 +46,11 @@ p{width:150px;margin:20px;word-break:keep-all}${extra}</style>
       const {defects} = await check(page(css, words));
       assert.ok(defects.some(f => f.problem === problem), `${problem}: ${JSON.stringify(defects)}`);
     }
+    const window = '<div role=dialog style="position:fixed;left:20px;top:80px;width:200px;height:90px;background:#fff"><p style="margin:10px">창에 뜬 안내 문구입니다</p></div>';
+    const covered = await check(page('') + window);
+    assert.deepEqual(covered.defects, []);
+    const loose = await check(page('') + window.replace('role=dialog ', '').replace('fixed', 'absolute'));
+    assert.ok(loose.defects.some(f => f.problem === 'overlap'), JSON.stringify(loose.defects));
     console.log('Web layout capture passed');
   } finally {
     await browser.close();

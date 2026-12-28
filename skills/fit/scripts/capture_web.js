@@ -4,7 +4,7 @@ function captureLayout(view) {
   const rect = r => [round(r.left), round(r.top), round(r.right - r.left), round(r.bottom - r.top)];
   const controls = 'button,[role=button],[role=tab],input:not([type=hidden]),select,textarea,[data-layout-role]';
   const ownsText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim());
-  const items = [], taken = new Set(), groups = new Map();
+  const items = [], taken = new Set(), groups = new Map(), layers = new Map();
   for (const el of document.body.querySelectorAll('*')) {
     if (el.closest('script,style,svg,noscript,template')) continue;
     if (!el.matches(controls) && !ownsText(el)) continue;
@@ -65,6 +65,10 @@ function captureLayout(view) {
       item.lines = lines.map(line => line.trim().replace(/\s+/g, ' '));
     }
     if (clip) item.clip = rect(clip);
+    // Windows and fixed bars cover the page on purpose.
+    let top = el;
+    while (top && !top.matches('dialog,[role=dialog],[aria-modal=true],[popover]') && getComputedStyle(top).position !== 'fixed') top = top.parentElement;
+    if (top) { if (!layers.has(top)) layers.set(top, layers.size + 1); item.layer = layers.get(top); }
     const owner = el.closest('[data-layout-group]');
     const p = owner && owner !== el ? owner : el.parentElement;
     if (p === owner || /flex|grid/.test(getComputedStyle(p).display)) {

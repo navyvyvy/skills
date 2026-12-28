@@ -25,6 +25,8 @@ One entry per screen, language and size. Boxes are `[left, top, width, height]`.
 - `group` names parts that sit in one row or column. Gaps, alignment and overlap are checked inside it. Reuse the name wherever the group has the same job. When one screen shows it several times, add a number, such as `card#1` and `card#2`. Their gaps are still compared together.
 - `text` is the drawn text, `source` the full string and `lines` what each line shows.
 - `font` is the size drawn and `base_font` the size intended. A smaller `font` means the text was shrunk to fit.
+- `role` is the job a part does, not its size. A top bar button and a panel button can be two roles. Grouping by size hides real differences and invents false ones.
+- `layer` is a number or name for an open window. Text is compared only inside one layer, because a window covers what is behind it on purpose. Check by eye that it covers nothing needed.
 - `expected` on the screen entry lists the ids it must show. Any that were not recorded are reported as `missing`.
 - `clip` is an area that cuts the part off, when there is one.
 
@@ -54,5 +56,7 @@ Record boxes and lines where the shared draw functions already know them. In LÖ
 ## Read the result
 
 Each finding has the names used in the [report form](standard.md#report). Exit 0 means nothing was found in the supplied parts, 1 means findings and 2 means invalid input. `level` is `defect` or `look`. Check every `look` by eye.
+
+Compare every finding with the picture before reporting it. Drop what is covered on purpose, what the project allows and what a test placed there itself. If one cause explains many findings, fix the input and run again.
 
 Before trusting a clean run, move one part or widen one text in a copy of the input and confirm that it is reported. The script cannot see parts you did not record, colors, readability or balance. Chinese and Japanese text can break between characters, so those breaks are not reported.

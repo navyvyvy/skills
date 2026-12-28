@@ -107,6 +107,9 @@ def main(folder):
 
     label = {"id": "label", "role": "label", "box": [0, 600, 200, 60], "text": [30, 640, 80, 20]}
     finds("overlap", lambda v: v["items"].append(label))
+    behind = copy.deepcopy(clean)
+    behind[0]["items"].append({**label, "layer": "window"})
+    assert run(folder, behind)[0] == 0
     finds("missing", lambda v: v.update(expected=["버튼0", "닫기"]))
     finds("alignment", lambda v: v["items"][0].update(text=[24, 652, 60, 24]), {"roles": {"button": {"text": "center"}}})
     finds("size", lambda v: v["items"][0].update(box=[24, 640, 96, 48]), {"roles": {"button": {"width": "same"}}})

@@ -141,7 +141,7 @@ def audit(views, standard):
                     add(view, name, "overflow", "defect", f"Text is {over:g} outside its box")
                 shown = text if len(limits) == 1 else tuple(
                     pick(edge, limit) for pick, edge, limit in zip((max, max, min, min), text, limits[1]))
-                words.append((name, item.get("group"), area, shown))
+                words.append((name, item.get("group"), area, shown, item.get("layer", 0)))
                 wish = roles.get(role, {}).get("text")
                 if wish == "center":
                     off = max(abs(text[i] + text[i + 2] - area[i] - area[i + 2]) / 2 for i in (0, 1))
@@ -179,11 +179,11 @@ def audit(views, standard):
                 add(view, name, "missing", "defect", "Expected on this screen but not recorded")
         for rows in ends.values():
             compare(rows, None, tolerance, "alignment", "text right edge", add)
-        for index, (name, group, area, text) in enumerate(words):
-            for other, other_group, other_area, other_text in words[index + 1:]:
+        for index, (name, group, area, text, layer) in enumerate(words):
+            for other, other_group, other_area, other_text, other_layer in words[index + 1:]:
                 nested = outside(area, other_area) <= 0 or outside(other_area, area) <= 0
                 same = group is not None and group == other_group
-                if not nested and not same and covered(text, other_text) > tolerance:
+                if layer == other_layer and not nested and not same and covered(text, other_text) > tolerance:
                     add(view, name, "overlap", "defect", f"Text covers text of {other} by {covered(text, other_text):g}")
         for group, parts in groups.items():
             centers = lambda axis: [(a[axis] + a[axis + 2]) / 2 for _, a in parts]
