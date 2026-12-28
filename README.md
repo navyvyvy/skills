@@ -10,7 +10,7 @@ Five skills for Codex and Claude, for decisions that come up when you change a p
 | [`$reuse`](skills/reuse/SKILL.md) | A shared rule is changing. | Which places should follow the change, and which need an exception? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | You want to know what a newcomer will understand. | Can someone predict the result without a hint? |
 | [`$preserve`](skills/preserve/SKILL.md) | A revision undid an earlier decision. | Which approved details should stay, and what can change? |
-| [`$fit`](skills/fit/SKILL.md) | A screen, page or slide looks uneven or its text does not fit. | Do parts with the same job share one standard, and does the text wrap well? |
+| [`$fit`](skills/fit/SKILL.md) | You want one check for everything uneven or odd on a screen. | Do matching parts share one standard, does the text fit, and does anything look wrong? |
 
 Verify works on [documents, numbers, plans, designs and code](skills/verify/references/everyday.md). The tools below are [optional and for code](skills/verify/references/code.md).
 

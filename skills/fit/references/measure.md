@@ -25,6 +25,7 @@ One entry per screen, language and size. Boxes are `[left, top, width, height]`.
 - `group` names parts that sit in one row or column. Gaps, alignment and overlap are checked inside it. Reuse the name wherever the group has the same job. When one screen shows it several times, add a number, such as `card#1` and `card#2`. Their gaps are still compared together.
 - `text` is the drawn text, `source` the full string and `lines` what each line shows.
 - `font` is the size drawn and `base_font` the size intended. A smaller `font` means the text was shrunk to fit.
+- `expected` on the screen entry lists the ids it must show. Any that were not recorded are reported as `missing`.
 - `clip` is an area that cuts the part off, when there is one.
 
 ## standard.json
@@ -35,7 +36,7 @@ One entry per screen, language and size. Boxes are `[left, top, width, height]`.
 
 `tolerance` is 0.5 when left out. Lower it when the project requires exact values.
 
-Role values can be `width`, `height`, `font`, `min_font` and `pad`. Set `min_font` only where the project allows automatic shrinking. Text at or above it is then accepted. Anything left out is compared among peers, except width, which often follows the text.
+Role values can be `width`, `height`, `font`, `min_font`, `pad` and `text`. Use `"width":"same"` when parts must share a width, `"text":"center"` when a label sits in the center of its box and `"text":"right"` when numbers in a column share their right edge. List a group in `"centered"` when its parts must share one center line, not only a top edge. Set `min_font` only where the project allows automatic shrinking. Text at or above it is then accepted. Anything left out is compared among peers, except width, which often follows the text.
 
 ## Collect from a web page
 

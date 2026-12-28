@@ -98,6 +98,34 @@ def main(folder):
     code, report = run(folder, shrunk, {"roles": {"button": {"font": 20, "min_font": 18}}})
     assert code == 1 and "shrunk text" in {f["problem"] for f in report["findings"]}, report
 
+    def finds(problem, change, standard=None):
+        views = copy.deepcopy(clean)
+        assert run(folder, views, standard)[0] == 0, standard
+        change(views[0])
+        report = run(folder, views, standard)[1]
+        assert problem in {f["problem"] for f in report["findings"]}, (problem, report)
+
+    label = {"id": "label", "role": "label", "box": [0, 600, 200, 60], "text": [30, 640, 80, 20]}
+    finds("overlap", lambda v: v["items"].append(label))
+    finds("missing", lambda v: v.update(expected=["버튼0", "닫기"]))
+    finds("alignment", lambda v: v["items"][0].update(text=[24, 652, 60, 24]), {"roles": {"button": {"text": "center"}}})
+    finds("size", lambda v: v["items"][0].update(box=[24, 640, 96, 48]), {"roles": {"button": {"width": "same"}}})
+    finds("padding", lambda v: [i.update(pad=[20, 8, 20, 16]) for i in v["items"]])
+
+    # The same top edge is enough unless the project asks for shared centers.
+    mixed = copy.deepcopy(clean[:1])
+    mixed[0]["items"][1].update(role="icon", box=[130, 640, 100, 40], text=[150, 650, 60, 20], font=20)
+    assert run(folder, mixed)[0] == 0, run(folder, mixed)
+    code, report = run(folder, mixed, {"centered": ["footer"]})
+    assert code == 1 and {f["problem"] for f in report["findings"]} == {"alignment"}, report
+
+    column = [{"view": "sum", "items": [
+        {"id": f"n{i}", "role": "number", "group": "sum", "box": [0, i * 30, 200, 24], "text": [end - 50, i * 30, 50, 24]}
+        for i, end in enumerate((190, 190, 184))]}]
+    assert run(folder, column)[0] == 0
+    code, report = run(folder, column, {"roles": {"number": {"text": "right"}}})
+    assert code == 1 and [f["part"] for f in report["findings"]] == ["n2"], report
+
     split = copy.deepcopy(clean)
     for index, view in enumerate(split):
         for item in view["items"]:
@@ -116,7 +144,9 @@ def main(folder):
     for bad in ([], [{"view": "a", "items": []}], [clean[0], clean[0]],
                 [{"view": "a", "items": [{"id": "x", "role": "y", "box": [1, 2, 3]}]}]):
         assert run(folder, bad)[0] == 2, bad
-    assert run(folder, clean, {"roles": {"button": {"hieght": 1}}})[0] == 2
+    for bad in ({"roles": {"button": {"hieght": 1}}}, {"roles": {"button": {"text": "left"}}},
+                {"roles": {"button": {"height": "same"}}}, {"centered": "footer"}):
+        assert run(folder, clean, bad)[0] == 2, bad
     print("Fit checks passed")
 
 

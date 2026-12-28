@@ -10,7 +10,7 @@
 | [`$reuse`](skills/reuse/SKILL.md) | 공용 규칙을 바꿀 때 | 어디까지 함께 바꾸고 어떤 예외를 유지해야 할까? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | 처음 쓰는 사람의 관점이 필요할 때 | 설명을 듣기 전에 다음에 일어날 일을 예상할 수 있을까? |
 | [`$preserve`](skills/preserve/SKILL.md) | 수정 중에 이전 결정이 뒤집혔을 때 | 승인한 내용 중 무엇을 지키고 어디까지 바꿔도 될까? |
-| [`$fit`](skills/fit/SKILL.md) | 화면이나 문서의 규격이 제각각이거나 글자가 넘칠 때 | 같은 역할끼리 크기와 간격이 같고 줄바꿈이 자연스러울까? |
+| [`$fit`](skills/fit/SKILL.md) | 화면에서 규격이 어긋나거나 이상해 보이는 곳을 한 번에 찾을 때 | 같은 역할끼리 규격이 같고, 글자가 잘 들어가고, 이상해 보이는 곳은 없을까? |
 
 Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/everyday.md)에 두루 쓸 수 있습니다. 아래 도구는 [코드 작업에서 필요할 때만](skills/verify/references/code.md) 쓰면 됩니다.
 

@@ -28,6 +28,11 @@ def outside(inner, outer):
     return round(max(outer[0] - inner[0], outer[1] - inner[1], inner[2] - outer[2], inner[3] - outer[3]), 2)
 
 
+def covered(a, b):
+    """Return how deep two boxes overlap, or 0."""
+    return max(0, min(min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])))
+
+
 def text_issues(source, lines):
     """Compare the drawn lines with the original string."""
     drawn = [line.strip() for line in lines if line.strip()]
@@ -87,15 +92,20 @@ def compare(rows, target, tolerance, issue, label, add):
 def audit(views, standard):
     if not isinstance(views, list) or not views:
         raise ValueError("Expected a list of views")
-    if not isinstance(standard, dict) or set(standard) - {"tolerance", "roles", "gaps"}:
-        raise ValueError("A standard holds tolerance, roles and gaps")
+    if not isinstance(standard, dict) or set(standard) - {"tolerance", "roles", "gaps", "centered"}:
+        raise ValueError("A standard holds tolerance, roles, gaps and centered")
     tolerance = number(standard.get("tolerance", 0.5), "tolerance")
     roles, gaps = standard.get("roles", {}), standard.get("gaps", {})
+    centered = standard.get("centered", [])
+    if not isinstance(centered, list) or not all(isinstance(group, str) for group in centered):
+        raise ValueError("centered must be a list of group names")
     if tolerance < 0 or not isinstance(roles, dict) or not isinstance(gaps, dict):
         raise ValueError("Invalid standard")
     for role, values in roles.items():
-        if not isinstance(values, dict) or set(values) - {"width", "height", "font", "min_font", "pad"}:
+        if not isinstance(values, dict) or set(values) - {"width", "height", "font", "min_font", "pad", "text"}:
             raise ValueError(f"Unknown value in role {role}")
+        if values.get("text", "center") not in ("center", "right"):
+            raise ValueError(f"text in role {role} must be center or right")
         if "min_font" in values:
             number(values["min_font"], "min_font")
     findings, sizes, spacing, seen, used = [], {}, {}, set(), set()
@@ -112,7 +122,7 @@ def audit(views, standard):
             raise ValueError("View names must be present and unique")
         seen.add(view)
         bounds = box(entry["bounds"], "bounds") if "bounds" in entry else None
-        groups, names = {}, set()
+        groups, names, words, ends = {}, set(), [], {}
         for item in entry["items"]:
             name, role = item.get("id"), item.get("role")
             if not isinstance(name, str) or not isinstance(role, str) or name in names:
@@ -125,9 +135,20 @@ def audit(views, standard):
                 add(view, name, "off-screen", "defect", f"{outside(area, bounds):g} outside the view")
             limits = [area] + ([box(item["clip"], "clip")] if item.get("clip") else [])
             if item.get("text"):
-                over = max(outside(box(item["text"], "text"), limit) for limit in limits)
+                text = box(item["text"], "text")
+                over = max(outside(text, limit) for limit in limits)
                 if over > tolerance:
                     add(view, name, "overflow", "defect", f"Text is {over:g} outside its box")
+                shown = text if len(limits) == 1 else tuple(
+                    pick(edge, limit) for pick, edge, limit in zip((max, max, min, min), text, limits[1]))
+                words.append((name, item.get("group"), area, shown))
+                wish = roles.get(role, {}).get("text")
+                if wish == "center":
+                    off = max(abs(text[i] + text[i + 2] - area[i] - area[i + 2]) / 2 for i in (0, 1))
+                    if off > tolerance:
+                        add(view, name, "alignment", "defect", f"Text is {off:g} off the center of its box")
+                elif wish == "right":
+                    ends.setdefault((role, item.get("group")), []).append((view, name, round(text[2], 2)))
             shrunk = "font" in item and "base_font" in item and item["font"] < item["base_font"]
             allowed = shrunk and item["font"] >= roles.get(role, {}).get("min_font", float("inf"))
             if shrunk and not allowed:
@@ -143,11 +164,27 @@ def audit(views, standard):
                 measured["font"] = number(item["base_font" if allowed else "font"], "font")
             if "pad" in item:
                 box(item["pad"], "pad")
+                if abs(item["pad"][1] - item["pad"][3]) > tolerance:
+                    add(view, name, "padding", "look", f"Top {item['pad'][1]:g} and bottom {item['pad'][3]:g} differ")
                 measured.update(zip(("pad left", "pad top", "pad right", "pad bottom"), item["pad"]))
             measured["lines"] = len(lines) if lines else 1
             sizes.setdefault(role, []).append((view, name, measured))
             if item.get("group"):
                 groups.setdefault(item["group"], []).append((name, area))
+        expected = entry.get("expected", [])
+        if not isinstance(expected, list) or not all(isinstance(name, str) for name in expected):
+            raise ValueError("expected must be a list of ids")
+        for name in expected:
+            if name not in names:
+                add(view, name, "missing", "defect", "Expected on this screen but not recorded")
+        for rows in ends.values():
+            compare(rows, None, tolerance, "alignment", "text right edge", add)
+        for index, (name, group, area, text) in enumerate(words):
+            for other, other_group, other_area, other_text in words[index + 1:]:
+                nested = outside(area, other_area) <= 0 or outside(other_area, area) <= 0
+                same = group is not None and group == other_group
+                if not nested and not same and covered(text, other_text) > tolerance:
+                    add(view, name, "overlap", "defect", f"Text covers text of {other} by {covered(text, other_text):g}")
         for group, parts in groups.items():
             centers = lambda axis: [(a[axis] + a[axis + 2]) / 2 for _, a in parts]
             across = max(centers(0)) - min(centers(0)) >= max(centers(1)) - min(centers(1))
@@ -155,10 +192,8 @@ def audit(views, standard):
             parts.sort(key=lambda part: part[1][axis])
             for index, (name, a) in enumerate(parts):
                 for other, b in parts[index + 1:]:
-                    x = min(a[2], b[2]) - max(a[0], b[0])
-                    y = min(a[3], b[3]) - max(a[1], b[1])
-                    if x > tolerance and y > tolerance:
-                        add(view, name, "overlap", "defect", f"Covers {other} by {min(x, y):g}")
+                    if covered(a, b) > tolerance:
+                        add(view, name, "overlap", "defect", f"Covers {other} by {covered(a, b):g}")
             side = 1 - axis
             lanes = [(a[side], a[side + 2]) for _, a in parts]
             single = max(start for start, _ in lanes) < min(end for _, end in lanes)
@@ -173,17 +208,23 @@ def audit(views, standard):
             for _, offset in edges:
                 values = [(a[side] + a[side + 2]) / 2 if offset is None else a[side + offset] for _, a in parts]
                 spread.append(max(values) - min(values))
-            if min(spread) > tolerance:
+            if re.sub(r"#\d+$", "", group) in centered:
+                if spread[1] > tolerance:
+                    add(view, group, "alignment", "defect", f"Centers differ by {spread[1]:g}")
+            elif min(spread) > tolerance:
                 add(view, group, "alignment", "defect", f"No shared edge or center, off by {min(spread):g}")
     for role, rows in sizes.items():
         target = roles.get(role, {})
         pad = target.get("pad")
         if pad is not None:
             box(pad, "pad")
-        wanted = {**{k: v for k, v in target.items() if k not in ("pad", "min_font")},
+        wanted = {**{k: v for k, v in target.items() if k not in ("pad", "min_font", "text")},
                   **(dict(zip(("pad left", "pad top", "pad right", "pad bottom"), pad)) if pad else {})}
         for key in ("width", "height", "font", "pad left", "pad top", "pad right", "pad bottom"):
             values = [(v, n, round(m[key], 2)) for v, n, m in rows if key in m]
+            if key == "width" and wanted.get(key) == "same":
+                compare(values, None, tolerance, "size", key, add)
+                continue
             goal = number(wanted[key], key) if key in wanted else None
             if key == "width" and goal is None:
                 continue
