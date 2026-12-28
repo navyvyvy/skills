@@ -25,7 +25,7 @@ A different size can be right for a different job, a denser screen or an optical
 
 - Every language, and every window or page size in use
 - Shortest, longest and empty text, and the largest number
-- Zero, one and the most items, one removed from the middle, and a last row that is not full
+- Zero, one and the most items, one removed from the middle, and a last row that is not full. See whether a single remaining part should fill the space or keep its size
 - Normal, selected, disabled and opened states, then back again
 - The last row after scrolling, with the longest text, next to anything fixed
 - A real click or tap near each edge, because a picture cannot show the click area
@@ -34,8 +34,8 @@ A different size can be right for a different job, a denser screen or an optical
 
 Use the same columns every time so that two reviews can be compared.
 
-| Screen and state | Part | Problem | Standard | Measured | Same problem elsewhere | Fix |
-| --- | --- | --- | --- | --- | --- | --- |
+| Screen and state | Language and size | Part | Problem | Standard | Measured | Same problem elsewhere | Fix |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 
 Use these problem names: `size`, `padding`, `gap`, `alignment`, `overlap`, `off-screen`, `overflow`, `shrunk text`, `broken word`, `split unit`, `lone word`.
 

@@ -30,10 +30,12 @@ One entry per screen, language and size. Boxes are `[left, top, width, height]`.
 ## standard.json
 
 ~~~json
-{"tolerance":1,"roles":{"button":{"height":48,"font":20,"pad":[20,12,20,12]}},"gaps":{"footer":10}}
+{"tolerance":0.5,"roles":{"button":{"height":48,"font":20,"pad":[20,12,20,12]}},"gaps":{"footer":10}}
 ~~~
 
-Role values can be `width`, `height`, `font` and `pad`. Anything left out is compared among peers, except width, which often follows the text.
+`tolerance` is 0.5 when left out. Lower it when the project requires exact values.
+
+Role values can be `width`, `height`, `font`, `min_font` and `pad`. Set `min_font` only where the project allows automatic shrinking. Text at or above it is then accepted. Anything left out is compared among peers, except width, which often follows the text.
 
 ## Collect from a web page
 

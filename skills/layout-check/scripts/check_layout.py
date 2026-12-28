@@ -89,13 +89,15 @@ def audit(views, standard):
         raise ValueError("Expected a list of views")
     if not isinstance(standard, dict) or set(standard) - {"tolerance", "roles", "gaps"}:
         raise ValueError("A standard holds tolerance, roles and gaps")
-    tolerance = number(standard.get("tolerance", 1), "tolerance")
+    tolerance = number(standard.get("tolerance", 0.5), "tolerance")
     roles, gaps = standard.get("roles", {}), standard.get("gaps", {})
     if tolerance < 0 or not isinstance(roles, dict) or not isinstance(gaps, dict):
         raise ValueError("Invalid standard")
     for role, values in roles.items():
-        if not isinstance(values, dict) or set(values) - {"width", "height", "font", "pad"}:
+        if not isinstance(values, dict) or set(values) - {"width", "height", "font", "min_font", "pad"}:
             raise ValueError(f"Unknown value in role {role}")
+        if "min_font" in values:
+            number(values["min_font"], "min_font")
     findings, sizes, spacing, seen, used = [], {}, {}, set(), set()
 
     def add(view, name, issue, level, detail):
@@ -126,7 +128,9 @@ def audit(views, standard):
                 over = max(outside(box(item["text"], "text"), limit) for limit in limits)
                 if over > tolerance:
                     add(view, name, "overflow", "defect", f"Text is {over:g} outside its box")
-            if "font" in item and "base_font" in item and item["font"] < item["base_font"]:
+            shrunk = "font" in item and "base_font" in item and item["font"] < item["base_font"]
+            allowed = shrunk and item["font"] >= roles.get(role, {}).get("min_font", float("inf"))
+            if shrunk and not allowed:
                 add(view, name, "shrunk text", "defect", f"{item['font']:g} instead of {item['base_font']:g}")
             lines = item.get("lines")
             if lines is not None:
@@ -136,7 +140,7 @@ def audit(views, standard):
                     add(view, name, *issue)
             measured = {"width": area[2] - area[0], "height": area[3] - area[1]}
             if "font" in item:
-                measured["font"] = number(item["font"], "font")
+                measured["font"] = number(item["base_font" if allowed else "font"], "font")
             if "pad" in item:
                 box(item["pad"], "pad")
                 measured.update(zip(("pad left", "pad top", "pad right", "pad bottom"), item["pad"]))
@@ -176,7 +180,7 @@ def audit(views, standard):
         pad = target.get("pad")
         if pad is not None:
             box(pad, "pad")
-        wanted = {**{k: v for k, v in target.items() if k != "pad"},
+        wanted = {**{k: v for k, v in target.items() if k not in ("pad", "min_font")},
                   **(dict(zip(("pad left", "pad top", "pad right", "pad bottom"), pad)) if pad else {})}
         for key in ("width", "height", "font", "pad left", "pad top", "pad right", "pad bottom"):
             values = [(v, n, round(m[key], 2)) for v, n, m in rows if key in m]

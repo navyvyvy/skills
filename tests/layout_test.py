@@ -86,6 +86,18 @@ def main(folder):
     assert code == 1 and {f["problem"] for f in report["findings"]} == {"size", "gap"}, report
     assert report["unused_standard"] == ["title"], report
 
+    # A gap one unit off is caught by default and accepted when the project allows it.
+    near = copy.deepcopy(clean)
+    near[0]["items"][3].update(box=[351, 640, 100, 48], text=[371, 652, 60, 24])
+    assert {f["problem"] for f in run(folder, near)[1]["findings"]} == {"gap"}
+    assert run(folder, near, {"tolerance": 1})[0] == 0
+
+    shrunk = copy.deepcopy(clean)
+    shrunk[0]["items"][0]["font"] = 17
+    assert run(folder, shrunk, {"roles": {"button": {"font": 20, "min_font": 16}}})[0] == 0
+    code, report = run(folder, shrunk, {"roles": {"button": {"font": 20, "min_font": 18}}})
+    assert code == 1 and "shrunk text" in {f["problem"] for f in report["findings"]}, report
+
     split = copy.deepcopy(clean)
     for index, view in enumerate(split):
         for item in view["items"]:
