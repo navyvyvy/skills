@@ -105,9 +105,11 @@ def main(args):
     if folder:
         report = {"observations": path.name, "plan": plan.name if plan else None,
                   "coverage": "planned" if plan else "supplied_rows_only", "result": report}
-    print(json.dumps(report, indent=2))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
     return int(bool(failures))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main(sys.argv[1:]))

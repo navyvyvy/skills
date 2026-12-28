@@ -1,6 +1,6 @@
 ---
 name: fresh-eyes
-description: "Review a first encounter with an interface, document or handoff. Check what someone can predict before acting, repeated visible text and missing cues."
+description: "Review a first encounter with an interface, document or handoff. Use when checking whether a newcomer can predict what an action does, or when reviewing screen text, onboarding, tutorials and instructions."
 ---
 
 # Fresh Eyes

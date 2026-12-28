@@ -1,6 +1,6 @@
 ---
 name: preserve
-description: "Reconcile approved decisions across revisions and handoffs. Detect a lost fix, an overbroad rollback or an expired exception while protecting unrelated work."
+description: "Keep approved decisions intact across revisions and handoffs. Use when revising work with earlier approvals, rolling back a change, or checking whether a past fix or exception was lost."
 ---
 
 # Preserve

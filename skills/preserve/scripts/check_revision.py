@@ -103,9 +103,11 @@ def main(args):
     except (OSError, ValueError, RecursionError) as error:
         print(str(error), file=sys.stderr)
         return 2
-    print(json.dumps(issues, indent=2))
+    print(json.dumps(issues, ensure_ascii=False, indent=2))
     return int(bool(issues["regressed"] or issues["remaining"])) if track else int(bool(issues))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main(sys.argv[1:]))

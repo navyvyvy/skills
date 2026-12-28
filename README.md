@@ -6,10 +6,12 @@ Four Codex skills for decisions that come up when you change a product, a docume
 
 | Skill | When to use it | What it checks |
 | --- | --- | --- |
-| [`$verify`](skills/verify/SKILL.md) | A [previously fixed problem](skills/verify/references/recurrence.md) keeps coming back. | Which explanation fits the evidence, and what would rule it out? |
+| [`$verify`](skills/verify/SKILL.md) | You are about to rely on a claim, a cause or a finished result. | What else could explain it, and what would prove it wrong? |
 | [`$reuse`](skills/reuse/SKILL.md) | A shared rule is changing. | Which places should follow the change, and which need an exception? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | You want to know what a newcomer will understand. | Can someone predict the result without a hint? |
 | [`$preserve`](skills/preserve/SKILL.md) | A revision undid an earlier decision. | Which approved details should stay, and what can change? |
+
+Verify works on [documents, numbers, plans, designs and code](skills/verify/references/everyday.md). The tools below are [optional and for code](skills/verify/references/code.md).
 
 [Recheck a past fix](skills/verify/references/restore.md) against the current commit using the same trusted check before and after the fix. [Mark independently required values](skills/verify/references/recurrence.md) to distinguish a partial return from a new rule violation.
 

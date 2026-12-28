@@ -4,11 +4,15 @@ import sys
 import unicodedata
 from pathlib import Path
 
+CLOSING = " .!~\u2026\u3002\uff01\uff5e"
+
 
 def norm(text):
     if not isinstance(text, str):
         raise ValueError("Expected a string")
-    return " ".join(unicodedata.normalize("NFC", text).casefold().split())
+    text = " ".join(unicodedata.normalize("NFC", text).casefold().split())
+    # Closing punctuation does not make a repeated sentence different. A question mark can.
+    return text.rstrip(CLOSING) or text
 
 
 def unique(pairs):
@@ -74,9 +78,11 @@ def main(args):
     except (OSError, ValueError, RecursionError) as error:
         print(str(error), file=sys.stderr)
         return 2
-    print(json.dumps(issues, ensure_ascii=True, indent=2))
+    print(json.dumps(issues, ensure_ascii=False, indent=2))
     return int(bool(issues))
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
     sys.exit(main(sys.argv[1:]))

@@ -20,7 +20,7 @@ def test(root):
         nonlocal count
         script, = (SKILLS / skill / "scripts").glob("check_*.py")
         proc = subprocess.run([sys.executable, "-B", script, *args], cwd=root,
-                              capture_output=True, text=True)
+                              capture_output=True, text=True, encoding="utf-8")
         if proc.returncode != status:
             raise AssertionError((args, status, proc.returncode, proc.stdout, proc.stderr))
         count += 1
@@ -85,6 +85,18 @@ def test(root):
                                 ("price", "USD 120", "missing_cue")]:
         write("view", {**views, "en": {**views["en"], field: value}})
         require(check("fresh-eyes", 1, "rules", "view")[0]["issue"], issue)
+    write("view", {**views, "ko": {"button": "갱신", "note": "갱신!"}})
+    require(check("fresh-eyes", 1, "rules", "view")[0]["issue"], "repeated_text")
+    write("view", {**views, "ko": {"button": "갱신", "note": "갱신?"}})
+    check("fresh-eyes", 0, "rules", "view")
+    write("rules", {"첫 화면": {"안내": ["하루 한 번"]}})
+    write("view", {"첫 화면": {"버튼": "시작"}})
+    script = SKILLS / "fresh-eyes/scripts/check_view.py"
+    raw = subprocess.run([sys.executable, "-B", script, "rules", "view"], cwd=root,
+                         capture_output=True).stdout.decode("utf-8")
+    require("첫 화면" in raw and "안내" in raw, True)
+    write("rules", {"en": {"action": ["Renew", "Renew now"], "price": ["USD 12"]},
+                    "ko": {"action": ["갱신"]}})
     write("view", {"en": views["en"]})
     require(check("fresh-eyes", 1, "rules", "view")[0]["issue"], "missing_view")
     write("view", '{"en":{},"en":{}}')

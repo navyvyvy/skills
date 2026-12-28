@@ -6,10 +6,12 @@
 
 | 스킬 | 이런 상황에서 | 확인하는 질문 |
 | --- | --- | --- |
-| [`$verify`](skills/verify/SKILL.md) | [고쳤던 문제가 다시 생겼을 때](skills/verify/references/recurrence.md) | 추정한 원인이 맞을까? 어떤 결과가 나오면 그 추정을 버려야 할까? |
+| [`$verify`](skills/verify/SKILL.md) | 어떤 주장이나 원인, 결과물을 믿고 움직이기 전에 | 다른 이유로도 설명되지 않을까? 어떤 결과가 나오면 그 추정을 버려야 할까? |
 | [`$reuse`](skills/reuse/SKILL.md) | 공용 규칙을 바꿀 때 | 어디까지 함께 바꾸고 어떤 예외를 유지해야 할까? |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | 처음 쓰는 사람의 관점이 필요할 때 | 설명을 듣기 전에 다음에 일어날 일을 예상할 수 있을까? |
 | [`$preserve`](skills/preserve/SKILL.md) | 수정 중에 이전 결정이 뒤집혔을 때 | 승인한 내용 중 무엇을 지키고 어디까지 바꿔도 될까? |
+
+Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/everyday.md)에 두루 쓸 수 있습니다. 아래 도구는 [코드 작업에서 필요할 때만](skills/verify/references/code.md) 쓰면 됩니다.
 
 [과거 수정 전후와 현재 커밋](skills/verify/references/restore.md)에 같은 검사를 실행해 고쳤던 문제가 다시 나타났는지 확인할 수 있습니다. [독립적으로 지켜야 할 값](skills/verify/references/recurrence.md)을 지정하면 일부만 재발한 경우와 새 규칙 위반을 구분합니다.
 
