@@ -42,7 +42,7 @@ $skill-installer로 navyvyvy/skills에서 skills/verify, skills/reuse, skills/fr
 
 Claude Code에서는 원하는 스킬 폴더를 `~/.claude/skills`에 복사하세요.
 
-Codex나 Claude Code를 다시 시작한 뒤 요청 앞에 스킬 이름을 붙이세요. 각 스킬은 독립적으로 작동하며 [공통 작업 원칙](PRINCIPLES.md)을 포함합니다.
+Codex나 Claude Code를 다시 시작하면 상황에 맞을 때 알아서 쓰입니다. 꼭 써야 할 때는 요청 앞에 스킬 이름을 붙이세요. 각 스킬은 독립적으로 작동하며 [공통 작업 원칙](PRINCIPLES.md)을 포함합니다.
 
 [개별 다운로드](https://github.com/navyvyvy/skills/releases/latest) · [예제와 테스트](tests/README.md)
 

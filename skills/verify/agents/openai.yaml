@@ -3,4 +3,4 @@ interface:
   short_description: "Test a cause against the actual result"
   default_prompt: "Use $verify to test the likely cause and check the result in my normal workflow."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

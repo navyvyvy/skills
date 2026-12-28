@@ -3,4 +3,4 @@ interface:
   short_description: "Review what a newcomer can understand before acting"
   default_prompt: "Use $fresh-eyes to review what a newcomer sees, expects and could misunderstand."
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
