@@ -25,6 +25,6 @@ Lead with what changed or must stay. Mention only consequential drift, the evide
 
 ## Optional JSON check
 
-For two JSON object snapshots and independently approved replacements, use [the read-only checker](../scripts/check_revision.py) as described in [worked cases](cases.md). It flags changed fields outside the approved set and missing or incorrect results. Never infer the approved list from the finished diff. Do not create snapshots for an ordinary prose review.
+For two JSON object snapshots and independently approved changes, use [the read-only checker](../scripts/check_revision.py) as described in [worked cases](cases.md). It flags changed fields outside the approved set and missing or incorrect results. Never infer the approved list from the finished diff. Do not create snapshots for an ordinary prose review.
 
 When a retry may undo a successful fix, keep the original baseline and approvals. Run `python scripts/check_revision.py before.json current.json approved.json --previous attempt.json`. Use current_status for the present verdict. Resolved findings are history. The report separates newly failing paths (regressed), continuing failures (remaining) and cleared paths (resolved). A changed failure reason on the same path remains unresolved. Treat these as path comparisons, not proof of cause. Exit 0 requires a clean current result. If approvals changed, establish a new comparison first.

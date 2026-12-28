@@ -1,7 +1,10 @@
-"""Compare a JSON revision with a separately approved list of replacements."""
+"""Compare a JSON revision with a separately approved list of changes."""
 import json
 import sys
 from pathlib import Path
+
+REMOVED = object()
+SHAPES = ({"path", "from", "to"}, {"path", "to"}, {"path", "from"})
 
 
 def unique(pairs):
@@ -40,11 +43,11 @@ def changes(before, after, path=()):
 
 def audit(before, after, approved):
     if not isinstance(before, dict) or not isinstance(after, dict) or not isinstance(approved, list):
-        raise ValueError("Expected two JSON objects and a list of approved replacements")
+        raise ValueError("Expected two JSON objects and a list of approved changes")
     expected = {}
     for row in approved:
-        if not isinstance(row, dict) or set(row) != {"path", "from", "to"}:
-            raise ValueError("Each replacement requires path, from and to")
+        if not isinstance(row, dict) or set(row) not in SHAPES:
+            raise ValueError("Each approval requires path with from, to or both")
         parts = row["path"]
         if not isinstance(parts, list) or not parts or not all(isinstance(k, str) for k in parts):
             raise ValueError("Use a nonempty list of object keys")
@@ -52,10 +55,24 @@ def audit(before, after, approved):
         if path in expected:
             raise ValueError("Duplicate approved path")
         old = before
+        if "from" not in row:
+            for key in path[:-1]:
+                if not isinstance(old, dict) or key not in old:
+                    raise ValueError("Approved addition has no parent in baseline")
+                old = old[key]
+            if not isinstance(old, dict) or path[-1] in old:
+                raise ValueError("Approved addition already exists in baseline")
+            expected[path] = row["to"]
+            continue
         for key in path:
             if not isinstance(old, dict) or key not in old:
                 raise ValueError("Approved path missing from baseline")
             old = old[key]
+        if "to" not in row:
+            if encode(old) != encode(row["from"]):
+                raise ValueError("Stale or unchanged approval")
+            expected[path] = REMOVED
+            continue
         if isinstance(old, dict) or isinstance(row["to"], dict):
             raise ValueError("Replace individual fields or whole arrays, not objects")
         if encode(old) != encode(row["from"]) or encode(old) == encode(row["to"]):
@@ -66,11 +83,14 @@ def audit(before, after, approved):
         current = after
         for key in path:
             if not isinstance(current, dict) or key not in current:
-                result.append({"path": path, "issue": "missing_field"})
+                if target is not REMOVED:
+                    result.append({"path": path, "issue": "missing_field"})
                 break
             current = current[key]
         else:
-            if encode(current) != encode(target):
+            if target is REMOVED:
+                result.append({"path": path, "issue": "not_removed"})
+            elif encode(current) != encode(target):
                 result.append({"path": path, "issue": "target_mismatch"})
     for path in changes(before, after):
         if path not in expected:

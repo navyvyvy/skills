@@ -75,6 +75,23 @@ def test(root):
     write("approved", [{"path": ["saved"], "from": 3, "to": 6}])
     check("preserve", 2, *args)
 
+    write("before", {"menu": {"tea": 3, "old": {"price": 1}}})
+    changes = [{"path": ["menu", "cake"], "to": {"price": 5}},
+               {"path": ["menu", "old"], "from": {"price": 1}}]
+    write("approved", changes)
+    write("after", {"menu": {"tea": 3, "cake": {"price": 5}}})
+    require(check("preserve", 0, *args), [])
+    write("after", {"menu": {"tea": 3, "old": {"price": 1}}})
+    require([x["issue"] for x in check("preserve", 1, *args)], ["missing_field", "not_removed"])
+    write("after", {"menu": {"tea": 3, "cake": {"price": 6}, "extra": 1}})
+    require(sorted(x["issue"] for x in check("preserve", 1, *args)), ["target_mismatch", "unexpected_change"])
+    write("approved", [{"path": ["menu", "tea"], "to": 3}])
+    check("preserve", 2, *args)
+    write("approved", [{"path": ["menu", "tea"], "from": 4}])
+    check("preserve", 2, *args)
+    write("approved", [{"path": ["shop", "cake"], "to": 3}])
+    check("preserve", 2, *args)
+
     write("rules", {"en": {"action": ["Renew", "Renew now"], "price": ["USD 12"]},
                     "ko": {"action": ["갱신"]}})
     views = {"en": {"button": "Renew", "price": "usd   12"}, "ko": {"button": "갱신"}}

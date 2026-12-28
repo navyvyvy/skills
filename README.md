@@ -1,8 +1,8 @@
 # Agent Skills by navyvyvy
 
-[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/download/v0.15.0/agent-skills-v0.15.0.zip)
+[한국어](README.ko.md) · [Download all four skills](https://github.com/navyvyvy/skills/releases/download/v0.17.0/agent-skills-v0.17.0.zip)
 
-Four Codex skills for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
+Four skills for Codex and Claude, for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
 
 | Skill | When to use it | What it checks |
 | --- | --- | --- |
@@ -37,11 +37,13 @@ For local web apps, Verify can [find and check dialogs, tabs and language switch
 Paste this into Codex and keep the skills you want.
 
 ```text
-Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills at tag v0.15.0.
+Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes and skills/preserve from navyvyvy/skills at tag v0.17.0.
 ```
 
-Restart Codex, then start your request with the skill name. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
+For Claude Code, copy the skill folders you want into `~/.claude/skills`.
 
-[Individual downloads](https://github.com/navyvyvy/skills/releases/tag/v0.15.0) · [Examples and tests](tests/README.md)
+Restart Codex or Claude Code, then start your request with the skill name. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
+
+[Individual downloads](https://github.com/navyvyvy/skills/releases/tag/v0.17.0) · [Examples and tests](tests/README.md)
 
 Inspired by · [pstack](https://github.com/backnotprop/pstack/tree/main/skills/in-your-own-words) · [Karpathy Guidelines](https://github.com/forrestchang/andrej-karpathy-skills)
