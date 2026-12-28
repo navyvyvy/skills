@@ -22,7 +22,7 @@ Apply these once per task, even when several skills are active.
 5. After two failed fixes, stop patching. Write down the assumption both fixes shared and test that.
 6. Report what you observed, what you inferred and what is still open. Name any check you did not run. Stop once the decision is settled.
 
-For a quick factual answer, check the source and skip the rest. See [checks by kind of work](references/everyday.md) for documents, numbers, plans, designs and conversations.
+For a quick factual answer, check the source and skip the rest. See [checks by kind of work](references/everyday.md) for documents, numbers, plans, designs, rules and code.
 
 ## Saves and exports
 
