@@ -1,4 +1,4 @@
-"""Embed shared instructions into each independently installable skill."""
+"""Update the shared instructions in the skills that carry them."""
 import argparse
 from pathlib import Path
 
@@ -8,14 +8,6 @@ END = "<!-- shared-principles:end -->"
 
 
 def render(text, block):
-    if START not in text and END not in text:
-        front, sep, body = text.partition("\n---\n")
-        if not sep or not front.startswith("---\n"):
-            raise ValueError("Expected skill front matter")
-        title, blank, rest = body.lstrip().partition("\n\n")
-        if not blank or not title.startswith("# "):
-            raise ValueError("Expected a title followed by a blank line")
-        return front + sep + "\n" + title + blank + block + "\n\n" + rest
     if text.count(START) != 1 or text.count(END) != 1 or text.index(START) > text.index(END):
         raise ValueError("Invalid shared principle markers")
     return text.split(START)[0] + block + text.split(END)[1]
@@ -29,7 +21,7 @@ def main():
     if not title.startswith("# ") or not rules or START in rules or END in rules:
         raise ValueError("Invalid principles document")
     block = f"{START}\n{rules}\n{END}"
-    files = sorted((ROOT / "skills").glob("*/SKILL.md"))
+    files = [p for p in sorted((ROOT / "skills").glob("*/SKILL.md")) if START in p.read_text(encoding="utf-8")]
     if not files:
         raise ValueError("No skills found")
     changes = {}

@@ -1,0 +1,6 @@
+interface:
+  display_name: "Aim"
+  short_description: "State the goal, then make the smallest change"
+  default_prompt: "Use $aim to say what I want in your own words, then do it the simplest way."
+policy:
+  allow_implicit_invocation: true

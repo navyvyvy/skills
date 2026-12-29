@@ -1,6 +1,6 @@
 interface:
   display_name: "Verify"
-  short_description: "Test a cause against the actual result"
-  default_prompt: "Use $verify to test the likely cause and check the result in my normal workflow."
+  short_description: "Try to break the result, then answer yes or no"
+  default_prompt: "Use $verify to try to break this and tell me yes or no first."
 policy:
   allow_implicit_invocation: true
