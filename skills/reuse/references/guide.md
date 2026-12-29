@@ -41,3 +41,11 @@ For a table of measured values, use [the CSV example](sample.csv) and run `pytho
 Exit 0 means all supplied rows matched. Exit 1 means missing evidence or a mismatch. Exit 2 means invalid input or a read error. A baseline discrepancy may predate the change. Treat findings as evidence about values only. Do not infer the dependency or coverage from a match.
 
 For repeated checks, separate the expected consumer list from observations. Run `python scripts/check_change.py --plan plan.csv observed.csv` with headers `id,expected_before,expected_after` and `id,observed_before,observed_after`. Include protected exceptions. A missing row is missing evidence. An extra row needs review. A passing subset cannot establish coverage. Keep single-file mode for ad hoc checks. For long tables, put `--summary` before `--plan` to show the row count, findings and current status. Never infer overall project readiness from a clean table.
+
+## Move a shared value
+
+`nudge.py` needs a command that prints JSON, or writes it to the file named by `--output`. Any numbers work, such as totals from a report. For screens, use the position record of the `fit` skill, and gaps between neighbors in a group are worked out for you.
+
+Only numbers equal to `--value` before and after are listed, so each one is a candidate: another rule may use the same number on purpose. Confirm it in the source before changing it. Choose a trial value that nothing else uses. If nothing follows, the command does not read that value and the script stops with 2.
+
+Files that Git ignores are not copied. Name the ones the command needs with `--include`.

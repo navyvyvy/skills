@@ -32,6 +32,13 @@ Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/e
 - **Preserve** — “새 기본값에 맞춰 도움말을 고쳐 줘. 승인한 경고문과 모바일 문구는 그대로 둬.”
 - **Fit** — “설정 화면의 버튼과 행이 한국어와 영어에서 같은 크기와 간격인지 확인해 줘.”
 
+읽기만 해서는 놓치기 쉬운 것을 찾는 작은 도구도 네 스킬에 들어 있습니다. 모두 사본에서 돌리거나 읽기만 합니다.
+
+- **Verify**: [고친 곳을 하나씩 되돌려](skills/verify/references/code.md#prove-that-a-check-can-fail) 테스트가 알아채지 못하는 부분을 보여 줍니다.
+- **Preserve**: [적어 둔 결정이 지켜졌는지, 정리하다 사라진 것이 있는지](skills/preserve/references/tools.md) 찾습니다.
+- **Reuse**: [공용값을 바꿔 보고](skills/reuse/references/guide.md#move-a-shared-value) 따라오지 않는 곳을 찾습니다.
+- **Fit**: [한 화면의 여러 상태를 비교해](skills/fit/references/measure.md) 자리가 움직이는 부분을 찾습니다. 웹 페이지와 LÖVE 게임에서 쓸 수 있습니다.
+
 로컬 웹 앱에서는 Verify가 기존 테스트와 화면 요소를 읽고 [대화상자·탭·언어 전환을 찾아 검사](skills/verify/references/local-web.md)합니다. 버튼 이름과 언어를 지정해 검사 범위를 좁힐 수 있습니다.
 
 ## 설치

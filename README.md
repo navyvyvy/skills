@@ -32,6 +32,13 @@ Suppose you change a default setting from 6 to 8. A user who chose 8 can no long
 - **Preserve** — “Revise the help text for the new default. Keep the approved warning and the mobile wording.”
 - **Fit** — “Check that the settings buttons and rows share one size and gap, in both languages.”
 
+Four skills also bring a small tool for what is easy to miss by reading. Each works on a copy or only reads.
+
+- **Verify** [undoes each part of a fix](skills/verify/references/code.md#prove-that-a-check-can-fail) and shows which parts no test notices.
+- **Preserve** [checks recorded decisions and lists what disappeared](skills/preserve/references/tools.md) in a rewrite.
+- **Reuse** [moves a shared value](skills/reuse/references/guide.md#move-a-shared-value) and lists what did not follow.
+- **Fit** [compares states of one screen](skills/fit/references/measure.md) and reports parts that move, for web pages and LÖVE games.
+
 For local web apps, Verify can [find and check dialogs, tabs and language switches](skills/verify/references/local-web.md) using existing tests and page controls. Name a control and language to focus the check.
 
 ## Install

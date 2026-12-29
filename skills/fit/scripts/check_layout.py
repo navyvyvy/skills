@@ -108,7 +108,7 @@ def audit(views, standard):
             raise ValueError(f"text in role {role} must be center or right")
         if "min_font" in values:
             number(values["min_font"], "min_font")
-    findings, sizes, spacing, seen, used, owner = [], {}, {}, set(), set(), {}
+    findings, sizes, spacing, seen, used, owner, states = [], {}, {}, set(), set(), {}, {}
 
     def add(view, name, issue, level, detail):
         findings.append({"view": view, "part": name, "problem": issue, "level": level, "detail": detail})
@@ -132,6 +132,8 @@ def audit(views, standard):
             used.add(role)
             owner[view, name] = role
             area = box(item.get("box"), "box")
+            if "screen" in entry:
+                states.setdefault((entry["screen"], item.get("key", name)), []).append((view, name, area, bool(item.get("fixed"))))
             if bounds and outside(area, bounds) > tolerance:
                 add(view, name, "off-screen", "defect", f"{outside(area, bounds):g} outside the view")
             limits = [area] + ([box(item["clip"], "clip")] if item.get("clip") else [])
@@ -251,6 +253,14 @@ def audit(views, standard):
             else:
                 # Type sizes are chosen, not computed, so half a unit is already a difference.
                 compare(values, goal, min(tolerance, 0.49) if key == "font" else tolerance, issue, key, add)
+    for (screen, _), rows in states.items():
+        for label, place in (("left", 0), ("top", 1), ("width", 2), ("height", 3)):
+            values = [(view, round(a[place] - (a[place - 2] if place > 1 else 0), 2)) for view, _, a, _ in rows]
+            low, high = min(v[1] for v in values), max(v[1] for v in values)
+            if high - low > tolerance:
+                first = {v[1]: v[0] for v in reversed(values)}
+                add(rows[0][0], rows[0][1], "moved", "defect" if any(row[3] for row in rows) else "look",
+                    f"{label} changes on {screen}: {low:g} in {first[low]}, {high:g} in {first[high]}")
     for group, rows in spacing.items():
         goal = number(gaps[group], "gap") if group in gaps else None
         compare(rows, goal, tolerance, "gap", "gap", add)

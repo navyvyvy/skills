@@ -31,3 +31,7 @@ Run python -B tests/outcome_test.py to check JSON and ZIP evidence. Set VERIFY_T
 Run python -B tests/readers_test.py to check discovery and ambiguous reader selection.
 
 Run python -B tests/fit_test.py to check Fit with synthetic screens. Run node tests/fit-web.cjs with Playwright and Chromium to capture a small local page with planted faults. Set VERIFY_CHROME if needed.
+
+Run python -B tests/tools_test.py to plant faults for the tools in Verify, Preserve, Reuse and Fit. The LÖVE part runs when love and xvfb-run are installed. 도구마다 일부러 고장을 내고 찾아내는지 검사합니다.
+
+Run python tests/trial.py FOLDER to build four small projects with hidden faults for comparing an agent with and without the skills. Keep the answers in that file away from the agent.

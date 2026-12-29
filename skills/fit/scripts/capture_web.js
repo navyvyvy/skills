@@ -1,5 +1,8 @@
 // Record visible text parts and controls for check_layout.py. Reads the page only.
-function captureLayout(view) {
+// For states of one screen, pass {screen: 'shop', fixed: 'selector of parts that must not move'}.
+function captureLayout(view, options = {}) {
+  const place = el => el.id || (el === document.body ? '' : place(el.parentElement) + '/' + el.localName +
+    (el.classList[0] ? '.' + el.classList[0] : '') + ':' + ([...el.parentElement.children].filter(c => c.localName === el.localName).indexOf(el) + 1));
   const round = n => Math.round(n * 100) / 100;
   const rect = r => [round(r.left), round(r.top), round(r.right - r.left), round(r.bottom - r.top)];
   const controls = 'button,[role=button],[role=tab],input:not([type=hidden]),select,textarea,[data-layout-role]';
@@ -56,7 +59,7 @@ function captureLayout(view) {
         }
       }
     }
-    const item = {id: `${items.length + 1}:${(el.id || source.trim().replace(/\s+/g, ' ').slice(0, 24) || el.localName)}`,
+    const item = {key: place(el), id: `${items.length + 1}:${(el.id || source.trim().replace(/\s+/g, ' ').slice(0, 24) || el.localName)}`,
       role: el.dataset.layoutRole || el.localName + (el.classList[0] ? '.' + el.classList[0] : ''),
       box: rect(box), font: size, pad: ['Left', 'Top', 'Right', 'Bottom'].map(k => round(parseFloat(style['padding' + k])))};
     if (area) {
@@ -64,6 +67,7 @@ function captureLayout(view) {
       item.source = source.trim().replace(/\s+/g, ' ');
       item.lines = lines.map(line => line.trim().replace(/\s+/g, ' '));
     }
+    if (options.fixed && el.matches(options.fixed)) item.fixed = true;
     if (clip) item.clip = rect(clip);
     // Windows and fixed bars cover the page on purpose.
     let top = el;
@@ -82,5 +86,5 @@ function captureLayout(view) {
   const depth = el => parseInt(getComputedStyle(el).zIndex, 10) || 0;
   const windows = [...layers].sort((a, b) => depth(a[0]) - depth(b[0]) || a[1] - b[1])
     .map(([el, layer]) => ({layer, box: rect(el.getBoundingClientRect())}));
-  return {view, windows, bounds: [0, 0, page.clientWidth, Math.max(page.clientHeight, page.scrollHeight)], items};
+  return {view, ...(options.screen && {screen: options.screen}), windows, bounds: [0, 0, page.clientWidth, Math.max(page.clientHeight, page.scrollHeight)], items};
 }

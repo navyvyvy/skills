@@ -28,6 +28,12 @@ After you changed or checked something, end with a report the person can act on 
 
 Before changing a shared rule, find every place that follows it, including copies written in other words, units or languages. Change those, keep the stated exceptions, and use an existing version instead of adding another.
 
+**When a shared value sets sizes, gaps or numbers, move it and see what stays behind.** This changes the value to an odd one in a copy, records the result twice and lists every number that did not follow. It finds copies that a text search misses, such as `8 + 2`.
+
+`python scripts/nudge.py --root PROJECT --file theme.py --old "GAP = 10" --new "GAP = 17" --value 10 -- command that prints JSON`
+
+See [how to record a result](references/guide.md#move-a-shared-value).
+
 Easy to miss, even in careful work:
 
 - **Values worked out from the rule.** "The day before" and "one week after" move with it.

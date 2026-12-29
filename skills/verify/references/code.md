@@ -15,3 +15,19 @@ Use one of these only when a reading or an ordinary test run cannot settle the q
 Use session records only on request. Separate partial returns from unverified cases. If execution or freshness is uncertain, stop for review. If a tool does not support the project, run the project's own tests or check by hand and say which one you did.
 
 For software behavior without a script, see [detailed guidance](guide.md).
+
+## Prove that a check can fail
+
+~~~sh
+python scripts/undo_check.py --root PROJECT --base HEAD -- python -m pytest -q tests/test_shop.py
+~~~
+
+It compares the working tree with `--base`, puts back one changed block at a time in a temporary copy and runs the command. `noticed` means the check failed, `missed` means it still passed and `not tested` means it ran out of time. Read `last_line`: a failure for another reason, such as a syntax error, proves nothing about the behavior.
+
+- Choose the narrowest check that covers the change, because it runs once per block. `--max` stops at 20 blocks unless you raise it.
+- Changed tests and Markdown files are left alone. Add others with `--skip PATTERN`.
+- Files that Git ignores are not copied. Name the ones the check needs with `--include`, such as `node_modules`.
+- The check must not write outside its folder or reach a live service.
+- For a fix that is already committed, give the commit before it as `--base`. The project needs at least one commit.
+
+Exit 0 means every block was noticed, 1 means some were not and 2 means it could not run.

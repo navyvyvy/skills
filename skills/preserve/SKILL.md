@@ -28,6 +28,16 @@ After you changed or checked something, end with a report the person can act on 
 
 Apply the latest request, and keep what was approved unless that approval was replaced or has expired. A draft, a proposal or a shipped file is not an approval. When the record does not give a value, ask or mark it instead of guessing.
 
+**Keep decisions where a later session can check them.** If the project has a `decisions.json`, run this before and after the work. If the person settles something that should stay, add it there when they agree to a file, or use the decision record the project already has.
+
+`python scripts/decisions.py decisions.json PROJECT`
+
+**After a rewrite, cleanup or redesign, list what disappeared.** This finds wording, buttons, shortcuts and functions the earlier version had and the project no longer has. Put back what nobody asked to remove, and name the rest in your report.
+
+`python scripts/find_lost.py HEAD --root PROJECT`
+
+See [both tools](references/tools.md).
+
 Easy to miss, even in careful work:
 
 - **"Leave it as it was" with no record of what it was.** The value in the file may come from an unapproved draft. Look in earlier versions. If it is not there, put it first in your report as undecided.

@@ -29,6 +29,7 @@ One entry per screen, language and size. Boxes are `[left, top, width, height]`.
 - `layer` is a number or name for an open window. Text is compared only inside one layer, because a window covers what is behind it on purpose.
 - `windows` on the screen entry lists open windows from back to front, such as `[{"layer":"phone","box":[800,100,400,500]}]`. The text each one covers is listed once as a `look`. A layer missing from this list is reported, because the text it covers was not checked.
 - `expected` on the screen entry lists the ids it must show. Any that were not recorded are reported as `missing`.
+- `screen` on the screen entry names the screen without its state, such as `shop/1280x720` for `shop/ko/empty` and `shop/en/full`. Parts with the same `id`, or the same `key` when ids differ, are compared across those states and reported as `moved`. Mark parts that must stay put with `"fixed":true` to get a `defect`. The others are a `look`, because text below a longer paragraph moves on purpose.
 - `clip` is an area that cuts the part off, when there is one.
 
 ## standard.json
@@ -43,7 +44,7 @@ Role values can be `width`, `height`, `font`, `min_font`, `pad` and `text`. Use 
 
 ## Collect from a web page
 
-`scripts/capture_web.js` defines `captureLayout(name)`. Load it in a trusted page with the browser console or an existing Playwright test, call it and save the returned object inside a list. Mark roles with `data-layout-role` and groups with `data-layout-group`. Otherwise the tag and first class are used, which can mix parts with different jobs.
+`scripts/capture_web.js` defines `captureLayout(name)`. Load it in a trusted page with the browser console or an existing Playwright test, call it and save the returned object inside a list. Mark roles with `data-layout-role` and groups with `data-layout-group`. Otherwise the tag and first class are used, which can mix parts with different jobs. For states of one screen, pass `{screen: 'home/360', fixed: 'header, .footer button'}` as the second argument.
 
 ~~~js
 await page.addScriptTag({path: 'scripts/capture_web.js'});
@@ -52,7 +53,9 @@ const view = await page.evaluate(() => captureLayout('home/ko/360'));
 
 ## Collect from a game or canvas
 
-Record boxes and lines where the shared draw functions already know them. In LÖVE, `Font:getWrap` gives the lines. Record what was drawn after any automatic shrinking, not what was requested. Do not add recording to a release build.
+For LÖVE, `scripts/capture_love.lua` records every `print` and `printf` with its wrapped lines, including scale and offset. Add one `fit.box(...)` line in each shared draw function, so that its text is matched to a box. Text without a box is still checked for overlap and wrapping. The first lines of the file show how to use it. Text drawn through a `Text` object is not recorded.
+
+Elsewhere, record boxes and lines where the shared draw functions already know them. Record what was drawn after any automatic shrinking, not what was requested. Do not add recording to a release build.
 
 ## Read the result
 

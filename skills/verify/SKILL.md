@@ -28,6 +28,12 @@ After you changed or checked something, end with a report the person can act on 
 
 Before relying on a claim, cause or result, find the one observation that would look different if it were wrong, and check that first in the result people actually receive. Say what you saw, what you inferred and what is still open.
 
+**After fixing code that has a check or test, prove that the check can fail.** This undoes each part of the change in a copy and runs the check again. Your files stay as they are.
+
+`python scripts/undo_check.py --root PROJECT -- the check command`
+
+A part marked `missed` can break again without anyone noticing. Add a check for it, or say it is unprotected. Without a script, break the result on purpose in a copy and see whether your check catches it. See [details](references/code.md#prove-that-a-check-can-fail).
+
 Easy to miss, even in careful work:
 
 - **A number improved sharply after you changed how it is measured.** List what is no longer counted and check some of it by hand.

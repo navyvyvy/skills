@@ -31,9 +31,10 @@ Called with nothing else, check every screen the current work touches. If there 
 1. **Fix the standard first.** Find the project's own rules, such as tokens, shared components, a style guide or a UI check. They win over anything here. Run the checks the project already has and include their results. If there are none, measure what is used now and write [one value per role](references/standard.md). Use the same table for the whole review and the next one.
 2. **Open the real result.** Look at every language and size people use, with the shortest and longest text and with zero, one and the most items. Include [other states and every screen that shows the same data](references/standard.md#cases-to-open).
 3. **Compare roles, not single parts.** Put every button, row, title or card with the same job side by side. Check size, padding, gap, center line, right edge of numbers and click area. When one is wrong, look for the others before fixing it.
-4. **Read the text as it wraps.** Look for text that is cut off, covered, automatically shrunk, broken inside a word, split between a number and its unit, or left as one word on the last line.
-5. **Look for what seems wrong.** Go through [the list](references/look.md) on each screen: contrast, images, mismatched styles, layers, states, balance and position.
-6. **Fix the cause.** Correct the shared value or component. To find hidden copies, change the shared value in a copy and look for parts that do not move. For long text, shorten the wording or widen the space before making the type smaller. Then check that the neighbors did not move.
-7. **Report in the [fixed form](references/standard.md#report).** List screens you did not open as unchecked. Keep intended exceptions with their reason.
+4. **Change the content and see what moves.** Record each screen with little and much content, and in each language. Buttons, titles and panels that should stay put must keep their place and height. The measuring script reports them as `moved`.
+5. **Read the text as it wraps.** Look for text that is cut off, covered, automatically shrunk, broken inside a word, split between a number and its unit, or left as one word on the last line.
+6. **Look for what seems wrong.** Go through [the list](references/look.md) on each screen: contrast, images, mismatched styles, layers, states, balance and position.
+7. **Fix the cause.** Correct the shared value or component. For long text, shorten the wording or widen the space before making the type smaller. Then check that the neighbors did not move.
+8. **Report in the [fixed form](references/standard.md#report).** List screens you did not open as unchecked. Keep intended exceptions with their reason.
 
 A tidy picture can hide a wrong number, and matching numbers can still look wrong. Use both. If positions can be exported, run the [measuring script](references/measure.md).

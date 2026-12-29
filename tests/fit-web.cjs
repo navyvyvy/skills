@@ -56,7 +56,23 @@ p{width:150px;margin:20px;word-break:keep-all}${extra}</style>
     assert.ok(loose.defects.some(f => f.problem === 'overlap'), JSON.stringify(loose.defects));
     console.log('Web layout capture passed');
   } finally {
-    await browser.close();
+    // One screen with a short and a long label. The button must stay where it is.
+  async function states(style) {
+    const views = [];
+    for (const [name, words] of [['short', '저장'], ['long', '지금까지 고른 내용을 모두 저장하기']]) {
+      const tab = await browser.newPage({viewport: {width: 480, height: 400}});
+      await tab.setContent(page(style, words));
+      await tab.addScriptTag({path: path.join(scripts, 'capture_web.js')});
+      views.push(await tab.evaluate(v => captureLayout(v, {screen: 'home', fixed: '#two'}), name));
+      await tab.close();
+    }
+    fs.writeFileSync(file, JSON.stringify(views));
+    const run = spawnSync(process.env.PYTHON || 'python3', ['-B', path.join(scripts, 'check_layout.py'), file], {encoding: 'utf8'});
+    return JSON.parse(run.stdout).findings.filter(f => f.problem === 'moved' && f.level === 'defect');
+  }
+  assert.equal((await states('.b{flex:none}')).length, 0);
+  assert.ok((await states('.b{width:auto;flex:none}')).some(f => f.detail.startsWith('left')));
+  await browser.close();
     fs.rmSync(folder, {recursive: true, force: true});
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
