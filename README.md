@@ -2,14 +2,15 @@
 
 [한국어](README.ko.md) · [Download all the skills](https://github.com/navyvyvy/skills/releases/latest)
 
-Five skills for Codex and Claude, for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
+Six skills for Codex and Claude, for decisions that come up when you change a product, a document or a workflow. Pick the one that fits your question.
 
-| Skill | When to use it | What it checks |
+| Skill | When to use it | What it does |
 | --- | --- | --- |
-| [`$verify`](skills/verify/SKILL.md) | You are about to rely on a claim, a cause or a finished result. | What else could explain it, and what would prove it wrong? |
-| [`$reuse`](skills/reuse/SKILL.md) | A shared rule is changing. | Which places should follow the change, and which need an exception? |
+| [`$aim`](skills/aim/SKILL.md) | You are starting something large or unclear. | What do you want, what is being guessed, and what will show it is done? |
+| [`$verify`](skills/verify/SKILL.md) | You ask “is this fine?” | Tries to break the result, then answers yes or no with what it saw. |
+| [`$reuse`](skills/reuse/SKILL.md) | The same thing exists in several places. | Uses what exists, merges copies into one and shows that every place follows. |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | You want to know what a newcomer will understand. | Can someone predict the result without a hint? |
-| [`$preserve`](skills/preserve/SKILL.md) | A revision undid an earlier decision. | Which approved details should stay, and what can change? |
+| [`$preserve`](skills/preserve/SKILL.md) | Something you settled has changed again. | Finds your decision in past conversations and puts back what drifted. |
 | [`$fit`](skills/fit/SKILL.md) | You want one check for everything uneven or odd on a screen. | Do matching parts share one standard, does the text fit, and does anything look wrong? |
 
 Verify works on [documents, numbers, plans, designs and code](skills/verify/references/everyday.md). The tools below are [optional and for code](skills/verify/references/code.md).
@@ -26,10 +27,11 @@ When the expected value changes between steps, [match the recorded actions](skil
 
 Suppose you change a default setting from 6 to 8. A user who chose 8 can no longer see the “Custom” badge.
 
-- **Verify** — “Check whether the saved value changed or only the badge disappeared. Reopen the settings to confirm.”
-- **Reuse** — “Trace where the new default applies. Keep existing saved choices intact.”
+- **Aim** — “Show people that their value is their own choice.”
+- **Verify** — “Did we lose the saved value, or only the badge?”
+- **Reuse** — “Every screen works out the default on its own. Make them share one.”
 - **Fresh Eyes** — “How can we tell whether people know what Reset will do before they click it?”
-- **Preserve** — “Revise the help text for the new default. Keep the approved warning and the mobile wording.”
+- **Preserve** — “The help text changed again. Put back what we agreed.”
 - **Fit** — “Check that the settings buttons and rows share one size and gap, in both languages.”
 
 For local web apps, Verify can [find and check dialogs, tabs and language switches](skills/verify/references/local-web.md) using existing tests and page controls. Name a control and language to focus the check.
@@ -39,12 +41,12 @@ For local web apps, Verify can [find and check dialogs, tabs and language switch
 Paste this into Codex and keep the skills you want.
 
 ```text
-Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve and skills/fit from navyvyvy/skills.
+Use $skill-installer to install skills/aim, skills/verify, skills/reuse, skills/fresh-eyes, skills/preserve and skills/fit from navyvyvy/skills.
 ```
 
 For Claude Code, copy the skill folders you want into `~/.claude/skills`.
 
-Restart Codex or Claude Code. The skills apply on their own when a task fits. Start your request with the skill name to make sure one is used. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
+Restart Codex or Claude Code. The skills apply on their own when a task fits. Start your request with the skill name to make sure one is used. Each skill works on its own. Fit and Fresh Eyes also include the [shared working principles](PRINCIPLES.md).
 
 [Individual downloads](https://github.com/navyvyvy/skills/releases/latest) · [Examples and tests](tests/README.md)
 

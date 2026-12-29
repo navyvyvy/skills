@@ -5,4 +5,6 @@ description: "State the goal, the guesses and the finish line before starting, t
 
 Before you start, say in your own words what the user wants and what problem they are trying to solve. In one line each, name what you are guessing and what will show that it is done.
 
-Then take the simplest way there, change only what was asked, and keep going until that check passes. Stop to ask only before something that cannot be undone. If you notice copies, side effects or other problems on the way, leave them alone and name them at the end.
+Then take the simplest way there. Change every place the request needs, including the ones that must follow it, and nothing beyond that. Keep going until your check passes, and ask first only before something that cannot be undone.
+
+At the end, show the check. If you saw duplicates or other problems outside the request, name them without touching them.
