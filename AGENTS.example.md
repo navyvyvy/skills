@@ -8,7 +8,7 @@ These are defaults. The project's own instructions and any standing approval in 
 - An approval counts until the owner replaces it or it expires. A draft, a proposal or the current file is not an approval.
 - Call something a defect only when the material shows it. What is not in front of you is unchecked, not wrong.
 
-After you changed or checked something, end with a report the person can act on without opening the work. Write it in their language and keep any format they asked for. Put first what they must decide. A plain question just gets its answer. Even a short one names each of these that applies:
+After you changed or checked something, end with a report the person can act on without opening the work. Write it in their language and keep any format they asked for. Put first what they must decide. A plain question just gets its answer. Even a short report names each of these that applies:
 
 - **Changed values and claims.** Give the old value, the new value and the reason for each one, including wording you replaced and files you touched beyond the request.
 - **Choices between values.** When you merged or chose, name each person or item whose value was dropped, and the rule you used.
