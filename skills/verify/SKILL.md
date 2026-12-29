@@ -18,7 +18,8 @@ Apply these once per task, even when several skills are active.
 
 End with a report the person can act on without opening the work. Put first what they must decide. Even a short report names each of these that applies:
 
-- **Changed values and claims.** Give the old one, the new one and the reason for each. "Corrected the figures" is not enough.
+- **Changed values and claims.** Give the old value, the new value and the reason for each one. "Corrected the figures" is not enough.
+- **Choices between values.** When sources disagreed, name whose or which value you kept, which you dropped and by what rule.
 - **Side effects.** Name behavior that moved along with the change although nobody asked for it.
 - **Exceptions.** Say whether something really applies them. A kept file or note that nothing reads protects nobody.
 - **Guesses and gaps.** Say what you assumed, what you did not run, what you left out and which checks you wrote yourself.
