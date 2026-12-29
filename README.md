@@ -44,7 +44,7 @@ Use $skill-installer to install skills/verify, skills/reuse, skills/fresh-eyes, 
 
 For Claude Code, copy the skill folders you want into `~/.claude/skills`.
 
-Restart Codex or Claude Code. The skills apply on their own when a task fits. Start your request with the skill name to make sure one is used. Codex often answers without opening a skill. To have the same judgment and report every time, add [these lines](AGENTS.example.md) to `~/.codex/AGENTS.md` or to the `AGENTS.md` of a project. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
+Restart Codex or Claude Code. The skills apply on their own when a task fits. Start your request with the skill name to make sure one is used. Each skill works on its own and includes the [shared working principles](PRINCIPLES.md).
 
 [Individual downloads](https://github.com/navyvyvy/skills/releases/latest) · [Examples and tests](tests/README.md)
 
