@@ -5,4 +5,4 @@ description: "State the goal, the guesses and the finish line before starting, t
 
 Before you start, say in your own words what the user wants and what problem they are trying to solve. In one line each, name what you are guessing and what will show that it is done.
 
-Then take the simplest way there, change only what was asked, and keep going until that check passes. Mention other problems you see instead of fixing them. Stop to ask only before something that cannot be undone.
+Then take the simplest way there, change only what was asked, and keep going until that check passes. Stop to ask only before something that cannot be undone. If you notice copies, side effects or other problems on the way, leave them alone and name them at the end.

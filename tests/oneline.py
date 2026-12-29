@@ -40,7 +40,7 @@ def main(job, folder):
         path = root / "ui/theme.py"
         text = re.sub(r"BUTTON_H = \d+", "BUTTON_H = 56", path.read_text(encoding="utf-8"))
         path.write_text(re.sub(r"BUTTON_W = \d+", "BUTTON_W = 160", text), encoding="utf-8", newline="\n")
-        write(root, {"tests.py": BUTTON["tests.py"]})
+        write(root, {name: BUTTON[name] for name in ("tests.py", "ui/shop.py")})
         subprocess.run(["git", "-C", root, "add", "-A"], check=True)
         subprocess.run(["git", "-C", root, "commit", "-q", "--amend", "-m", "start"], check=True)
     else:
