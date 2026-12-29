@@ -6,7 +6,7 @@ Six skills for Codex and Claude, for decisions that come up when you change a pr
 
 | Skill | When to use it | What it does |
 | --- | --- | --- |
-| [`$aim`](skills/aim/SKILL.md) | You are starting something large or unclear. | What do you want, what is being guessed, and what will show it is done? |
+| [`$aim`](skills/aim/SKILL.md) | You are starting a new idea, a first plan, or something large or unclear. | What do you want, what is being guessed, and what will show it is done? |
 | [`$verify`](skills/verify/SKILL.md) | You ask “is this fine?” | Tries to break the result, then answers yes or no with what it saw. |
 | [`$reuse`](skills/reuse/SKILL.md) | The same thing exists in several places. | Uses what exists, merges copies into one and shows that every place follows. |
 | [`$fresh-eyes`](skills/fresh-eyes/SKILL.md) | You want to know what a newcomer will understand. | Can someone predict the result without a hint? |
