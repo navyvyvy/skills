@@ -65,3 +65,26 @@ Start with `summary`, which counts findings by role or group. Many findings in o
 Compare every finding with the picture before reporting it. Drop what is covered on purpose, what the project allows and what a test placed there itself. If one cause explains many findings, fix the input and run again.
 
 Before trusting a clean run, move one part or widen one text in a copy of the input and confirm that it is reported. The script cannot see parts you did not record, colors, readability or balance. Chinese and Japanese text can break between characters, so those breaks are not reported.
+
+## Check a required role or edge
+
+A control can have the correct size and still sit too close to the window edge. Pass selector mappings to measure an existing page without editing its markup. Map the page root explicitly when the outer dimensions matter.
+
+~~~js
+const view = captureLayout('settings/narrow', {
+  roles: {html: 'page', '#save': 'commit'},
+  required_roles: ['page', 'commit']
+});
+~~~
+
+Use the following standard when the page width is 360 and the save button must sit 16 units from the right and bottom edges.
+
+~~~json
+{"roles":{"page":{"width":360},"commit":{"insets":{"right":16,"bottom":16}}}}
+~~~
+
+`insets` measures the outer box against the recorded `bounds`. Each named edge uses the standard tolerance. Padding measures the inside of a box. For a fixed viewport use that viewport as the bounds. The web helper defaults to document bounds including the scrollable height. Supply measurements in the same coordinate system.
+
+A view with no bounds for a requested edge, or no recorded instance of a required role, is `unchecked`. This also works with an empty `items` list and explicit required roles. Roles are checked separately on each view. A single recorded instance suffices. Use `expected` for individual IDs known to be required on screen. Omit optional roles from `required_roles` and avoid mapping one element to conflicting roles. Confirm visibility and clipping on the actual screen.
+
+화면마다 꼭 측정할 역할을 지정하세요. 요소 바깥쪽에서 화면 경계까지의 거리와 안쪽 패딩은 따로 검사합니다. 역할이나 경계 측정이 빠지면 미검사로 남깁니다.

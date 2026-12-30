@@ -33,10 +33,36 @@ end
 """
 
 
-def lua_source(text):
+LUA_CAPTURE = r'''local function __verify_capture(phase)
+ local dest = os.getenv("VERIFY_EVENTS") .. "." .. phase
+ local f, _, code = io.open(os.getenv("VERIFY_OUTPUT"), "rb")
+ if not f then
+  if code == 2 then
+   local absent = io.open(dest .. ".absent", "wb")
+   if absent then absent:close() end
+  end
+  return
+ end
+ local size = f:seek("end")
+ if not size or size > 256000000 or not f:seek("set", 0) then f:close(); return end
+ local out = io.open(dest .. ".partial", "wb")
+ if not out then f:close(); return end
+ local remaining = size
+ while remaining > 0 do
+  local bytes = f:read(math.min(remaining, 1048576))
+  if not bytes or #bytes == 0 or not out:write(bytes) then break end
+  remaining = remaining - #bytes
+ end
+ f:close()
+ if out:close() and remaining == 0 then os.rename(dest .. ".partial", dest) end
+end
+'''
+
+
+def lua_source(text, action=None):
     if '__verify_' in text or re.search(r'\[=*\[|\\\r?\n', text):
         raise ValueError('unsupported Lua source')
-    output = [LUA]
+    output = [LUA, LUA_CAPTURE] if action else [LUA]
     counter = 0
     literal = r'(?:"[\w .-]*"|\w+)'
     call = re.compile(r'([\w.]+)\(\s*(' + literal + r'(?:\s*,\s*' + literal + r')*)?\s*\)')
@@ -55,8 +81,13 @@ def lua_source(text):
                 counter += 1
                 start = dict(event='start',id=counter,line=line,step=step,awaited=False)
                 end = dict(event='end',id=counter,status='returned')
-                output.extend(["__verify_emit('"+json.dumps(start)+"')",piece,
-                               "__verify_emit('"+json.dumps(end)+"')"])
+                output.append("__verify_emit('"+json.dumps(start)+"')")
+                if name == action:
+                    output.append('pcall(__verify_capture,"before")')
+                output.append(piece)
+                if name == action:
+                    output.append('pcall(__verify_capture,"completed")')
+                output.append("__verify_emit('"+json.dumps(end)+"')")
             continue
         assertion = re.fullmatch(r'\s*assert\((.+)\)\s*;?\s*',raw)
         if assertion and not re.search(r'\\|--|\bor\b',raw):
@@ -146,7 +177,7 @@ def summarize(events, code, name):
                 code=code, async_calls=async_calls, issues=sorted(issues), changes=changes, checkpoints=checkpoints, events=events)
 
 
-def record(root, name, compiler=None, lua_runner=None, timeout=60):
+def record(root, name, compiler=None, lua_runner=None, timeout=60, *, watch=None):
     root=root.resolve()
     path=root/name
     if (Path(name).is_absolute() or '..' in Path(name).parts or not path.is_file()
@@ -155,11 +186,16 @@ def record(root, name, compiler=None, lua_runner=None, timeout=60):
     with tempfile.TemporaryDirectory() as tmp:
         log=Path(tmp)/'events.jsonl'
         env=dict(os.environ,VERIFY_EVENTS=str(log))
+        env.pop('VERIFY_ACTION', None)
+        env.pop('VERIFY_OUTPUT', None)
+        if watch:
+            action, artifact, inspect = watch
+            env.update(VERIFY_ACTION=action, VERIFY_OUTPUT=str(artifact))
         if path.suffix=='.lua':
             if not lua_runner or not lua_runner.is_absolute() or not lua_runner.is_file():
                 raise ValueError('supply an absolute trusted Lua runner')
             instrumented=Path(tmp)/'observed.lua'
-            instrumented.write_bytes(lua_source(path.read_text(encoding='utf-8-sig')).encode())
+            instrumented.write_bytes(lua_source(path.read_text(encoding='utf-8-sig'), env.get('VERIFY_ACTION')).encode())
             cmd=[str(lua_runner),str(instrumented)]
             if lua_runner.suffix=='.py':
                 cmd=[sys.executable,'-I','-B',*cmd]
@@ -176,7 +212,11 @@ def record(root, name, compiler=None, lua_runner=None, timeout=60):
         if not log.is_file() or log.is_symlink() or log.stat().st_size>8000000:
             return dict(status='review',code=proc.returncode,issues=['missing or oversized trace'])
         events=[json.loads(line) for line in log.read_text(encoding='utf8').splitlines()]
-        return summarize(events,proc.returncode,name)
+        result = summarize(events,proc.returncode,name)
+        if watch:
+            result['observations'] = {step: inspect(Path(str(log)+'.'+step))
+                                      for step in ('before', 'completed')}
+        return result
 
 
 if __name__=='__main__':

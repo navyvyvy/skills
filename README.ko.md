@@ -23,6 +23,8 @@ Verify는 [문서, 숫자, 계획, 디자인, 코드](skills/verify/references/e
 
 저장이나 내보내기 후 [기존 판독 코드를 찾고 새 파일을 다시 열어](skills/verify/references/outcome.md) 요청한 값과 유지할 값을 확인합니다. 외부 판독기는 직접 승인한 목록에서만 선택합니다.
 
+필요할 때 [공용값과 독립 예외의 변화](skills/reuse/references/guide.md#test-one-shared-value), [필수 요소와 화면 가장자리 여백](skills/fit/references/measure.md#check-a-required-role-or-edge), [파일이 실제로 저장된 시점](skills/verify/references/outcome.md#separate-call-timing-from-file-contents)을 검사할 수 있습니다.
+
 ## 사용 예시
 
 기본값을 6에서 8로 바꿨더니 예전에 8을 직접 선택한 사용자의 설정에서 ‘사용자 지정’ 표시가 사라졌다고 해 볼게요.

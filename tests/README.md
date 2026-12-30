@@ -33,3 +33,7 @@ Run python -B tests/readers_test.py to check discovery and ambiguous reader sele
 Run python -B tests/fit_test.py to check Fit with synthetic screens. Run node tests/fit-web.cjs with Playwright and Chromium to capture a small local page with planted faults. Set VERIFY_CHROME if needed.
 
 `tests/trial.py` and `tests/oneline.py` build small projects for comparing an agent with and without a skill. Keep the answers away from the agent. 스킬이 있을 때와 없을 때를 비교할 작은 프로젝트를 만듭니다. 정답은 에이전트가 볼 수 없는 곳에 두세요.
+
+Run `python -B tests/evidence_test.py` for shared trials, missing roles, edge insets and file timing. Set `VERIFY_TYPESCRIPT` as above to exercise an actual writer. Run `node tests/evidence-web.cjs` to test CSS restoration after a failed read, nested selectors and root dimensions.
+
+같은 명령으로 계획 밖의 변경과 고정값, 화면별 측정 누락, 저장 시점과 실제 내용의 차이를 확인합니다. 브라우저 검사는 CSS 측정 도중 오류가 발생해도 원래 속성이 복원되는지 검사합니다.

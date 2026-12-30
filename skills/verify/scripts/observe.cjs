@@ -19,9 +19,45 @@ promiseHooks.onSettled(p => {
   settled.add(p);
   if (floating.has(p)) for (const id of floating.get(p)) emit({event:'settlement', id});
 });
+// Only outcome checks opt into an observation at the selected call boundaries.
+const watched = new Set();
+function capture(phase) {
+  const file = process.env.VERIFY_OUTPUT;
+  if (!file) return;
+  const target = log + '.' + phase;
+  try {
+    const stat = fs.lstatSync(file, {throwIfNoEntry:false});
+    if (!stat) fs.writeFileSync(target + '.absent', '', {flag:'wx'});
+    else if (stat.isFile() && stat.nlink === 1 && stat.size <= 256000000 && fs.realpathSync(file) === file) {
+      const digest = require('node:crypto').createHash('sha256');
+      const fd = fs.openSync(file, 'r');
+      try {
+        const buffer = Buffer.allocUnsafe(65536);
+        let total = 0, size;
+        while ((size = fs.readSync(fd, buffer, 0, buffer.length, null))) {
+          total += size;
+          if (total > stat.size) return;
+          digest.update(buffer.subarray(0, size));
+        }
+        if (total === stat.size)
+          fs.writeFileSync(target + '.sha256', digest.digest('hex'), {flag:'wx'});
+      } finally { fs.closeSync(fd); }
+    }
+  } catch {
+    // No marker means unobserved. Do not change the result of the tested call.
+  }
+}
 const recorder = {
   scope(line) { emit({event:'scope',line}); },
-  start(id, step, line, awaited) { emit({event:'start', id:++invocation, site:id, line, step, awaited}); return invocation; },
+  start(id, step, line, awaited) {
+    const call = ++invocation;
+    emit({event:'start', id:call, site:id, line, step, awaited});
+    if (step[0] === process.env.VERIFY_ACTION) {
+      watched.add(call);
+      capture('before');
+    }
+    return call;
+  },
   end(id, result, awaited) {
     let status = awaited ? 'await_completed' : 'returned';
     if (!awaited && types.isPromise(result)) {
@@ -31,6 +67,7 @@ const recorder = {
         floating.get(result).push(id);
       }
     }
+    if (watched.delete(id)) capture('completed');
     emit({event:'end', id, status});
     return result;
   },

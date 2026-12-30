@@ -1,13 +1,21 @@
 // Record visible text parts and controls for check_layout.py. Reads the page only.
-function captureLayout(view) {
+function captureLayout(view, options = {}) {
   const round = n => Math.round(n * 100) / 100;
   const rect = r => [round(r.left), round(r.top), round(r.right - r.left), round(r.bottom - r.top)];
   const controls = 'button,[role=button],[role=tab],input:not([type=hidden]),select,textarea,[data-layout-role]';
   const ownsText = el => [...el.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim());
   const items = [], taken = new Set(), groups = new Map(), layers = new Map();
+  const mapped = new Map();
+  for (const [selector, role] of Object.entries(options.roles || {})) {
+    if (typeof role !== 'string' || !role.trim()) throw Error('Expected a role name');
+    for (const el of document.querySelectorAll(selector)) {
+      if (mapped.has(el) && mapped.get(el) !== role) throw Error('Conflicting layout roles');
+      mapped.set(el, role);
+    }
+  }
   for (const el of document.body.querySelectorAll('*')) {
     if (el.closest('script,style,svg,noscript,template')) continue;
-    if (!el.matches(controls) && !ownsText(el)) continue;
+    if (!mapped.has(el) && !el.matches(controls) && !ownsText(el)) continue;
     let parent = el.parentElement, inside = false;
     while (parent) { if (taken.has(parent)) { inside = true; break; } parent = parent.parentElement; }
     if (inside) continue;
@@ -25,7 +33,7 @@ function captureLayout(view) {
     }
     if (hidden) continue;
     // A container that marks a role but holds other controls is measured without its text.
-    const container = el.querySelector(controls);
+    const container = el.querySelector(controls) || [...mapped.keys()].some(child => child !== el && el.contains(child));
     if (!container) taken.add(el);
     const lines = [], size = parseFloat(style.fontSize);
     let area = null, source = '';
@@ -57,7 +65,7 @@ function captureLayout(view) {
       }
     }
     const item = {id: `${items.length + 1}:${(el.id || source.trim().replace(/\s+/g, ' ').slice(0, 24) || el.localName)}`,
-      role: el.dataset.layoutRole || el.localName + (el.classList[0] ? '.' + el.classList[0] : ''),
+      role: mapped.get(el) || el.dataset.layoutRole || el.localName + (el.classList[0] ? '.' + el.classList[0] : ''),
       box: rect(box), font: size, pad: ['Left', 'Top', 'Right', 'Bottom'].map(k => round(parseFloat(style['padding' + k])))};
     if (area) {
       item.text = rect(area);
@@ -79,8 +87,16 @@ function captureLayout(view) {
     items.push(item);
   }
   const page = document.documentElement;
+  for (const el of [page, document.body]) {
+    if (!mapped.has(el)) continue;
+    const r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    if (r.width < 1 || r.height < 1 || s.visibility !== 'visible' || +s.opacity === 0) continue;
+    items.push({id: 'root:' + el.localName, role: mapped.get(el), box: rect(r),
+      font: parseFloat(s.fontSize),
+      pad: ['Left','Top','Right','Bottom'].map(k => round(parseFloat(s['padding' + k])))});
+  }
   const depth = el => parseInt(getComputedStyle(el).zIndex, 10) || 0;
   const windows = [...layers].sort((a, b) => depth(a[0]) - depth(b[0]) || a[1] - b[1])
     .map(([el, layer]) => ({layer, box: rect(el.getBoundingClientRect())}));
-  return {view, windows, bounds: [0, 0, page.clientWidth, Math.max(page.clientHeight, page.scrollHeight)], items};
+  return {view, windows, ...(options.required_roles ? {required_roles: options.required_roles} : {}), bounds: [0, 0, page.clientWidth, Math.max(page.clientHeight, page.scrollHeight)], items};
 }

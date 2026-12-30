@@ -38,6 +38,33 @@ Exit 0 indicates a match for the selected fields. Exit 1 indicates a producer fa
 
 A matching file does not prove which concurrent writer created it. Run one producer in a clean directory. Check the actual playback, visual rendering or later application session separately whenever the requested outcome depends on them.
 
+## Separate call timing from file contents
+
+The outcome command samples one new path immediately before the selected call expression, on return or after its explicit await, and after the test process exits. It rechecks the bytes after reading. Use one isolated producer and an action that includes the actual flush or awaited write. An action that only queues work can legitimately finish before the file appears.
+
+| Boundary | Evidence |
+| --- | --- |
+| `stable` | The file first appears during the observed interval and has identical bytes at the last two samples. |
+| `preexisting` | The test created the file before the selected call. |
+| `late` | The file is first seen after the call completed. |
+| `changed` | The file differs or disappears after completion. |
+| `missing` | The file is absent at all three samples. |
+| `unchecked` | At least one observation is unavailable. |
+
+Only a stable boundary and matching requested fields can pass. A missing final output or a known content mismatch still fails. Matching contents with uncertain timing need review. The boundary includes argument evaluation. The samples cannot identify a writer, reveal an intervening change that was reverted, or establish that later work has stopped. An explicit await is needed for promise completion.
+
+The recording uses synchronous reads, which can alter timing. Limit use to trusted, disposable tests with ordinary unlinked files up to 256,000,000 bytes. The Lua runner needs filesystem access and temporary storage for copies. Avoid concurrent writes and paths the runner cannot represent. Temporary files are removed with the recording directory.
+
+For independently collected evidence run `python scripts/boundaries.py evidence.json` from the skill folder. Each named entry contains `before`, `completed` and `final`. Supply lowercase SHA-256 digests, JSON `null` for confirmed absence and `"unknown"` for an unavailable reading.
+
+~~~json
+{"export":{"before":null,"completed":null,"final":"unknown"}}
+~~~
+
+This example is unchecked. Exit 0 means all boundaries are stable, 1 means at least one needs attention and 2 means invalid input. This standalone command evaluates timing only.
+
+파일의 내용이 맞아도 지정한 동작이 끝난 뒤에야 저장됐다면 검토가 필요합니다. 실제 쓰기를 마치는 동작까지 감싸고, 동작 직전과 완료 시점, 테스트 종료 후의 파일을 대조하세요. 세 번의 관측만으로 작성자를 특정할 수는 없습니다.
+
 ## A separate verdict
 
 Agree on the requested values and one protected field before producing the file, then reopen the new file. For a separate verdict, give the reviewer only the expected fields, the readback or its failure status, and this rule:

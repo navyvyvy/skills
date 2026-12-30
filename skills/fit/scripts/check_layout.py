@@ -102,10 +102,15 @@ def audit(views, standard):
     if tolerance < 0 or not isinstance(roles, dict) or not isinstance(gaps, dict):
         raise ValueError("Invalid standard")
     for role, values in roles.items():
-        if not isinstance(values, dict) or set(values) - {"width", "height", "font", "min_font", "pad", "text"}:
+        if not isinstance(values, dict) or set(values) - {"width", "height", "font", "min_font", "pad", "text", "insets"}:
             raise ValueError(f"Unknown value in role {role}")
         if values.get("text", "center") not in ("center", "right"):
             raise ValueError(f"text in role {role} must be center or right")
+        insets = values.get("insets", {})
+        if not isinstance(insets, dict) or set(insets) - {"left", "top", "right", "bottom"}:
+            raise ValueError("Use named edges in insets")
+        for value in insets.values():
+            number(value, "inset")
         if "min_font" in values:
             number(values["min_font"], "min_font")
     findings, sizes, spacing, seen, used, owner = [], {}, {}, set(), set(), {}
@@ -115,14 +120,20 @@ def audit(views, standard):
 
     total = 0
     for entry in views:
-        if not isinstance(entry, dict) or not isinstance(entry.get("items"), list) or not entry["items"]:
-            raise ValueError("Each view needs a name and at least one item")
+        if not isinstance(entry, dict) or not isinstance(entry.get("items"), list):
+            raise ValueError("Each view needs a name and a list of items")
         view = entry.get("view")
         if not isinstance(view, str) or not view or view in seen:
             raise ValueError("View names must be present and unique")
         seen.add(view)
         bounds = box(entry["bounds"], "bounds") if "bounds" in entry else None
         groups, names, words, ends = {}, set(), [], {}
+        required = entry.get("required_roles", [])
+        if not isinstance(required, list) or not all(isinstance(r, str) and r.strip() for r in required):
+            raise ValueError("required_roles must be a list of role names")
+        if not entry["items"] and not required:
+            raise ValueError("Supply measurements or required roles")
+        present = set()
         for item in entry["items"]:
             name, role = item.get("id"), item.get("role")
             if not isinstance(name, str) or not isinstance(role, str) or name in names:
@@ -130,6 +141,7 @@ def audit(views, standard):
             names.add(name)
             total += 1
             used.add(role)
+            present.add(role)
             owner[view, name] = role
             area = box(item.get("box"), "box")
             if bounds and outside(area, bounds) > tolerance:
@@ -137,6 +149,17 @@ def audit(views, standard):
             limits = [area] + ([box(item["clip"], "clip")] if item.get("clip") else [])
             rule = roles.get(role, {})
             missing = []
+            if rule.get("insets"):
+                if bounds is None:
+                    missing.append("bounds")
+                else:
+                    distances = dict(left=area[0]-bounds[0], top=area[1]-bounds[1],
+                                     right=bounds[2]-area[2], bottom=bounds[3]-area[3])
+                    for edge, expected_inset in rule["insets"].items():
+                        distance = distances[edge]
+                        if abs(distance-expected_inset) > tolerance:
+                            add(view, name, "inset", "defect",
+                                f"{edge} {distance:g}, standard {expected_inset:g}")
             if ("font" in rule or "min_font" in rule) and "font" not in item:
                 missing.append("font")
             if "pad" in rule and "pad" not in item:
@@ -186,6 +209,8 @@ def audit(views, standard):
             sizes.setdefault(role, []).append((view, name, measured))
             if item.get("group"):
                 groups.setdefault(item["group"], []).append((name, area))
+        for role in sorted(set(required) - present):
+            add(view, role, "missing role", "unchecked", "No measurement for required role")
         expected = entry.get("expected", [])
         if not isinstance(expected, list) or not all(isinstance(name, str) for name in expected):
             raise ValueError("expected must be a list of ids")
@@ -247,7 +272,7 @@ def audit(views, standard):
         pad = target.get("pad")
         if pad is not None:
             box(pad, "pad")
-        wanted = {**{k: v for k, v in target.items() if k not in ("pad", "min_font", "text")},
+        wanted = {**{k: v for k, v in target.items() if k not in ("pad", "min_font", "text", "insets")},
                   **(dict(zip(("pad left", "pad top", "pad right", "pad bottom"), pad)) if pad else {})}
         for key in ("width", "height", "font", "pad left", "pad top", "pad right", "pad bottom"):
             values = [(v, n, round(m[key], 2)) for v, n, m in rows if key in m]

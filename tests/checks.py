@@ -18,7 +18,9 @@ def test(root):
 
     def check(skill, status, *args):
         nonlocal count
-        script, = (SKILLS / skill / "scripts").glob("check_*.py")
+        scripts = {"reuse": "check_change.py", "preserve": "check_revision.py",
+                   "fresh-eyes": "check_view.py"}
+        script = SKILLS / skill / "scripts" / scripts[skill]
         proc = subprocess.run([sys.executable, "-B", script, *args], cwd=root,
                               capture_output=True, text=True, encoding="utf-8")
         if proc.returncode != status:

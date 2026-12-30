@@ -23,6 +23,8 @@ When the expected value changes between steps, [match the recorded actions](skil
 
 [Find existing readers and reopen a fresh save or export](skills/verify/references/outcome.md) to check requested and protected values. Automatic selection uses only the external readers you approve.
 
+Optional checks can [compare shared values and exceptions](skills/reuse/references/guide.md#test-one-shared-value), [measure required elements and edge spacing](skills/fit/references/measure.md#check-a-required-role-or-edge), and [check when a saved file appeared](skills/verify/references/outcome.md#separate-call-timing-from-file-contents).
+
 ## Try one
 
 Suppose you change a default setting from 6 to 8. A user who chose 8 can no longer see the “Custom” badge.

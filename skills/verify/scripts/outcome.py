@@ -10,6 +10,7 @@ import zipfile
 
 from observations import fingerprint
 from record import record
+from boundaries import check as check_boundaries
 from readers import select
 
 
@@ -74,6 +75,24 @@ def snapshot(path, target=None):
     return digest.digest()
 
 
+def observation(copy):
+    absent = Path(str(copy)+'.absent')
+    digest = Path(str(copy)+'.sha256')
+    if sum(p.exists() for p in (copy, absent, digest)) != 1:
+        return 'unknown'
+    try:
+        if absent.is_file():
+            return None
+        if digest.is_file():
+            value = digest.read_text(encoding='ascii')
+            if len(value) != 64 or any(c not in '0123456789abcdef' for c in value):
+                return 'unknown'
+            return value
+        return snapshot(copy).hex()
+    except (ValueError, OSError):
+        return 'unknown'
+
+
 def verify(root, test, action, artifact, expected, compiler=None, lua=None, reader=None, kind='json', pool=None):
     root = root.resolve()
     path = root / artifact
@@ -94,7 +113,7 @@ def verify(root, test, action, artifact, expected, compiler=None, lua=None, read
     if reader and (not reader.is_absolute() or reader.resolve().is_relative_to(root)
                    or not reader.is_file() or reader.suffix!='.py'):
         raise ValueError('select an external trusted Python reader')
-    report = record(root, test, compiler, lua)
+    report = record(root, test, compiler, lua, watch=(action, path, observation))
     summary = dict(executed=True, producer=report['status'], code=report.get('code'))
     if report['status']!='recorded':
         return dict(summary, status=report['status'], issues=report['issues'])
@@ -104,12 +123,18 @@ def verify(root, test, action, artifact, expected, compiler=None, lua=None, read
     if len(starts)!=1 or len(ends)!=1 or ends[0]['status'] not in ('returned','await_completed'):
         return dict(summary,status='review',reason='missing or ambiguous action')
     summary['completion'] = ends[0]['status']
+    observations = report['observations']
+    def timing(final):
+        evidence = dict(observations, final=final)
+        summary.update(boundary=check_boundaries(evidence), evidence=evidence)
     if not path.exists() and not path.is_symlink():
+        timing(None)
         return dict(summary,status='mismatch',reason='missing output')
     with tempfile.TemporaryDirectory() as temp:
         copy = Path(temp)/path.name
         with copy.open('xb') as stream:
             original = snapshot(path,stream)
+        timing(original.hex())
         try:
             actual = readback(copy,expected,kind,reader)
         except (ValueError, OSError, RuntimeError, zipfile.BadZipFile, subprocess.SubprocessError):
@@ -119,8 +144,12 @@ def verify(root, test, action, artifact, expected, compiler=None, lua=None, read
     missing = sorted(expected.keys()-actual.keys())
     different = sorted(k for k in expected.keys() & actual.keys()
                        if fingerprint(expected[k]) != fingerprint(actual[k]))
-    return dict(summary,status='mismatch' if missing or different else 'matched',
-                checked=len(expected),missing=missing,different=different)
+    summary.update(checked=len(expected), missing=missing, different=different)
+    if missing or different:
+        return dict(summary, status='mismatch')
+    if summary['boundary'] != 'stable':
+        return dict(summary, status='review', reason='output not isolated to action')
+    return dict(summary, status='matched')
 
 
 if __name__ == '__main__':
