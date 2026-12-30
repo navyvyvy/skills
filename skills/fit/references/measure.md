@@ -56,7 +56,9 @@ Record boxes and lines where the shared draw functions already know them. In LÖ
 
 ## Read the result
 
-Each finding has the names used in the [report form](standard.md#report). Exit 0 means nothing was found in the supplied parts, 1 means findings and 2 means invalid input. `level` is `defect` or `look`. Check every `look` by eye.
+Each finding has the names used in the [report form](standard.md#report). Exit 0 means nothing was found in the supplied parts, 1 means findings and 2 means invalid input. Check each `look` by eye. A `defect` identifies a measured problem. An `unchecked` finding means a role requires a measurement that was not supplied. Capture the listed fields and rerun before judging that part. Missing optional fields alone produce no finding. An unchecked result also exits with code 1.
+
+A role with `font` or `min_font` requires the drawn font size, even when a base size is available. A padding rule needs all four insets and a text alignment rule needs the drawn text box. The minimum applies even without a base size.
 
 Start with `summary`, which counts findings by role or group. Many findings in one line usually have one cause, often a wrong role in the input.
 

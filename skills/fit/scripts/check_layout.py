@@ -135,6 +135,17 @@ def audit(views, standard):
             if bounds and outside(area, bounds) > tolerance:
                 add(view, name, "off-screen", "defect", f"{outside(area, bounds):g} outside the view")
             limits = [area] + ([box(item["clip"], "clip")] if item.get("clip") else [])
+            rule = roles.get(role, {})
+            missing = []
+            if ("font" in rule or "min_font" in rule) and "font" not in item:
+                missing.append("font")
+            if "pad" in rule and "pad" not in item:
+                missing.append("pad")
+            if "text" in rule and not item.get("text"):
+                missing.append("text")
+            if missing:
+                add(view, name, "missing measurement", "unchecked",
+                    "Required by role " + role + ": " + ", ".join(missing))
             if item.get("text"):
                 text = box(item["text"], "text")
                 over = max(outside(text, limit) for limit in limits)
@@ -152,6 +163,9 @@ def audit(views, standard):
                     ends.setdefault((role, item.get("group")), []).append((view, name, round(text[2], 2)))
             shrunk = "font" in item and "base_font" in item and item["font"] < item["base_font"]
             allowed = shrunk and item["font"] >= roles.get(role, {}).get("min_font", float("inf"))
+            if "min_font" in rule and "font" in item and not shrunk:
+                if number(item["font"], "font") < rule["min_font"]:
+                    add(view, name, "size", "defect", f"font {item['font']:g} below minimum {rule['min_font']:g}")
             if shrunk and not allowed:
                 add(view, name, "shrunk text", "defect", f"{item['font']:g} instead of {item['base_font']:g}")
             lines = item.get("lines")

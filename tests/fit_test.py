@@ -32,6 +32,27 @@ def main(folder):
     code, report = run(folder, clean)
     assert (code, report["parts"], report["findings"]) == (0, 8, []), report
 
+    # A measured sibling must not hide missing fields on this part.
+    partial = copy.deepcopy(clean)
+    item = partial[0]["items"][0]
+    for field in ("font", "pad", "text"):
+        del item[field]
+    rules = {"font": 20, "min_font": 16, "pad": [20, 12, 20, 12], "text": "center"}
+    code, report = run(folder, partial, {"roles": {"button": rules}})
+    assert code == 1 and len(report["findings"]) == 1, report
+    finding = report["findings"][0]
+    assert finding["level"] == "unchecked" and finding["part"] == item["id"]
+    assert finding["detail"].endswith("font, pad, text")
+    assert run(folder, partial, {"roles": {"button": {"height": 48}}})[0] == 0
+    minimum = {"roles": {"button": {"min_font": 16}}}
+    assert run(folder, partial, minimum)[1]["findings"][0]["level"] == "unchecked"
+    del item["base_font"]
+    item["font"] = 15
+    assert any(f["level"] == "defect" for f in run(folder, partial, minimum)[1]["findings"])
+    item["font"] = 16
+    single = [{"view": "single", "items": [item]}]
+    assert run(folder, single, minimum)[0] == 0
+
     def expect(problem, change, part=None, standard=None, level="defect"):
         views = copy.deepcopy(clean)
         change(views[0]["items"])
